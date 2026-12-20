@@ -6,3 +6,10 @@ dist/
 !.env.example
 .DS_Store
 *.log
+
+# Local-only editorial material: this repo is public (required to deploy
+# on Vercel without a premium plan), so research notes and unpublished
+# drafts must never be committed. Push articles only when publish-ready.
+docs/research/
+**/*.draft.mdx
+src/content/guides/best-hiking-gloves.mdx

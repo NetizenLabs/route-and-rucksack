@@ -10,6 +10,11 @@ Hostinger; hosting is planned on Vercel (Vercel cannot run a standard
 WordPress install, which is why this is a static Astro site). Do not connect
 the custom domain until Ryan approves launch steps.
 
+**This repository is public** — that is required to deploy on Vercel
+without a premium plan. Therefore: no secrets in the repo (ever), and
+research notes (`docs/research/`) and unpublished drafts stay local-only
+(see `.gitignore`). Articles are pushed only when publish-ready.
+
 ## Local development
 
 ```bash
@@ -47,9 +52,14 @@ with `trailingSlash: 'always'` so canonicals, sitemap and internal links agree.
 
 ## Adding an article
 
-1. Copy the structure of `src/content/guides/best-hiking-gloves.mdx` (it is a
-   `draft: true` template example with bracketed placeholder slots — drafts are
-   excluded from production routes, listings, RSS and the sitemap).
+1. Draft locally first: name work-in-progress files `*.draft.mdx` (gitignored,
+   so they cannot be pushed to this public repo) and keep research notes in
+   `docs/research/` (also gitignored, local-only). The Best Hiking Gloves
+   draft (`src/content/guides/best-hiking-gloves.mdx`, `draft: true`) is
+   likewise local-only and gitignored by exact path. Drafts are excluded
+   from production routes, listings, RSS and the sitemap. To publish: finish
+   verification, remove the draft's `.gitignore` line (or rename
+   `*.draft.mdx` to `*.mdx`), set `draft: false`, then push.
 2. Fill frontmatter: `title`, `description`, `category`, `subcategory`,
    `pubDate`, `updatedDate`, `lastChecked`, `author`, `researchBased` /
    `handsOn`, `draft`, `heroImage`/`heroImageAlt`, `tags`, `faq`, `sources`.
@@ -78,7 +88,9 @@ with `trailingSlash: 'always'` so canonicals, sitemap and internal links agree.
 - [ ] Confirm image licensing/provenance for the hero and any future photos.
 - [ ] Trademark check for “Route & Rucksack” (WIPO / IPO Pakistan) before
       investing further in the brand.
-- [ ] Create GitHub repo, push, connect to a Vercel project.
+- [x] Create GitHub repo (public, required for Vercel Hobby deploy) and push.
+- [ ] Connect the repo to a Vercel project (needs netizenlabs team
+      authorization or a manual dashboard import).
 - [ ] Check Vercel plan terms for commercial/affiliate use before relying on
       a free tier.
 - [ ] In Vercel, add `routeandrucksack.site` and `www.routeandrucksack.site`;
