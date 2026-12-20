@@ -3,16 +3,16 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { formatDate } from '../../lib/site';
-import { heroImage } from '../../assets/hero-image';
+import { IMAGES } from '../../lib/images';
 
 const guides = (await getCollection('guides', ({ data }) => data.category === 'pakistan-treks' && !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const destinations = [
-  { name: 'Fairy Meadows', pos: '25% 40%', character: 'Meadow and pine forest beneath Nanga Parbat', text: 'One of Pakistan’s most beloved first treks: a green alpine meadow with a front-row view of a giant. Our guide in preparation covers who the trek suits, how the approach feels, and how to prepare — with transport, access and seasonal details verified and dated at publication.', verify: ['Access route and transport options', 'Seasonal opening and conditions', 'Accommodation and local services'] },
-  { name: 'K2 Base Camp', pos: '55% 25%', character: 'The Baltoro Glacier approach to the Karakoram giant', text: 'A serious, committing expedition-style trek, not a casual hike. Our planned coverage focuses on honest preparation: fitness, acclimatisation, cold-weather systems and what the route demands day after day. Permit, operator and cost details will only appear once checked against current sources.', verify: ['Permit and operator requirements', 'Season window and weather patterns', 'Costs and logistics, dated'] },
-  { name: 'Hunza Valley', pos: '40% 60%', character: 'Terraced villages and glacier viewpoints', text: 'A valley that rewards both gentle walkers and ambitious trekkers, with Rakaposhi and Ultar overhead. Planned guides cover day hikes, viewpoints and how Hunza works as a base — with local services and access checked before anything is stated as fact.', verify: ['Trailheads and local access', 'Seasonality by altitude', 'Guides and services, verified'] },
-  { name: 'Rakaposhi Base Camp', pos: '75% 35%', character: 'Pastures and glacier beneath a wall of ice', text: 'The walk from Minapin toward the Rakaposhi glacier is a Karakoram classic in miniature: villages, summer pastures and an enormous mountain filling the sky. Our route guide is in preparation, with stages, water and camping details to be verified before publication.', verify: ['Route stages and campsites', 'Water and resupply points', 'Season and trail conditions'] },
+  { name: 'Fairy Meadows', image: IMAGES.fairyMeadows, character: 'Meadow and pine forest beneath Nanga Parbat', text: 'One of Pakistan’s most beloved first treks: a green alpine meadow with a front-row view of a giant. Our guide in preparation covers who the trek suits, how the approach feels, and how to prepare — with transport, access and seasonal details verified and dated at publication.', verify: ['Access route and transport options', 'Seasonal opening and conditions', 'Accommodation and local services'] },
+  { name: 'K2 Base Camp', image: IMAGES.k2, character: 'The Baltoro Glacier approach to the Karakoram giant', text: 'A serious, committing expedition-style trek, not a casual hike. Our planned coverage focuses on honest preparation: fitness, acclimatisation, cold-weather systems and what the route demands day after day. Permit, operator and cost details will only appear once checked against current sources.', verify: ['Permit and operator requirements', 'Season window and weather patterns', 'Costs and logistics, dated'] },
+  { name: 'Hunza Valley', image: IMAGES.hunza, character: 'Terraced villages and glacier viewpoints', text: 'A valley that rewards both gentle walkers and ambitious trekkers, with Rakaposhi and Ultar overhead. Planned guides cover day hikes, viewpoints and how Hunza works as a base — with local services and access checked before anything is stated as fact.', verify: ['Trailheads and local access', 'Seasonality by altitude', 'Guides and services, verified'] },
+  { name: 'Rakaposhi Base Camp', image: IMAGES.rakaposhi, character: 'Pastures and glacier beneath a wall of ice', text: 'The walk from Minapin toward the Rakaposhi glacier is a Karakoram classic in miniature: villages, summer pastures and an enormous mountain filling the sky. Our route guide is in preparation, with stages, water and camping details to be verified before publication.', verify: ['Route stages and campsites', 'Water and resupply points', 'Season and trail conditions'] },
 ];
 
 const planned = [
@@ -27,7 +27,6 @@ const planned = [
 ];
 ---
 <BaseLayout title="Pakistan Treks" description="Pakistan trekking guides in preparation — Fairy Meadows, K2 Base Camp, Hunza and Rakaposhi, with logistics verified and dated before publication.">
-  <style set:html={`:root{--hero-img:url("${heroImage}")}`}></style>
   <PageHero
     eyebrow="Pakistan Treks"
     title="Pakistan’s great trails, planned properly"
@@ -65,8 +64,8 @@ const planned = [
       <div class="grid grid-2">
         {destinations.map((dest) => (
           <article class="guide-card">
-            <div class="guide-card-top" style="min-height:220px">
-              <div class="card-bg" style={`background-position:${dest.pos}`} aria-hidden="true"></div>
+            <div class="guide-card-top" style="height:240px">
+              <img src={dest.image.src} alt={dest.image.alt} loading="lazy" />
               <span class="chip">{dest.name}</span>
               <span class="chip chip-status">Guide in preparation</span>
             </div>

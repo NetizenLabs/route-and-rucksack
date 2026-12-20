@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { heroImage } from '../assets/hero-image';
+import { IMAGES, PHOTO_CREDITS } from '../lib/images';
 ---
 <BaseLayout title="About" description="About Route & Rucksack: practical gear research for a global audience, paired with locally informed Pakistan trekking guides.">
   <PageHero
@@ -15,7 +15,7 @@ import { heroImage } from '../assets/hero-image';
   <section class="section">
     <div class="wrap split">
       <figure class="split-media">
-        <img src={heroImage} alt="Hiker with backpack and poles on an alpine trail beneath snow-covered peaks" style="object-position:68% 40%" loading="lazy" />
+        <img src={IMAGES.wilderness.src} alt={IMAGES.wilderness.alt} loading="lazy" />
         <figcaption>Smarter gear choices. Better trails, wherever you go.</figcaption>
       </figure>
       <div class="prose">
@@ -57,6 +57,13 @@ import { heroImage } from '../assets/hero-image';
         <h2>Who this is for</h2>
         <p>If you are choosing your first serious gloves, wondering whether merino socks are worth it, or dreaming about the Karakoram and wanting planning information you can trust — this site is being built for you. If you want hype, countdown deals and five-star everything, there are louder places on the internet.</p>
         <p><em>[Ryan to confirm before launch: author name/bio, background and photo, and any business details to show here.]</em></p>
+        <h2 id="photo-credits">Photo credits</h2>
+        <p>Card photography on this site comes from Wikimedia Commons photographers, used under the licences shown. Destination photos show the actual places named; gear photos are illustrative and do not depict specific recommended products.</p>
+        <ul>
+          {PHOTO_CREDITS.map((photo) => (
+            <li>{photo.alt} — {photo.credit}, <a href={photo.source} rel="noopener">{photo.licence}</a> via Wikimedia Commons</li>
+          ))}
+        </ul>
         <p>
           <a class="btn btn-pine" href="/gear-reviews/">Explore gear reviews</a>
           <a class="btn btn-outline" href="/pakistan-treks/" style="margin-left:.6rem">Discover Pakistan treks</a>

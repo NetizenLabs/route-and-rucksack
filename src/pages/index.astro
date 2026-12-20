@@ -2,39 +2,40 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../lib/site';
 import { heroImage } from '../assets/hero-image';
+import { IMAGES } from '../lib/images';
 
 const featured = [
   {
     chip: 'Gear Reviews', status: 'In research', title: 'Best Hiking Gloves',
     text: 'Warm, dry, dexterous — the right glove depends on whether you are moving fast in wind, standing in deep cold, or need your fingers for poles, zips and a phone.',
     covers: ['Insulated, liner and mitten options by use case', 'Waterproofing, warmth and dexterity trade-offs', 'Fit, sizing and care — sourced, not guessed'],
-    href: '/gear-reviews/', cta: 'See the gear hub', pos: '72% 30%',
+    href: '/gear-reviews/', cta: 'See the gear hub', image: IMAGES.gloves,
   },
   {
     chip: 'Buying Guides', status: 'Planned', title: 'Best Hiking Backpacks for Every Adventure',
     text: 'Capacity is the easy part. Fit, load transfer and how a pack carries when it is actually full decide whether mile ten feels fine or miserable.',
     covers: ['Daypack vs overnight vs multi-day capacity', 'Torso fit, hip-belt and shoulder-strap checks', 'What to try loaded before you commit'],
-    href: '/buying-guides/', cta: 'See buying guides', pos: '50% 55%',
+    href: '/buying-guides/', cta: 'See buying guides', image: IMAGES.backpacksTrail,
   },
   {
     chip: 'Pakistan Treks', status: 'Planned', title: 'Fairy Meadows Trek: Complete Guide',
     text: 'A meadow beneath one of the world’s great mountains — planned carefully, with every route, transport and permit detail checked and dated before publication.',
     covers: ['Route character and who the trek suits', 'Seasonality and preparation overview', 'Logistics verified and dated at publication'],
-    href: '/pakistan-treks/', cta: 'See Pakistan treks', pos: '30% 35%',
+    href: '/pakistan-treks/', cta: 'See Pakistan treks', image: IMAGES.fairyMeadowsCamps,
   },
   {
     chip: 'Gear Reviews', status: 'Planned', title: 'Best Trekking Poles for Hikers',
     text: 'Poles save knees on descents and add stability on rough ground — if the length, lock and grip suit you. Carbon vs aluminium, explained honestly.',
     covers: ['Length sizing and technique basics', 'Lock systems, grips and baskets', 'When poles help — and when they hinder'],
-    href: '/gear-reviews/', cta: 'See the gear hub', pos: '82% 60%',
+    href: '/gear-reviews/', cta: 'See the gear hub', image: IMAGES.poles,
   },
 ];
 
 const destinations = [
-  { name: 'Fairy Meadows', pos: '25% 40%', text: 'Alpine meadows and forest trails in the shadow of Nanga Parbat — among Pakistan’s most loved first treks, and our first full destination guide in preparation.' },
-  { name: 'K2 Base Camp', pos: '55% 25%', text: 'The Baltoro approach to the world’s second-highest mountain: a serious, committing trek where preparation, acclimatisation and honest fitness assessment matter most.' },
-  { name: 'Hunza Valley', pos: '40% 60%', text: 'Terraced villages, glacier viewpoints and day hikes beneath Rakaposhi and Ultar — a base for gentler walks and bigger ambitions alike.' },
-  { name: 'Rakaposhi Base Camp', pos: '75% 35%', text: 'A classic Karakoram walk from Minapin through summer pastures toward the Rakaposhi glacier — planned as a full route guide with verified logistics.' },
+  { name: 'Fairy Meadows', image: IMAGES.fairyMeadows, text: 'Alpine meadows and forest trails in the shadow of Nanga Parbat — among Pakistan’s most loved first treks, and our first full destination guide in preparation.' },
+  { name: 'K2 Base Camp', image: IMAGES.k2, text: 'The Baltoro approach to the world’s second-highest mountain: a serious, committing trek where preparation, acclimatisation and honest fitness assessment matter most.' },
+  { name: 'Hunza Valley', image: IMAGES.hunza, text: 'Terraced villages, glacier viewpoints and day hikes beneath Rakaposhi and Ultar — a base for gentler walks and bigger ambitions alike.' },
+  { name: 'Rakaposhi Base Camp', image: IMAGES.rakaposhi, text: 'A classic Karakoram walk from Minapin through summer pastures toward the Rakaposhi glacier — planned as a full route guide with verified logistics.' },
 ];
 
 const faqs = [
@@ -45,7 +46,6 @@ const faqs = [
 ];
 ---
 <BaseLayout title={SITE.name} description={SITE.description}>
-  <style set:html={`:root{--hero-img:url("${heroImage}")}`}></style>
   <section class="hero">
     <img src={heroImage} alt="Hiker with a backpack and trekking poles walking a rocky alpine trail toward snow-covered peaks" fetchpriority="high" />
     <div class="wrap">
@@ -99,7 +99,7 @@ const faqs = [
       </div>
       <div class="grid grid-3">
         <a class="media-card" href="/gear-reviews/">
-          <div class="card-bg" style="background-position:78% 45%" aria-hidden="true"></div>
+          <img src={IMAGES.gearReviews.src} alt={IMAGES.gearReviews.alt} loading="lazy" />
           <div class="media-card-body">
             <span class="chip chip-gold">Gear</span>
             <h3>Gear Reviews</h3>
@@ -108,7 +108,7 @@ const faqs = [
           </div>
         </a>
         <a class="media-card" href="/pakistan-treks/">
-          <div class="card-bg" style="background-position:35% 30%" aria-hidden="true"></div>
+          <img src={IMAGES.pakistanTreks.src} alt={IMAGES.pakistanTreks.alt} loading="lazy" />
           <div class="media-card-body">
             <span class="chip chip-gold">Destinations</span>
             <h3>Pakistan Treks</h3>
@@ -117,7 +117,7 @@ const faqs = [
           </div>
         </a>
         <a class="media-card" href="/hiking-tips/">
-          <div class="card-bg" style="background-position:55% 65%" aria-hidden="true"></div>
+          <img src={IMAGES.hikingTips.src} alt={IMAGES.hikingTips.alt} loading="lazy" />
           <div class="media-card-body">
             <span class="chip chip-gold">Skills</span>
             <h3>Hiking Tips</h3>
@@ -141,7 +141,7 @@ const faqs = [
         {featured.map((guide) => (
           <article class="guide-card">
             <div class="guide-card-top">
-              <div class="card-bg" style={`background-position:${guide.pos}`} aria-hidden="true"></div>
+              <img src={guide.image.src} alt={guide.image.alt} loading="lazy" />
               <span class="chip">{guide.chip}</span>
               <span class="chip chip-status">{guide.status}</span>
             </div>
@@ -170,10 +170,10 @@ const faqs = [
       <div class="grid grid-4">
         {destinations.map((dest) => (
           <article class="dest-card">
-            <div class="card-bg" style={`background-position:${dest.pos}`} aria-hidden="true"></div>
+            <img src={dest.image.src} alt={dest.image.alt} loading="lazy" />
             <div class="dest-body">
               <span class="chip chip-status">Guide in preparation</span>
-              <h3 style="margin-top:.7rem">{dest.name}</h3>
+              <h3>{dest.name}</h3>
               <p>{dest.text}</p>
             </div>
           </article>
@@ -189,8 +189,8 @@ const faqs = [
   <section class="section" aria-labelledby="manifesto">
     <div class="wrap split">
       <figure class="split-media">
-        <div class="card-bg" style="background-position:68% 40%" role="img" aria-label="Hiker crossing rocky alpine terrain beneath snow-covered peaks"></div>
-        <figcaption>Gear guidance for the world. Trekking insight from Pakistan.</figcaption>
+        <img src={IMAGES.baltoro.src} alt={IMAGES.baltoro.alt} loading="lazy" />
+        <figcaption>The Baltoro Glacier, on the approach to K2 Base Camp.</figcaption>
       </figure>
       <div>
         <p class="eyebrow">Our editorial promise</p>

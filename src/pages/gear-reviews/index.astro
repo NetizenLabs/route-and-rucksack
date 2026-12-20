@@ -3,18 +3,18 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { formatDate } from '../../lib/site';
-import { heroImage } from '../../assets/hero-image';
+import { IMAGES } from '../../lib/images';
 
 const guides = (await getCollection('guides', ({ data }) => data.category === 'gear-reviews' && !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const categories = [
-  { name: 'Hiking gloves', pos: '72% 30%', text: 'Insulated, waterproof, liner and mitten options — warmth, dexterity and weather protection balanced for how you actually hike.', points: ['Warmth vs dexterity', 'Waterproof inserts explained', 'Sizing and layering systems'] },
-  { name: 'Hiking socks', pos: '55% 70%', text: 'The cheapest blister insurance you will ever buy. Merino vs synthetic, cushioning levels and fit that stays put inside the boot.', points: ['Fibre and cushion choices', 'Height and fit by footwear', 'Care that keeps them working'] },
-  { name: 'Backpacks', pos: '80% 50%', text: 'Daypacks to multi-day haulers. Capacity, torso fit and load transfer matter more than pocket count — we show you how to judge all three.', points: ['Capacity by trip length', 'Fit checks that matter', 'Carry comfort under load'] },
-  { name: 'Trekking poles', pos: '85% 65%', text: 'Knee-saving on descents, confidence on rough ground. Carbon vs aluminium, lock systems, grips and correct length.', points: ['Length and technique', 'Locks, grips and baskets', 'Weight vs durability'] },
-  { name: 'Hiking boots & shoes', pos: '60% 80%', text: 'Fit first, features second. Last shape, ankle support, waterproof membranes and when a trail shoe beats a boot.', points: ['Fit and sizing pitfalls', 'Membranes: help or hindrance', 'Boot vs shoe by terrain'] },
-  { name: 'Jackets & layers', pos: '40% 35%', text: 'Shells, insulation and midlayers as a system — because no single jacket handles a wet ridge and a cold camp equally well.', points: ['Waterproof ratings decoded', 'Insulation types compared', 'Layering for changing weather'] },
+  { name: 'Hiking gloves', image: IMAGES.winterHiker, text: 'Insulated, waterproof, liner and mitten options — warmth, dexterity and weather protection balanced for how you actually hike.', points: ['Warmth vs dexterity', 'Waterproof inserts explained', 'Sizing and layering systems'] },
+  { name: 'Hiking socks', image: IMAGES.socks, text: 'The cheapest blister insurance you will ever buy. Merino vs synthetic, cushioning levels and fit that stays put inside the boot.', points: ['Fibre and cushion choices', 'Height and fit by footwear', 'Care that keeps them working'] },
+  { name: 'Backpacks', image: IMAGES.backpacksPile, text: 'Daypacks to multi-day haulers. Capacity, torso fit and load transfer matter more than pocket count — we show you how to judge all three.', points: ['Capacity by trip length', 'Fit checks that matter', 'Carry comfort under load'] },
+  { name: 'Trekking poles', image: IMAGES.descent, text: 'Knee-saving on descents, confidence on rough ground. Carbon vs aluminium, lock systems, grips and correct length.', points: ['Length and technique', 'Locks, grips and baskets', 'Weight vs durability'] },
+  { name: 'Hiking boots & shoes', image: IMAGES.boots, text: 'Fit first, features second. Last shape, ankle support, waterproof membranes and when a trail shoe beats a boot.', points: ['Fit and sizing pitfalls', 'Membranes: help or hindrance', 'Boot vs shoe by terrain'] },
+  { name: 'Jackets & layers', image: IMAGES.jackets, text: 'Shells, insulation and midlayers as a system — because no single jacket handles a wet ridge and a cold camp equally well.', points: ['Waterproof ratings decoded', 'Insulation types compared', 'Layering for changing weather'] },
 ];
 
 const planned = [
@@ -27,7 +27,6 @@ const planned = [
 ];
 ---
 <BaseLayout title="Gear Reviews" description="Research-based hiking gear reviews and comparisons — gloves, socks, backpacks, trekking poles, boots and jackets, with sources and honest trade-offs.">
-  <style set:html={`:root{--hero-img:url("${heroImage}")}`}></style>
   <PageHero
     eyebrow="Gear Reviews"
     title="Gear compared on evidence, not hype"
@@ -66,7 +65,7 @@ const planned = [
         {categories.map((cat) => (
           <article class="guide-card">
             <div class="guide-card-top">
-              <div class="card-bg" style={`background-position:${cat.pos}`} aria-hidden="true"></div>
+              <img src={cat.image.src} alt={cat.image.alt} loading="lazy" />
               <span class="chip">{cat.name}</span>
             </div>
             <div class="guide-card-body">
