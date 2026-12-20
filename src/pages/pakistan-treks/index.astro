@@ -1,4 +1,144 @@
 ---
-import CategoryHub from '../../components/CategoryHub.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { formatDate } from '../../lib/site';
+import { heroImage } from '../../assets/hero-image';
+
+const guides = (await getCollection('guides', ({ data }) => data.category === 'pakistan-treks' && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const destinations = [
+  { name: 'Fairy Meadows', pos: '25% 40%', character: 'Meadow and pine forest beneath Nanga Parbat', text: 'One of Pakistan’s most beloved first treks: a green alpine meadow with a front-row view of a giant. Our guide in preparation covers who the trek suits, how the approach feels, and how to prepare — with transport, access and seasonal details verified and dated at publication.', verify: ['Access route and transport options', 'Seasonal opening and conditions', 'Accommodation and local services'] },
+  { name: 'K2 Base Camp', pos: '55% 25%', character: 'The Baltoro Glacier approach to the Karakoram giant', text: 'A serious, committing expedition-style trek, not a casual hike. Our planned coverage focuses on honest preparation: fitness, acclimatisation, cold-weather systems and what the route demands day after day. Permit, operator and cost details will only appear once checked against current sources.', verify: ['Permit and operator requirements', 'Season window and weather patterns', 'Costs and logistics, dated'] },
+  { name: 'Hunza Valley', pos: '40% 60%', character: 'Terraced villages and glacier viewpoints', text: 'A valley that rewards both gentle walkers and ambitious trekkers, with Rakaposhi and Ultar overhead. Planned guides cover day hikes, viewpoints and how Hunza works as a base — with local services and access checked before anything is stated as fact.', verify: ['Trailheads and local access', 'Seasonality by altitude', 'Guides and services, verified'] },
+  { name: 'Rakaposhi Base Camp', pos: '75% 35%', character: 'Pastures and glacier beneath a wall of ice', text: 'The walk from Minapin toward the Rakaposhi glacier is a Karakoram classic in miniature: villages, summer pastures and an enormous mountain filling the sky. Our route guide is in preparation, with stages, water and camping details to be verified before publication.', verify: ['Route stages and campsites', 'Water and resupply points', 'Season and trail conditions'] },
+];
+
+const planned = [
+  { title: 'Best Hikes in Pakistan', text: 'An orientation to the country’s great walking regions — Karakoram, Himalaya and Hindu Kush — matched to experience level and trip length.' },
+  { title: 'Fairy Meadows Trek Guide', text: 'The complete planning guide: approach, character, preparation and verified logistics with a last-checked date.' },
+  { title: 'Best Time to Visit Fairy Meadows', text: 'Seasonality explained honestly — what each part of the season offers and what it risks, checked against current patterns.' },
+  { title: 'K2 Base Camp Trek Packing List', text: 'A cold, high, multi-week packing system: clothing, sleep, footwear and the small items that matter at altitude.' },
+  { title: 'Rakaposhi Base Camp Trek Guide', text: 'Route stages, preparation and verified local logistics for the Minapin approach.' },
+  { title: 'Best Hikes in Hunza', text: 'Day hikes and viewpoints around the valley, graded by effort and checked for current access.' },
+  { title: 'Deosai Hiking Guide', text: 'High plateau walking in a protected landscape — seasonality, wildlife sensitivity and preparation.' },
+  { title: 'Margalla Hills Hiking Trails', text: 'Islamabad’s backyard trails: accessible day hikes with honest grading and current access notes.' },
+];
 ---
-<CategoryHub category="pakistan-treks" />
+<BaseLayout title="Pakistan Treks" description="Pakistan trekking guides in preparation — Fairy Meadows, K2 Base Camp, Hunza and Rakaposhi, with logistics verified and dated before publication.">
+  <PageHero
+    eyebrow="Pakistan Treks"
+    title="Pakistan’s great trails, planned properly"
+    lede="Locally informed planning guides for the Karakoram, Himalaya and Hindu Kush. Destination character and preparation now; route, permit, transport and cost details only once sourced, checked and dated."
+    crumb="Pakistan Treks"
+    chips={['Logistics verified before publication', 'Last-checked dates', 'Responsible trekking']}
+  />
+
+  {guides.length > 0 && (
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Published</p><h2>Latest trek guides</h2><div class="rule"></div></div>
+        <div class="grid grid-3">
+          {guides.map((guide) => (
+            <article class="card">
+              <span class="chip">Pakistan Treks</span>
+              <h3 style="margin-top:.8rem"><a href={`/guides/${guide.id}/`}>{guide.data.title}</a></h3>
+              <p>{guide.data.description}</p>
+              <p class="planned-note">{formatDate(guide.data.pubDate)}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Destinations</p>
+        <h2>Where the guides will take you</h2>
+        <div class="rule"></div>
+        <p>Four flagship destinations first. Each card describes the character of the place and exactly what we will verify before the full guide is published.</p>
+      </div>
+      <div class="grid grid-2">
+        {destinations.map((dest) => (
+          <article class="guide-card">
+            <div class="guide-card-top" style="min-height:220px">
+              <img src={heroImage} alt="" style={`object-position:${dest.pos}`} loading="lazy" />
+              <span class="chip">{dest.name}</span>
+              <span class="chip chip-status">Guide in preparation</span>
+            </div>
+            <div class="guide-card-body">
+              <h3>{dest.name}</h3>
+              <p style="color:var(--gold-2);font-weight:800;margin-top:-.2rem">{dest.character}</p>
+              <p>{dest.text}</p>
+              <p style="font-weight:800;color:var(--pine);margin-bottom:.3rem">To be verified before publication:</p>
+              <ul class="cover-list">{dest.verify.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-pine contours">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Preparation</p>
+        <h2>Before any Pakistan trek</h2>
+        <div class="rule"></div>
+        <p>General preparation that applies across the northern mountains. Specific requirements belong in each dated guide — this is orientation, not a substitute for current local advice.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="step"><span class="step-num">01</span><h3>Build fitness honestly</h3><p>Multi-day trekking at altitude is sustained effort with a pack. Train with loaded walks and hills, and assess your readiness without optimism.</p></article>
+        <article class="step"><span class="step-num">02</span><h3>Respect altitude</h3><p>Acclimatisation takes days, not hours. Plan gradual ascent, know the symptoms of altitude illness, and be willing to descend. See our <a href="/hiking-tips/" style="color:var(--gold)">hiking tips</a> for general awareness.</p></article>
+        <article class="step"><span class="step-num">03</span><h3>Use local expertise</h3><p>Guides, porters and local operators know current conditions, access and weather patterns. Hiring locally supports mountain communities and improves safety.</p></article>
+        <article class="step"><span class="step-num">04</span><h3>Verify, then travel</h3><p>Permits, roads, weather and services change. Confirm current requirements through official and local sources close to your departure.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Responsible trekking</p>
+        <h2>Leave the mountains as you found them</h2>
+        <div class="rule"></div>
+        <ul class="check-list">
+          <li><strong>Pack out everything</strong> you pack in, including food scraps and hygiene waste where facilities are limited.</li>
+          <li><strong>Respect local culture</strong> — dress and behaviour expectations vary by valley; ask your guide and follow local norms.</li>
+          <li><strong>Pay fairly</strong> for guiding, portering and accommodation, and agree terms before you set out.</li>
+          <li><strong>Stay on established trails</strong> where they exist, and give wildlife — including livestock — space and quiet.</li>
+          <li><strong>Plan for self-reliance:</strong> weather windows close, roads wash out, and help can be far away. Carry the essentials and a turnaround plan.</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:2rem">
+        <h3>How our trek guides will earn trust</h3>
+        <p>Every published guide will state its sources and a last-verified date for logistics. Distances, permits, costs and transport will never be copied from memory or filled in from guesswork.</p>
+        <p>Where information is seasonal or fast-changing, the guide will say so and point you to the authority to confirm with. Corrections from trekkers and local operators are welcomed via our <a href="/contact/">contact page</a>.</p>
+        <p class="note">Nothing on this page is a substitute for current official guidance, a qualified local operator, or your own judgement on the day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">In preparation</p>
+        <h2>Planned trek guides</h2>
+        <div class="rule"></div>
+        <p>Labelled planned until each one is researched, verified and dated.</p>
+      </div>
+      <div class="grid grid-4">
+        {planned.map((guide) => (
+          <article class="card">
+            <span class="chip chip-status">Planned</span>
+            <h3 style="margin-top:.8rem">{guide.title}</h3>
+            <p>{guide.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

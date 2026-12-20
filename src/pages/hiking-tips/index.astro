@@ -1,4 +1,145 @@
 ---
-import CategoryHub from '../../components/CategoryHub.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { formatDate } from '../../lib/site';
+
+const guides = (await getCollection('guides', ({ data }) => data.category === 'hiking-tips' && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const essentials = [
+  { name: 'Navigation', text: 'Map, compass and the skill to use them; a phone or GPS as backup, not the only plan. Batteries die and signal vanishes exactly where you need them.' },
+  { name: 'Light', text: 'A headtorch with spare batteries, even on day hikes. A slow descent or an injury turns dusk into night faster than expected.' },
+  { name: 'Sun protection', text: 'Sunscreen, sunglasses and a hat. Altitude and snow multiply exposure, and sunburn at height is a miserable companion.' },
+  { name: 'First aid', text: 'A compact kit you know how to use: blister care, wound dressing, pain relief, and any personal medication — plus the knowledge to match.' },
+  { name: 'Repair kit', text: 'A small knife or multi-tool, cord, tape and zip ties. A broken strap or pole lock is a nuisance with a repair kit and a trip-ender without one.' },
+  { name: 'Fire', text: 'Waterproof matches or a lighter in a sealed bag — for emergency warmth and signalling, used responsibly and only where permitted.' },
+  { name: 'Emergency shelter', text: 'A lightweight bivvy or emergency blanket. If you must stop unexpectedly, shelter is the difference between discomfort and danger.' },
+  { name: 'Extra food', text: 'One more meal or a solid reserve of snacks beyond your plan. Delays happen; hunger makes every decision worse.' },
+  { name: 'Extra water', text: 'Carry more than the minimum and know your refill options. Dehydration degrades judgement long before it stops you walking.' },
+  { name: 'Extra clothing', text: 'An insulating layer and waterproofs beyond the forecast. Mountain weather writes its own forecast.' },
+];
+
+const planned = [
+  { title: 'Essential Hiking Tips for Beginners', text: 'The complete starter guide: choosing trails, pacing, footwear, what to carry and how to build distance without injury.' },
+  { title: 'Hiking in Cold Weather', text: 'Layering, extremities, frozen water and turnaround decisions — staying warm while moving and while stopped.' },
+  { title: 'Trekking Checklist', text: 'A printable, trip-length-aware packing system for day hikes through multi-week treks.' },
+  { title: 'How to Prevent Blisters', text: 'Sock systems, fit, lacing and the hot-spot rule that saves more hikes than any other single habit.' },
+];
 ---
-<CategoryHub category="hiking-tips" />
+<BaseLayout title="Hiking Tips" description="Practical hiking tips — layering systems, the ten essentials, altitude awareness, trail etiquette and beginner mistakes to avoid.">
+  <PageHero
+    eyebrow="Hiking Tips"
+    title="Skills that make every hike better"
+    lede="Preparation, clothing, safety and trail craft for beginner-to-intermediate hikers — useful before you buy anything, and honest about the limits of general advice."
+    crumb="Hiking Tips"
+    chips={['Layering systems', 'Ten essentials', 'Altitude awareness']}
+  />
+
+  {guides.length > 0 && (
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Published</p><h2>Latest hiking tips</h2><div class="rule"></div></div>
+        <div class="grid grid-3">
+          {guides.map((guide) => (
+            <article class="card">
+              <span class="chip">Hiking Tips</span>
+              <h3 style="margin-top:.8rem"><a href={`/guides/${guide.id}/`}>{guide.data.title}</a></h3>
+              <p>{guide.data.description}</p>
+              <p class="planned-note">{formatDate(guide.data.pubDate)}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Clothing system</p>
+        <h2>The layering system, explained</h2>
+        <div class="rule"></div>
+        <p class="lede">Dress in adjustable layers and you can handle a cold start, a warm climb and a windy summit in the same day.</p>
+        <ul class="check-list">
+          <li><strong>Base layer</strong> moves sweat away from skin. Merino or synthetic — never cotton in cold or wet conditions, because wet cotton chills fast and dries slowly.</li>
+          <li><strong>Mid layer</strong> traps warmth: fleece or a light insulated jacket, added at stops and removed before you overheat on climbs.</li>
+          <li><strong>Shell layer</strong> blocks wind and rain. A waterproof jacket earns its place in your pack even when the forecast smiles.</li>
+          <li><strong>Extremities</strong> decide comfort: warm hat, glove system you can layer, and socks matched to your footwear.</li>
+        </ul>
+        <p>The skill is adjusting <em>before</em> you are soaked or shivering. Vent on the climb, layer up the moment you stop, and treat sweating through your insulation as a planning error, not toughness.</p>
+      </div>
+      <div class="card" style="padding:2rem">
+        <h3>Beginner mistakes we see most</h3>
+        <p><strong>New boots on a big day.</strong> Break footwear in on short walks; a blister at mile two owns the whole hike.</p>
+        <p><strong>Too much, too soon.</strong> Distance and ascent both count. Build gradually and let tendons catch up with enthusiasm.</p>
+        <p><strong>Forecast-only packing.</strong> Forecasts describe valleys. Summits run colder, windier and wetter — pack for the top, not the car park.</p>
+        <p><strong>No turnaround plan.</strong> Decide your latest turnaround time before you start, and honour it. The mountain will still be there.</p>
+        <p><strong>Skipping the essentials.</strong> The ten essentials below weigh little and cover most ways a day hike goes wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Carry these</p>
+        <h2>The ten essentials</h2>
+        <div class="rule"></div>
+        <p>The classic systems list, adapted for modern hikers. Carry them on every hike — scaled to the trip, never skipped because the trail looks easy.</p>
+      </div>
+      <div class="grid grid-3">
+        {essentials.map((item, i) => (
+          <article class="card">
+            <span class="step-num" style="font-size:2.2rem">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.name}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <article class="card" style="padding:2rem">
+        <p class="eyebrow">Altitude awareness</p>
+        <h2 style="font-size:1.9rem">Going high, carefully</h2>
+        <p>Altitude illness can affect anyone, fit or not, and it does not care about your itinerary. The general principles are simple: ascend gradually, sleep lower than your highest point where possible, hydrate and eat, and take symptoms seriously.</p>
+        <p>Headache, nausea, dizziness, unusual fatigue or poor sleep at altitude are signals to stop ascending — and worsening symptoms are a signal to descend. Descent is the definitive treatment.</p>
+        <p class="note"><strong>Not medical advice.</strong> This is general awareness only. For high-altitude trekking, get personal medical advice before you travel and follow qualified local guidance on the trail.</p>
+      </article>
+      <article class="card" style="padding:2rem">
+        <p class="eyebrow">Trail etiquette</p>
+        <h2 style="font-size:1.9rem">Share the trail well</h2>
+        <ul class="check-list">
+          <li><strong>Yield thoughtfully:</strong> downhill hikers generally yield to uphill; everyone yields to horses and livestock.</li>
+          <li><strong>Leave no trace:</strong> pack out litter, stay on durable surfaces, and keep water sources clean.</li>
+          <li><strong>Keep noise down</strong> and give wildlife space — never feed wild animals.</li>
+          <li><strong>Respect local communities:</strong> ask before photographing people, and follow local customs in villages and sacred places.</li>
+          <li><strong>Leave a plan</strong> with someone you trust: route, timing, and when to raise the alarm.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">In preparation</p>
+        <h2>Planned skills guides</h2>
+        <div class="rule"></div>
+        <p>Deeper dives, labelled planned until published.</p>
+      </div>
+      <div class="grid grid-4">
+        {planned.map((guide) => (
+          <article class="card">
+            <span class="chip chip-status">Planned</span>
+            <h3 style="margin-top:.8rem">{guide.title}</h3>
+            <p>{guide.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

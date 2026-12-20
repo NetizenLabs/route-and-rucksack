@@ -2,7 +2,7 @@
 import { NAV, SITE } from '../lib/site';
 const path = Astro.url.pathname;
 ---
-<div class="topbar"><div class="wrap">{SITE.tagline}</div></div>
+<div class="topbar"><div class="wrap"><span>{SITE.tagline}</span><span>Research-based guides · <a href="/editorial-policy/">How we work</a></span></div></div>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="/" aria-label="Route & Rucksack home">

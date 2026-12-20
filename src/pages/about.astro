@@ -1,17 +1,67 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
+import { heroImage } from '../assets/hero-image';
 ---
-<BaseLayout title="About" description="About Route & Rucksack: practical gear research and Pakistan trekking guides.">
-  <div class="narrow">
-    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
-    <h1>About</h1>
-    <p class="lede">Route &amp; Rucksack helps hikers make better-informed equipment choices and plan outdoor journeys with confidence.</p>
-    <p>We publish practical buying guides, transparent product research and destination information, including trekking resources for Pakistan. We aim to explain what we know, show where information comes from and be clear about what we have not personally tested or recently verified.</p>
-    <h2>What we cover</h2>
-    <p>Most of our work is international hiking gear guidance — gloves, socks, backpacks and trekking poles — written for beginner-to-intermediate hikers. The rest is Pakistan trekking guidance for international visitors and local hikers alike, from Fairy Meadows and Hunza to K2 Base Camp.</p>
-    <h2>How we work</h2>
-    <p>Guides are labelled hands-on only when the writer has genuinely used the product or walked the route. Research-based guides say so, cite their sources, and carry a last-checked date. Read our <a href="/editorial-policy/">editorial policy</a> and <a href="/affiliate-disclosure/">affiliate disclosure</a> for the details.</p>
-    <p><em>[Ryan to confirm before launch: author name/bio, background and photo, and any business details to show here.]</em></p>
-  </div>
+<BaseLayout title="About" description="About Route & Rucksack: practical gear research for a global audience, paired with locally informed Pakistan trekking guides.">
+  <PageHero
+    eyebrow="About"
+    title="Gear guidance for the world. Trekking insight from Pakistan."
+    lede="Route & Rucksack helps hikers make better-informed equipment choices and plan outdoor journeys with confidence — explaining what we know, showing where information comes from, and being clear about what we have not personally tested or recently verified."
+    crumb="About"
+    chips={['Independent', 'Evidence-led', 'Pakistan-informed']}
+  />
+
+  <section class="section">
+    <div class="wrap split">
+      <figure class="split-media">
+        <img src={heroImage} alt="Hiker with backpack and poles on an alpine trail beneath snow-covered peaks" style="object-position:68% 40%" loading="lazy" />
+        <figcaption>Smarter gear choices. Better trails, wherever you go.</figcaption>
+      </figure>
+      <div class="prose">
+        <p class="eyebrow">What we cover</p>
+        <h2>Two halves, one standard</h2>
+        <div class="rule"></div>
+        <p>Most of our work is international hiking gear guidance — gloves, socks, backpacks, trekking poles, boots and layers — written for beginner-to-intermediate hikers who want the reasoning, not just a ranking.</p>
+        <p>The rest is Pakistan trekking guidance for international visitors and local hikers alike: Fairy Meadows, Hunza, Rakaposhi, K2 Base Camp and beyond, planned with local knowledge and published only once logistics are verified and dated.</p>
+        <p>Both halves follow the same rule: <strong>if we cannot source it, we do not state it.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">How we work</p>
+        <h2>Standards you can hold us to</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Honest labels</h3>
+          <p>Guides are labelled hands-on only when the writer has genuinely used the product or walked the route. Research-based guides say so, plainly.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <h3>Cited sources</h3>
+          <p>Manufacturer specifications and credible independent sources, referenced in every guide with a last-checked date.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div>
+          <h3>No invented numbers</h3>
+          <p>No fabricated ratings, prices, testing claims or trekking logistics. Ever. Read the full <a href="/editorial-policy/">editorial policy</a>.</p>
+        </article>
+      </div>
+      <div class="narrow prose" style="margin-top:3rem">
+        <h2>Who this is for</h2>
+        <p>If you are choosing your first serious gloves, wondering whether merino socks are worth it, or dreaming about the Karakoram and wanting planning information you can trust — this site is being built for you. If you want hype, countdown deals and five-star everything, there are louder places on the internet.</p>
+        <p><em>[Ryan to confirm before launch: author name/bio, background and photo, and any business details to show here.]</em></p>
+        <p>
+          <a class="btn btn-pine" href="/gear-reviews/">Explore gear reviews</a>
+          <a class="btn btn-outline" href="/pakistan-treks/" style="margin-left:.6rem">Discover Pakistan treks</a>
+        </p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

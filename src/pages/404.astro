@@ -1,14 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { heroImage } from '../assets/hero-image';
 ---
 <BaseLayout title="Page not found" description="That page could not be found on Route & Rucksack." noindex={true}>
-  <div class="narrow" style="padding:4rem 0">
-    <p class="eyebrow">404</p>
-    <h1>This trail doesn’t exist — yet.</h1>
-    <p class="lede">The page may have moved, or the guide is still in research.</p>
-    <p>
-      <a class="btn btn-gold" href="/">Back to homepage</a>
-      <a class="btn btn-outline" href="/pakistan-treks/" style="margin-left:.6rem">Explore Pakistan Treks</a>
-    </p>
-  </div>
+  <section class="hero" style="min-height:min(72vh,620px)">
+    <img src={heroImage} alt="" style="object-position:60% 35%" />
+    <div class="wrap">
+      <div class="hero-content">
+        <p class="eyebrow">404 · Off route</p>
+        <h1>This trail doesn’t exist — yet.</h1>
+        <p class="lede">The page may have moved, or the guide is still in research. Planned guides only appear once they are verified, so some paths on this site are deliberately not built yet.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="/">Back to homepage →</a>
+          <a class="btn btn-ghost" href="/pakistan-treks/">Explore Pakistan Treks</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="grid grid-4">
+        <article class="card"><h3>Gear Reviews</h3><p>Gloves, socks, packs and poles, compared on evidence.</p><a class="text-link" href="/gear-reviews/">Browse gear →</a></article>
+        <article class="card"><h3>Buying Guides</h3><p>Fit, materials and use case before any shortlist.</p><a class="text-link" href="/buying-guides/">Choose well →</a></article>
+        <article class="card"><h3>Pakistan Treks</h3><p>Fairy Meadows to K2 Base Camp, planned properly.</p><a class="text-link" href="/pakistan-treks/">Plan a trek →</a></article>
+        <article class="card"><h3>Hiking Tips</h3><p>Layering, essentials and skills for every trail.</p><a class="text-link" href="/hiking-tips/">Build skills →</a></article>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

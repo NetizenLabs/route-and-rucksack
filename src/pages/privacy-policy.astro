@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
 ---
 <BaseLayout title="Privacy Policy" description="Privacy policy for Route & Rucksack (draft — to be confirmed before launch).">
-  <div class="narrow">
-    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
-    <h1>Privacy Policy</h1>
+  <PageHero eyebrow="Privacy" title="Privacy Policy" lede="How Route & Rucksack handles data — draft wording to be confirmed against the tools actually used at launch." crumb="Privacy" />
+  <section class="section-tight"><div class="narrow prose">
     <p><em>Draft for launch review. This page must be updated to match the tools actually used on the live site before publication, and reviewed for the jurisdictions that apply.</em></p>
     <h2>What we collect</h2>
     <p>Route &amp; Rucksack is a content website. If analytics are enabled, they collect aggregated usage data such as pages visited, approximate location, device type and referring site. If you email us, we keep your message and address so we can reply.</p>
@@ -14,5 +13,5 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
     <h2>Your choices</h2>
     <p>You can block cookies in your browser, and you can ask us to delete correspondence you have sent us.</p>
     <p><em>[Ryan to confirm before launch: analytics provider, any newsletter/email provider, contact method, data controller name and contact, retention periods, and cookie-consent approach.]</em></p>
-  </div>
+  </div></section>
 </BaseLayout>

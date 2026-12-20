@@ -1,4 +1,130 @@
 ---
-import CategoryHub from '../../components/CategoryHub.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { formatDate } from '../../lib/site';
+import { heroImage } from '../../assets/hero-image';
+
+const guides = (await getCollection('guides', ({ data }) => data.category === 'gear-reviews' && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const categories = [
+  { name: 'Hiking gloves', pos: '72% 30%', text: 'Insulated, waterproof, liner and mitten options — warmth, dexterity and weather protection balanced for how you actually hike.', points: ['Warmth vs dexterity', 'Waterproof inserts explained', 'Sizing and layering systems'] },
+  { name: 'Hiking socks', pos: '55% 70%', text: 'The cheapest blister insurance you will ever buy. Merino vs synthetic, cushioning levels and fit that stays put inside the boot.', points: ['Fibre and cushion choices', 'Height and fit by footwear', 'Care that keeps them working'] },
+  { name: 'Backpacks', pos: '80% 50%', text: 'Daypacks to multi-day haulers. Capacity, torso fit and load transfer matter more than pocket count — we show you how to judge all three.', points: ['Capacity by trip length', 'Fit checks that matter', 'Carry comfort under load'] },
+  { name: 'Trekking poles', pos: '85% 65%', text: 'Knee-saving on descents, confidence on rough ground. Carbon vs aluminium, lock systems, grips and correct length.', points: ['Length and technique', 'Locks, grips and baskets', 'Weight vs durability'] },
+  { name: 'Hiking boots & shoes', pos: '60% 80%', text: 'Fit first, features second. Last shape, ankle support, waterproof membranes and when a trail shoe beats a boot.', points: ['Fit and sizing pitfalls', 'Membranes: help or hindrance', 'Boot vs shoe by terrain'] },
+  { name: 'Jackets & layers', pos: '40% 35%', text: 'Shells, insulation and midlayers as a system — because no single jacket handles a wet ridge and a cold camp equally well.', points: ['Waterproof ratings decoded', 'Insulation types compared', 'Layering for changing weather'] },
+];
+
+const planned = [
+  { title: 'Best Hiking Gloves', status: 'In research', text: 'Our first full guide: insulated, waterproof, liner and mitten picks by use case, with sourced specifications and honest trade-offs.', covers: ['Best overall, budget, cold-weather and liner picks', 'Dexterity and touchscreen reality checks', 'Who should skip each option'] },
+  { title: 'Best Waterproof Hiking Gloves', status: 'Planned', text: 'Keeping hands dry in sustained rain is a different problem from keeping them warm. Inserts, shells and seam construction compared.', covers: ['Membrane and insert types', 'Wet-out and drying behaviour', 'Care to restore performance'] },
+  { title: 'Best Winter Hiking Gloves', status: 'Planned', text: 'Deep-cold options for slow-moving, exposed days — gauntlets, removable liners and the dexterity you give up for warmth.', covers: ['Warmth systems explained', 'Gauntlet vs short cuff', 'Layering glove systems'] },
+  { title: 'Best Hiking Socks', status: 'Planned', text: 'Cushioning, fibre and fit for blister-free miles, from summer day hikes to cold-weather trekking.', covers: ['Merino vs synthetic', 'Cushion levels by terrain', 'Fit inside boots and shoes'] },
+  { title: 'Best Lightweight Hiking Backpacks', status: 'Planned', text: 'Carrying less without carrying badly: frame design, hip-belt quality and where ultralight compromises bite.', covers: ['Weight vs carry comfort', 'Frame and suspension types', 'What to leave behind'] },
+  { title: 'Best Trekking Poles for Beginners', status: 'Planned', text: 'A first pair that will not fight you: simple locks, comfortable grips and lengths set correctly from day one.', covers: ['Sizing in two minutes', 'Lock systems for beginners', 'Technique basics'] },
+];
 ---
-<CategoryHub category="gear-reviews" />
+<BaseLayout title="Gear Reviews" description="Research-based hiking gear reviews and comparisons — gloves, socks, backpacks, trekking poles, boots and jackets, with sources and honest trade-offs.">
+  <PageHero
+    eyebrow="Gear Reviews"
+    title="Gear compared on evidence, not hype"
+    lede="Research-based reviews of the equipment that decides whether a hike is comfortable or miserable — compared on fit, materials, weather protection and trade-offs, with sources cited and testing claims never invented."
+    crumb="Gear Reviews"
+    chips={['No invented ratings', 'Sources cited', 'Hands-on labelled honestly']}
+  />
+
+  {guides.length > 0 && (
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Published</p><h2>Latest gear guides</h2><div class="rule"></div></div>
+        <div class="grid grid-3">
+          {guides.map((guide) => (
+            <article class="card">
+              <span class="chip">Gear Reviews</span>
+              <h3 style="margin-top:.8rem"><a href={`/guides/${guide.id}/`}>{guide.data.title}</a></h3>
+              <p>{guide.data.description}</p>
+              <p class="planned-note">{formatDate(guide.data.pubDate)}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Categories</p>
+        <h2>What we review</h2>
+        <div class="rule"></div>
+        <p>Six equipment families, chosen because they cause most of the comfort — and most of the complaints — on real trails.</p>
+      </div>
+      <div class="grid grid-3">
+        {categories.map((cat) => (
+          <article class="guide-card">
+            <div class="guide-card-top">
+              <img src={heroImage} alt="" style={`object-position:${cat.pos}`} loading="lazy" />
+              <span class="chip">{cat.name}</span>
+            </div>
+            <div class="guide-card-body">
+              <h3>{cat.name}</h3>
+              <p>{cat.text}</p>
+              <ul class="cover-list">{cat.points.map((point) => <li>{point}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">In preparation</p>
+        <h2>Planned gear guides</h2>
+        <div class="rule"></div>
+        <p>Clearly labelled until published. A guide appears here as an article only after its specifications, sources and availability have been checked and dated.</p>
+      </div>
+      <div class="grid grid-3">
+        {planned.map((guide) => (
+          <article class="card">
+            <span class="chip chip-status">{guide.status}</span>
+            <h3 style="margin-top:.8rem">{guide.title}</h3>
+            <p>{guide.text}</p>
+            <ul class="cover-list" style="color:var(--muted);padding-left:1.15rem">
+              {guide.covers.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How every guide is built</p>
+        <h2>The same structure, every time</h2>
+        <div class="rule"></div>
+        <p class="lede">So you can compare quickly and trust what you are reading.</p>
+        <ul class="check-list">
+          <li><strong>Quick picks by use case</strong> — best for wind, deep cold, tight budgets, small hands — never one winner for everyone.</li>
+          <li><strong>A comparison table</strong> of sourced specifications: materials, membranes, insulation, weight basis and sizes.</li>
+          <li><strong>Pros, cons and “who should skip it”</strong> for every pick, including the popular ones.</li>
+          <li><strong>Buying advice and FAQs</strong> that outlast any single product cycle.</li>
+          <li><strong>Sources and a last-checked date</strong>, refreshed when models change or are discontinued.</li>
+        </ul>
+        <p><a class="btn btn-pine" href="/editorial-policy/">Our editorial policy</a></p>
+      </div>
+      <div class="card" style="padding:2rem">
+        <h3>How to judge any gear guide — including ours</h3>
+        <p><strong>Check the label.</strong> Hands-on means genuinely used; research-based means specifications and independent sources compared. Both are legitimate — pretending one is the other is not.</p>
+        <p><strong>Check the criteria.</strong> “Best” without “best for what, and for whom” is marketing.</p>
+        <p><strong>Check the date.</strong> Models are revised and discontinued quietly. A guide without a last-checked date is a snapshot pretending to be current.</p>
+        <p><strong>Check the disclosure.</strong> Affiliate links are fine when disclosed before the recommendations — and when conclusions clearly are not for sale. <a href="/affiliate-disclosure/">Ours is here</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

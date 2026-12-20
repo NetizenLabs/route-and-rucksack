@@ -1,13 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
 ---
-<BaseLayout title="Contact" description="Contact Route & Rucksack.">
-  <div class="narrow">
-    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
-    <h1>Contact</h1>
-    <p class="lede">Questions, corrections, or a route update we should know about?</p>
-    <p>Corrections are especially welcome: if a product specification, trail condition, permit rule or local service has changed, tell us what changed and where you saw it, and we will re-check the guide.</p>
-    <p><em>[Ryan to confirm before launch: contact email address and whether a contact form will be used. Do not publish a form until submissions actually reach a monitored inbox.]</em></p>
-  </div>
+<BaseLayout title="Contact" description="Contact Route & Rucksack — corrections, product suggestions and Pakistan trek updates welcome.">
+  <PageHero
+    eyebrow="Contact"
+    title="Questions, corrections, route updates"
+    lede="Corrections are especially welcome. If a product specification, trail condition, permit rule or local service has changed, tell us what changed and where you saw it — and we will re-check the guide."
+    crumb="Contact"
+    chips={['Corrections welcome', 'Local knowledge valued']}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+          <h3>Send a correction</h3>
+          <p>Spotted an error, an outdated specification or a discontinued product? Include the page, what is wrong, and a source if you have one. Verified corrections are applied with the update noted.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20L9 8l4 6 3-4 5 10z"/></svg></div>
+          <h3>Share a trek update</h3>
+          <p>Guides, operators and trekkers: current trail conditions, access changes and local service updates help keep Pakistan guides accurate. Tell us when you were there and what you observed.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <h3>Suggest a topic</h3>
+          <p>A product category we should research, a comparison you cannot find done honestly, or a Pakistan route that deserves a proper guide — suggestions shape the publishing queue.</p>
+        </article>
+      </div>
+
+      <div class="narrow prose" style="margin-top:3.2rem">
+        <h2>How to reach us</h2>
+        <div class="callout">
+          <p><strong>Contact details are being finalised for launch.</strong> A monitored contact email will be published here before the site officially launches — we would rather show an honest placeholder than an inbox nobody reads.</p>
+          <p><em>[Ryan to confirm before launch: contact email address and whether a contact form will be used. Do not publish a form until submissions actually reach a monitored inbox.]</em></p>
+        </div>
+        <p>Meanwhile, you can follow new guides as they are verified via <a href="/rss.xml">RSS</a>, and read how we research and label content in our <a href="/editorial-policy/">editorial policy</a>.</p>
+        <h2>What we cannot do</h2>
+        <p>We are a publisher, not a tour operator or retailer: we cannot book treks, check live permit status for your trip, or advise on individual medical fitness for altitude. For those, use qualified local operators, official sources and your own clinician.</p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

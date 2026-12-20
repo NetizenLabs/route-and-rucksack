@@ -1,4 +1,126 @@
 ---
-import CategoryHub from '../../components/CategoryHub.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { formatDate } from '../../lib/site';
+
+const guides = (await getCollection('guides', ({ data }) => data.category === 'buying-guides' && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const useCases = [
+  { title: 'Cold, windy ridges', text: 'Wind strips heat faster than still cold. Prioritise windproof shells, a glove system you can layer, and insulation that works while you are moving — not just standing still.', points: ['Windproof over merely warm', 'Layerable glove systems', 'Face and neck coverage'] },
+  { title: 'Wet, changeable hills', text: 'Sustained rain defeats most “water-resistant” claims. Look for real waterproof construction, quick-drying layers underneath, and a plan for the walk out.', points: ['Waterproof vs water-resistant', 'Drying speed matters', 'Spare dry layers, sealed'] },
+  { title: 'Long multi-day treks', text: 'Weight compounds and small annoyances become injuries. Fit, repairability and comfort under a full load beat headline features every time.', points: ['Fit under real load', 'Repairable in the field', 'Weight where it counts'] },
+  { title: 'First hikes, tight budget', text: 'You do not need premium everything. Spend first where failure hurts — footwear, socks, weather protection — and borrow or buy basic elsewhere.', points: ['Spend on feet first', 'Borrow before upgrading', 'Avoid false economy'] },
+];
+
+const explainers = [
+  { title: 'Backpack capacity, decoded', text: 'Litres are measured differently by every brand, so treat them as a rough class, not a precise volume. As a planning guide: roughly 15–25L suits most day hikes, 30–45L covers overnight and hut trips, and multi-day camping usually starts around 50L. What matters more is whether your actual kit fits with the load carried on your hips, not your shoulders. Try any pack loaded with realistic weight before committing.' },
+  { title: 'Fit beats features', text: 'A boot with the wrong last shape, a pack with the wrong torso length, or gloves a size too tight will underperform a simpler product that fits. Tight gloves restrict circulation and feel colder; a hip belt riding on your waist instead of your hip bones transfers load to your shoulders. Our guides state sizing quirks and fit checks for every pick so you can screen options before ordering.' },
+  { title: 'Materials in plain language', text: 'Merino wool regulates temperature and resists odour but dries slowly and costs more. Synthetics dry fast and last longer but can smell sooner. Down insulates superbly for its weight and collapses when wet; synthetic insulation keeps working damp but is bulkier. Leather palms grip and endure; synthetic palms dry faster. There is no universal winner — only the right match for your conditions.' },
+  { title: 'Waterproof ratings without the fog', text: 'A waterproof-breathable membrane keeps rain out while letting some vapour escape — some, not all. In hard effort you can wet out from the inside. Ratings and membrane names matter less than construction: sealed seams, storm flaps, cuff and hood design, and whether the face fabric still beads water or has wetted out. We explain construction, not just logos.' },
+];
+
+const planned = [
+  { title: 'Hiking Gloves vs Ski Gloves', status: 'Planned', text: 'Ski gloves are built for lifts and short efforts; hiking gloves for hours of movement and pole grip. Where each wins, and when one pair can do both.', covers: ['Warmth and dexterity compared', 'Cuff and gauntlet design', 'One-pair compromises'] },
+  { title: 'Merino Wool vs Synthetic Hiking Socks', status: 'Planned', text: 'Odour, drying, durability and cost per season — an honest head-to-head for the layer your feet live in.', covers: ['Temperature regulation', 'Blister behaviour', 'Lifespan and care'] },
+  { title: 'Best 20L Hiking Backpack', status: 'Planned', text: 'The sweet-spot daypack size, judged on carry comfort, organisation and weather protection rather than pocket count.', covers: ['Fit for different torsos', 'Hip-belt quality', 'Rain cover vs liner'] },
+  { title: 'Best Daypack for Hiking', status: 'Planned', text: 'From short local trails to full mountain days: how much capacity you really need and what to prioritise within it.', covers: ['Capacity by trip type', 'Back-panel ventilation', 'Essentials checklist'] },
+  { title: 'Carbon vs Aluminium Trekking Poles', status: 'Planned', text: 'Weight, stiffness, vibration and what happens when each material fails far from the trailhead.', covers: ['Failure modes compared', 'Repairability', 'Who benefits from carbon'] },
+  { title: 'How to Choose the Right Hiking Gear', status: 'Planned', text: 'Our framework article: define the job, set criteria, check evidence, and avoid the five purchases beginners most often regret.', covers: ['The decision framework', 'Budget allocation order', 'Regret-proofing checks'] },
+];
 ---
-<CategoryHub category="buying-guides" />
+<BaseLayout title="Buying Guides" description="Hiking buying guides that put fit, materials and use case first — capacity, sizing and weather protection explained before any shortlist.">
+  <PageHero
+    eyebrow="Buying Guides"
+    title="Choose by use case, not by marketing"
+    lede="Buyer education first: fit, materials, sizing and climate, explained plainly — so a shortlist actually matches the trail you have planned, and the budget you actually have."
+    crumb="Buying Guides"
+    chips={['Fit before features', 'Materials decoded', 'Budget-honest advice']}
+  />
+
+  {guides.length > 0 && (
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Published</p><h2>Latest buying guides</h2><div class="rule"></div></div>
+        <div class="grid grid-3">
+          {guides.map((guide) => (
+            <article class="card">
+              <span class="chip">Buying Guides</span>
+              <h3 style="margin-top:.8rem"><a href={`/guides/${guide.id}/`}>{guide.data.title}</a></h3>
+              <p>{guide.data.description}</p>
+              <p class="planned-note">{formatDate(guide.data.pubDate)}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Start with conditions</p>
+        <h2>What are you actually hiking in?</h2>
+        <div class="rule"></div>
+        <p>The same product can be excellent in one setting and wrong in another. Find your scenario first; the shortlist follows.</p>
+      </div>
+      <div class="grid grid-4">
+        {useCases.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <ul class="cover-list" style="color:var(--muted);padding-left:1.15rem">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Evergreen explainers</p>
+        <h2>The knowledge that outlasts product cycles</h2>
+        <div class="rule"></div>
+        <p>Models change every season. These principles do not — learn them once and every future purchase gets easier.</p>
+      </div>
+      <div class="grid grid-2">
+        {explainers.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">In preparation</p>
+        <h2>Planned buying guides</h2>
+        <div class="rule"></div>
+        <p>Labelled planned until published and verified. Each will state its criteria before its conclusions.</p>
+      </div>
+      <div class="grid grid-3">
+        {planned.map((guide) => (
+          <article class="card">
+            <span class="chip chip-status">{guide.status}</span>
+            <h3 style="margin-top:.8rem">{guide.title}</h3>
+            <p>{guide.text}</p>
+            <ul class="cover-list" style="color:var(--muted);padding-left:1.15rem">
+              {guide.covers.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <div class="callout" style="margin-top:2.4rem">
+        <p><strong>A note on prices:</strong> we do not print prices in our guides. They change by retailer, region and week, and a stale price helps no one. We describe price class and value instead, and you check the current figure where you buy. Affiliate links, where present, are disclosed before recommendations — <a href="/affiliate-disclosure/">read how that works</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

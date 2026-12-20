@@ -2,16 +2,20 @@
 import { SITE } from '../lib/site';
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
+<footer class="site-footer contours">
   <div class="wrap">
     <div class="footer-grid">
-      <div>
-        <p class="logo-text" style="color:#fff">Route &amp; Rucksack</p>
+      <div class="footer-brand">
+        <a class="logo" href="/" aria-label="Route & Rucksack home">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#24463A"/><path d="M8 46 L26 18 L36 34 L42 24 L56 46 Z" fill="none" stroke="#D6A94F" stroke-width="4" stroke-linejoin="round"/><path d="M22 25 L26 18 L31 26 L27 23 L24 27 Z" fill="#F3EBDD"/></svg>
+          <span class="logo-text" style="color:#fff">Route &amp; Rucksack<small style="color:#D6A94F">Hiking · Gear · Adventure</small></span>
+        </a>
         <p>{SITE.tagline}</p>
-        <p>Practical gear research for a global audience, paired with locally informed trekking guides for Pakistan.</p>
+        <p>Practical gear research for a global audience, paired with locally informed trekking guides for Pakistan’s northern mountains.</p>
+        <p><a class="text-link" style="color:#D6A94F" href="/rss.xml">Follow new guides via RSS →</a></p>
       </div>
       <nav aria-label="Explore">
-        <h3 style="color:#fff">Explore</h3>
+        <h3>Explore</h3>
         <ul>
           <li><a href="/gear-reviews/">Gear Reviews</a></li>
           <li><a href="/buying-guides/">Buying Guides</a></li>
@@ -20,20 +24,27 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
       <nav aria-label="About and policies">
-        <h3 style="color:#fff">About &amp; policies</h3>
+        <h3>About &amp; policies</h3>
         <ul>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li><a href="/privacy-policy/">Privacy Policy</a></li>
-          <li><a href="/terms/">Terms</a></li>
           <li><a href="/editorial-policy/">Editorial Policy</a></li>
           <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms</a></li>
         </ul>
       </nav>
+      <div>
+        <h3>Our promise</h3>
+        <div class="footer-disclosure">
+          <p style="margin-top:0">No invented ratings, prices or testing claims. Research-based guides say so, cite sources and carry a last-checked date.</p>
+          <p style="margin-bottom:0">Some links may be affiliate links, disclosed before recommendations. <a href="/affiliate-disclosure/">Read the disclosure</a>.</p>
+        </div>
+      </div>
     </div>
     <div class="footer-bottom">
       <span>© {year} Route &amp; Rucksack. All rights reserved.</span>
-      <span><a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></span>
+      <span>Trail conditions change — always verify before you travel.</span>
     </div>
   </div>
 </footer>
