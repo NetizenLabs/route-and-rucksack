@@ -17,7 +17,7 @@ Articles are pushed only when publish-ready. Note the initial commit in
 history contains early gloves research/draft material that was later removed
 from the tree; it was not erased from history.
 
-## Published guides (8)
+## Published guides (11)
 
 - [Best Hiking Gloves](https://routeandrucksack.site/guides/best-hiking-gloves/)
 - [Best Hiking Socks](https://routeandrucksack.site/guides/best-hiking-socks/)
@@ -27,9 +27,12 @@ from the tree; it was not erased from history.
 - [Best Rain Jackets for Hiking](https://routeandrucksack.site/guides/best-rain-jackets-hiking/)
 - [Fairy Meadows Trek](https://routeandrucksack.site/guides/fairy-meadows-trek/)
 - [Hunza Valley Hiking](https://routeandrucksack.site/guides/hunza-valley-hiking/)
+- [Trekking in Pakistan Packing List](https://routeandrucksack.site/guides/pakistan-packing-list/)
+- [Best Hiking Boots for Wide Feet](https://routeandrucksack.site/guides/best-hiking-boots-wide-feet/)
+- [Osprey Atmos AG 65 vs Gregory Paragon 60](https://routeandrucksack.site/guides/osprey-atmos-vs-gregory-paragon/)
 
-20 pages total. `sitemap-index.xml` lists 19 URLs, `robots.txt` allows all
-crawlers and declares the sitemap, RSS carries the 8 guides. Articles are bylined to founder/editor Abu Sufyan
+26 pages total. `robots.txt` allows all
+crawlers and declares the sitemap, RSS carries the 11 guides. Articles are bylined to founder/editor Abu Sufyan
 (/author/abu-sufyan/, bio from abusufyan.xyz). No affiliate
 links or printed prices are live yet.
 
