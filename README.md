@@ -160,8 +160,10 @@ Full analysis is local-only at `docs/research/competitor-analysis.md`.
 - [ ] Trademark check for “Route & Rucksack” (WIPO / IPO Pakistan).
 - [ ] Google Search Console: verify property, submit
       `https://routeandrucksack.site/sitemap-index.xml`.
-- [ ] GA4: create property, set `PUBLIC_GA4_MEASUREMENT_ID` in Vercel env
-      vars (see `.env.example`; no ID is invented in code).
+- [x] GA4 installed 2026-12-20: measurement ID `G-MQ9T8NBL1S` (account
+      421545735, property 571101551), gtag.js in `BaseLayout.astro`
+      production-only with `anonymize_ip`; `PUBLIC_GA4_MEASUREMENT_ID`
+      env var overrides the hardcoded public default.
 - [ ] Check Vercel plan terms for commercial/affiliate use.
 - [ ] Affiliate applications: AvantLink + Impact (REI/Osprey/Patagonia)
       first, Amazon later.

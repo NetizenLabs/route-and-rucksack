@@ -25,7 +25,10 @@ const {
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = image ? new URL(image, SITE.url).href : undefined;
 const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
-const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+// GA4 measurement ID is public (visible in page source); env var overrides.
+const ga4Id = import.meta.env.PROD
+  ? import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || 'G-MQ9T8NBL1S'
+  : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -58,7 +61,7 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', ga4Id);
+          gtag('config', ga4Id, { anonymize_ip: true });
         </script>
       </>
     )}
