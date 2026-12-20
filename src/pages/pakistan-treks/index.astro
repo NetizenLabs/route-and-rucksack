@@ -27,6 +27,7 @@ const planned = [
 ];
 ---
 <BaseLayout title="Pakistan Treks" description="Pakistan trekking guides in preparation — Fairy Meadows, K2 Base Camp, Hunza and Rakaposhi, with logistics verified and dated before publication.">
+  <style set:html={`:root{--hero-img:url("${heroImage}")}`}></style>
   <PageHero
     eyebrow="Pakistan Treks"
     title="Pakistan’s great trails, planned properly"
@@ -65,7 +66,7 @@ const planned = [
         {destinations.map((dest) => (
           <article class="guide-card">
             <div class="guide-card-top" style="min-height:220px">
-              <img src={heroImage} alt="" style={`object-position:${dest.pos}`} loading="lazy" />
+              <div class="card-bg" style={`background-position:${dest.pos}`} aria-hidden="true"></div>
               <span class="chip">{dest.name}</span>
               <span class="chip chip-status">Guide in preparation</span>
             </div>

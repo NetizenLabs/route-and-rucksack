@@ -27,6 +27,7 @@ const planned = [
 ];
 ---
 <BaseLayout title="Gear Reviews" description="Research-based hiking gear reviews and comparisons — gloves, socks, backpacks, trekking poles, boots and jackets, with sources and honest trade-offs.">
+  <style set:html={`:root{--hero-img:url("${heroImage}")}`}></style>
   <PageHero
     eyebrow="Gear Reviews"
     title="Gear compared on evidence, not hype"
@@ -65,7 +66,7 @@ const planned = [
         {categories.map((cat) => (
           <article class="guide-card">
             <div class="guide-card-top">
-              <img src={heroImage} alt="" style={`object-position:${cat.pos}`} loading="lazy" />
+              <div class="card-bg" style={`background-position:${cat.pos}`} aria-hidden="true"></div>
               <span class="chip">{cat.name}</span>
             </div>
             <div class="guide-card-body">

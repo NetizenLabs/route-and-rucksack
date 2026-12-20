@@ -45,6 +45,7 @@ const faqs = [
 ];
 ---
 <BaseLayout title={SITE.name} description={SITE.description}>
+  <style set:html={`:root{--hero-img:url("${heroImage}")}`}></style>
   <section class="hero">
     <img src={heroImage} alt="Hiker with a backpack and trekking poles walking a rocky alpine trail toward snow-covered peaks" fetchpriority="high" />
     <div class="wrap">
@@ -98,7 +99,7 @@ const faqs = [
       </div>
       <div class="grid grid-3">
         <a class="media-card" href="/gear-reviews/">
-          <img src={heroImage} alt="" style="object-position:78% 45%" loading="lazy" />
+          <div class="card-bg" style="background-position:78% 45%" aria-hidden="true"></div>
           <div class="media-card-body">
             <span class="chip chip-gold">Gear</span>
             <h3>Gear Reviews</h3>
@@ -107,7 +108,7 @@ const faqs = [
           </div>
         </a>
         <a class="media-card" href="/pakistan-treks/">
-          <img src={heroImage} alt="" style="object-position:35% 30%" loading="lazy" />
+          <div class="card-bg" style="background-position:35% 30%" aria-hidden="true"></div>
           <div class="media-card-body">
             <span class="chip chip-gold">Destinations</span>
             <h3>Pakistan Treks</h3>
@@ -116,7 +117,7 @@ const faqs = [
           </div>
         </a>
         <a class="media-card" href="/hiking-tips/">
-          <img src={heroImage} alt="" style="object-position:55% 65%" loading="lazy" />
+          <div class="card-bg" style="background-position:55% 65%" aria-hidden="true"></div>
           <div class="media-card-body">
             <span class="chip chip-gold">Skills</span>
             <h3>Hiking Tips</h3>
@@ -140,7 +141,7 @@ const faqs = [
         {featured.map((guide) => (
           <article class="guide-card">
             <div class="guide-card-top">
-              <img src={heroImage} alt="" style={`object-position:${guide.pos}`} loading="lazy" />
+              <div class="card-bg" style={`background-position:${guide.pos}`} aria-hidden="true"></div>
               <span class="chip">{guide.chip}</span>
               <span class="chip chip-status">{guide.status}</span>
             </div>
@@ -169,7 +170,7 @@ const faqs = [
       <div class="grid grid-4">
         {destinations.map((dest) => (
           <article class="dest-card">
-            <img src={heroImage} alt="" style={`object-position:${dest.pos}`} loading="lazy" />
+            <div class="card-bg" style={`background-position:${dest.pos}`} aria-hidden="true"></div>
             <div class="dest-body">
               <span class="chip chip-status">Guide in preparation</span>
               <h3 style="margin-top:.7rem">{dest.name}</h3>
@@ -188,7 +189,7 @@ const faqs = [
   <section class="section" aria-labelledby="manifesto">
     <div class="wrap split">
       <figure class="split-media">
-        <img src={heroImage} alt="Hiker crossing rocky alpine terrain beneath snow-covered peaks" style="object-position:68% 40%" loading="lazy" />
+        <div class="card-bg" style="background-position:68% 40%" role="img" aria-label="Hiker crossing rocky alpine terrain beneath snow-covered peaks"></div>
         <figcaption>Gear guidance for the world. Trekking insight from Pakistan.</figcaption>
       </figure>
       <div>
