@@ -56,6 +56,10 @@ sources:
     note: "Open vs restricted zones; accessed 2026-12-20"
 ---
 
+import ArticleFigure from '../../components/ArticleFigure.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import { IMAGES } from '../../lib/images';
+
 Hunza is the Karakoram at its most walkable: terraced orchards and
 stone villages under 7,000 m peaks, two restored forts, glacier
 viewpoints an hour from your guesthouse, and — if you want it — a
@@ -84,6 +88,8 @@ are described by category — carry cash and confirm locally.
   visa; registration and checkpoints apply (unconfirmed: trek rules)
 
 ## Why Hunza works for hikers
+
+<ArticleFigure image={IMAGES.rakaposhi} caption="Rakaposhi towering over the Hunza Valley." />
 
 Most Karakoram trekking demands permits, porters and a week of
 walking. Hunza inverts that: the Karakoram Highway threads the whole
@@ -135,6 +141,8 @@ wear the life jacket, agree the trip before boarding, and do not
 treat the deep, cold water as a swimming lake.
 
 ## Karimabad hikes
+
+<ArticleFigure image={IMAGES.baltitFort} caption="Baltit Fort above Karimabad." />
 
 ### Baltit Fort
 
@@ -211,6 +219,8 @@ porters arrange in Minapin; any Diran glacier crossing is a separate
 undertaking where a guide is essential.
 
 ## Upper Hunza: Gulmit, Passu and beyond
+
+<ArticleFigure image={IMAGES.passuCones} caption="Passu Cones above the Hunza River." />
 
 Gulmit is the practical Gojal base — more guesthouses, food and
 services — while Passu, directly under the serrated Passu Cones
@@ -293,6 +303,8 @@ genuinely unclear permit positions in current sources — take local
 operator advice before planning either (unconfirmed).
 
 ## Sample itineraries
+
+<ArticleFigure image={IMAGES.hussainiBridge} caption="Hussaini suspension bridge in Gojal, Upper Hunza." />
 
 **3 days, Karimabad base.** Day 1: Baltit Fort and old Karimabad,
 Eagle's Nest for sunset. Day 2: Ultar Meadows with a guide. Day 3:
@@ -394,10 +406,14 @@ and it is one of the great easy-access hiking valleys in Asia.
 
 ## Related guides
 
-- [Fairy Meadows Trek](/guides/fairy-meadows-trek/) — combine both in one Karakoram trip
-- [Best Trekking Poles](/guides/best-trekking-poles/) — for Ultar's steep gorge path
-- [Best Rain Jackets for Hiking](/guides/best-rain-jackets-hiking/) — storm backup in a rain-shadow valley
-- [Pakistan Treks](/pakistan-treks/) — more destination guides
+<RelatedGuides
+  items={[
+    { title: 'Fairy Meadows Trek', href: '/guides/fairy-meadows-trek/', note: 'combine both in one Karakoram trip', image: IMAGES.fairyMeadowsCamps },
+    { title: 'Best Trekking Poles', href: '/guides/best-trekking-poles/', note: 'for Ultar’s steep gorge path', image: IMAGES.poles },
+    { title: 'Best Rain Jackets for Hiking', href: '/guides/best-rain-jackets-hiking/', note: 'storm backup in a rain-shadow valley', image: IMAGES.jackets },
+    { title: 'Pakistan Treks', href: '/pakistan-treks/', note: 'more destination guides', image: IMAGES.pakistanTreks },
+  ]}
+/>
 
 *Last checked: Dec 2026. Roads, rules, seasonal opening and local
 practice change — re-verify permits, road status and government travel

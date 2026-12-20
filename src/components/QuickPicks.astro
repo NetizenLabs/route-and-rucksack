@@ -1,14 +1,15 @@
 ---
-interface Pick { label: string; title: string; suits: string; }
+interface Pick { label: string; title: string; suits: string; href?: string; }
 interface Props { picks: Pick[]; }
 const { picks } = Astro.props;
 ---
-<div class="grid grid-4">
+<div class="qp-grid">
   {picks.map((pick) => (
-    <article class="card">
-      <span class="chip">{pick.label}</span>
+    <article class="qp-card">
+      <span class="qp-chip">{pick.label}</span>
       <h3>{pick.title}</h3>
       <p>{pick.suits}</p>
+      {pick.href && <a class="qp-link" href={pick.href}>Read our take <span aria-hidden="true">↓</span></a>}
     </article>
   ))}
 </div>

@@ -75,6 +75,9 @@ sources:
 import QuickPicks from '../../components/QuickPicks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ProsCons from '../../components/ProsCons.astro';
+import ArticleFigure from '../../components/ArticleFigure.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import { IMAGES } from '../../lib/images';
 
 The best hiking gloves are not simply the warmest pair you can find. They are
 the pair that matches your weather, pace and tolerance for cold hands while
@@ -90,14 +93,16 @@ so instead of smoothing it over.
 
 <QuickPicks
   picks={[
-    { label: 'Best overall waterproof', title: 'Outdoor Research Sureshot Pro Glove', suits: 'For active hikers who want a waterproof insert, leather palm and usable dexterity without a bulky gauntlet.' },
-    { label: 'Best budget gauntlet', title: 'The North Face Montana Gloves', suits: 'For beginners who want warm gauntlet coverage in men’s and women’s versions and can live without touchscreen use.' },
-    { label: 'Best cold-weather glove', title: 'Black Diamond Guide Gloves', suits: 'For severe cold and wet snow where warmth, durability and a removable liner matter more than dexterity.' },
-    { label: 'Best liner', title: 'Smartwool Liner Glove', suits: 'For layering under shells or mittens, and for mild days when a thin touchscreen layer is enough.' },
-    { label: 'Best active windproof', title: 'Outdoor Research Stormtracker Sensor Windbloc', suits: 'For dry, windy hiking where dexterity matters. Water-resistant, not waterproof.' },
-    { label: 'Best mitten alternative', title: 'Black Diamond Mercury Mitts', suits: 'For deep cold, stops and cold-handed hikers who will trade finger dexterity for warmth.' },
+    { label: 'Best overall waterproof', title: 'Outdoor Research Sureshot Pro Glove', suits: 'For active hikers who want a waterproof insert, leather palm and usable dexterity without a bulky gauntlet.' , href: '#best-overall-waterproof-outdoor-research-sureshot-pro-glove' },
+    { label: 'Best budget gauntlet', title: 'The North Face Montana Gloves', suits: 'For beginners who want warm gauntlet coverage in men’s and women’s versions and can live without touchscreen use.' , href: '#best-budget-gauntlet-the-north-face-montana-gloves' },
+    { label: 'Best cold-weather glove', title: 'Black Diamond Guide Gloves', suits: 'For severe cold and wet snow where warmth, durability and a removable liner matter more than dexterity.' , href: '#best-cold-weather-glove-black-diamond-guide-gloves' },
+    { label: 'Best liner', title: 'Smartwool Liner Glove', suits: 'For layering under shells or mittens, and for mild days when a thin touchscreen layer is enough.' , href: '#best-liner-smartwool-liner-glove' },
+    { label: 'Best active windproof', title: 'Outdoor Research Stormtracker Sensor Windbloc', suits: 'For dry, windy hiking where dexterity matters. Water-resistant, not waterproof.' , href: '#best-active-windproof-outdoor-research-stormtracker-sensor-windbloc' },
+    { label: 'Best mitten alternative', title: 'Black Diamond Mercury Mitts', suits: 'For deep cold, stops and cold-handed hikers who will trade finger dexterity for warmth.' , href: '#best-mitten-alternative-black-diamond-mercury-mitts' },
   ]}
 />
+
+<ArticleFigure image={IMAGES.decemberSnow} caption="Warmth is only half the job: grip and dexterity decide whether gloves stay on. Illustrative photo — not a specific product recommended here." />
 
 ## How we choose
 
@@ -392,6 +397,8 @@ or phones, or who hikes mostly in mild winter conditions.
 fingers in severe cold, or a Smartwool liner inside a shell glove for a more
 adjustable system.
 
+<ArticleFigure image={IMAGES.winterHiker} caption="Layered handwear for cold, windy trails. Illustrative photo — not a specific product recommended here." />
+
 ## Buying advice
 
 ### Fit and sizing
@@ -466,9 +473,15 @@ when gear is put away wet.
 - Forgetting a dry spare layer on multi-day or high-altitude treks, where a
   wet glove can become a safety issue rather than a comfort issue.
 
+<ArticleFigure image={IMAGES.leatherGloves} caption="Leather palms add grip and durability in wet snow. Illustrative photo — not a specific product recommended here." />
+
 ## Related guides
 
-- [Best Rain Jackets for Hiking](/guides/best-rain-jackets-hiking/) — shells that keep the weather off your layers, gloves included
-- [Best Hiking Boots](/guides/best-hiking-boots/) — footwear for the same cold, wet trails
-- [Fairy Meadows Trek](/guides/fairy-meadows-trek/) — packing context for cold, high trails in Pakistan
-- [Gear Reviews](/gear-reviews/) — more research-based gear guides
+<RelatedGuides
+  items={[
+    { title: 'Best Rain Jackets for Hiking', href: '/guides/best-rain-jackets-hiking/', note: 'shells that keep the weather off your layers, gloves included', image: IMAGES.jackets },
+    { title: 'Best Hiking Boots', href: '/guides/best-hiking-boots/', note: 'footwear for the same cold, wet trails', image: IMAGES.boots },
+    { title: 'Fairy Meadows Trek', href: '/guides/fairy-meadows-trek/', note: 'packing context for cold, high trails in Pakistan', image: IMAGES.fairyMeadowsCamps },
+    { title: 'Gear Reviews', href: '/gear-reviews/', note: 'more research-based gear guides', image: IMAGES.gearReviews },
+  ]}
+/>

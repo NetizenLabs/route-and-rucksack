@@ -41,6 +41,21 @@ export const IMAGES = {
   rakaposhi: img('Rakaposhi view.jpg', 'Rakaposhi towering over the Hunza Valley, Pakistan', 'Maria Ly', 'CC BY 2.0'),
   wilderness: img('Alone in the unspoilt wilderness (Unsplash).jpg', 'Lone hiker standing on rocks above a sunlit mountain valley', 'David Marcu', 'CC0'),
   summitHikers: img('Filignano hikes (Unsplash).jpg', 'Hikers standing on a rocky mountain summit under a blue sky', 'Fabrizio Verrecchia', 'CC0'),
+  bootsTrail: img('These boots are made for walking - Flickr - brewbooks (1).jpg', 'Worn hiking boots resting on a trail', 'brewbooks', 'CC BY-SA 2.0'),
+  pinkSocks: img('Pink Socks Brown Boots (27506069530).jpg', 'Pink hiking socks worn with brown boots', 'Daniel Walker', 'CC BY-SA 2.0'),
+  tentBackpack: img('Tent, sleeping bag, and backpack.jpg', 'Tent, sleeping bag and backpack laid out at camp', 'Steve Bittinger', 'CC BY 2.0'),
+  backpackPoles: img('A backpack with trekking poles and shoes.jpg', 'Backpack with trekking poles and trail shoes leaning against it', 'SGrabarczuk (WMF)', 'CC BY-SA 4.0'),
+  rainHiking: img('Hiking in the rain (27629749921).jpg', 'Hiker in a rain jacket walking a wet trail in the rain', 'k.isikawa_G3', 'CC BY 2.0'),
+  rainSvalbard: img('Hiking in the rain on Svalbard.jpg', 'Hikers in waterproof shells crossing wet tundra in the rain on Svalbard', 'Christoph Strässler', 'CC BY-SA 2.0'),
+  decemberSnow: img('December snow! (5411503193).jpg', 'Gloved hand holding fresh December snow', 'Savannah Lewis', 'CC BY 2.0'),
+  leatherGloves: img('Leather gloves and ear warmers.jpg', 'Leather winter gloves with ear warmers', 'Kristin (Oslo)', 'CC BY 2.0'),
+  fairyBaseCamp: img('Nanga Parbat (Fairy Meadows).jpg', 'Nanga Parbat rising above Fairy Meadows, Pakistan', 'Zaki Khan89', 'CC BY-SA 4.0'),
+  beyalCamp: img('Beyal Camp, Nanga Parbat.JPG', 'Beyal Camp beneath Nanga Parbat, Pakistan', 'Qureshi', 'CC BY-SA 3.0'),
+  passuCones: img('Passu Cones and the Hunza River.jpg', 'Passu Cones above the Hunza River, Pakistan', 'Aly Ahmad1991', 'CC BY-SA 4.0'),
+  hussainiBridge: img('Hussaini Suspension Bridge-Gojal Upper Hunza.jpg', 'Hussaini suspension bridge over the Hunza River, Gojal', 'Fareena Khan', 'CC BY-SA 4.0'),
+  baltitFort: img('Baltit Fort, Karimabad, Hunza, Gilgit Baltistan.jpg', 'Baltit Fort above Karimabad in Hunza, Pakistan', 'Fassifarooq', 'CC BY-SA 4.0'),
+  attabadLake: img('Attabad Lake, Hunza Pakistan.jpg', 'Turquoise water of Attabad Lake in Hunza, Pakistan', 'Hassanzealous', 'CC BY-SA 4.0'),
+  hoparGlacier: img('Hopar Glacier, Nagar Valley.jpg', 'Debris-covered Hopar Glacier in Nagar Valley, Pakistan', 'Mobeen Saeed', 'CC BY-SA 4.0'),
 } as const;
 
 export const PHOTO_CREDITS: CardImage[] = Object.values(IMAGES);

@@ -1,0 +1,10 @@
+---
+import type { CardImage } from '../lib/images';
+interface Props { image: CardImage; caption: string; }
+const { image, caption } = Astro.props;
+const sized = (w: number) => image.src.replace(/width=\d+/, `width=${w}`);
+---
+<figure class="article-figure">
+  <img src={sized(1100)} srcset={`${sized(640)} 640w, ${sized(900)} 900w, ${sized(1300)} 1300w`} sizes="(max-width: 760px) 100vw, 950px" alt={image.alt} loading="lazy" decoding="async" />
+  <figcaption>{caption} <span class="fig-credit">Photo: {image.credit}, {image.licence}, via <a href={image.source} rel="noopener">Wikimedia Commons</a>.</span></figcaption>
+</figure>

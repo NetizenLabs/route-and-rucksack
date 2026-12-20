@@ -83,6 +83,9 @@ sources:
 import QuickPicks from '../../components/QuickPicks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ProsCons from '../../components/ProsCons.astro';
+import ArticleFigure from '../../components/ArticleFigure.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import { IMAGES } from '../../lib/images';
 
 Trekking poles look simple until one collapses on a descent, snaps between
 rocks, or spends a whole trek slipping shorter every hour. The differences
@@ -110,15 +113,17 @@ where sources allow, or flagged as unconfirmed.
 
 <QuickPicks
   picks={[
-    { label: 'Best overall', title: 'Black Diamond Pursuit', suits: 'For most hikers: cork comfort, metal FlickLock+ security, aluminium durability, snow baskets included.' },
-    { label: 'Best budget', title: 'Black Diamond Trail Back', suits: 'For durability per tier: a heavy, basic, trusted workhorse that reviewers keep crowning on value.' },
-    { label: 'Best ultralight', title: 'Durston Iceline (Gen 2)', suits: 'For light kits and shelter pitches: adjustable carbon with the strongest durability evidence at this weight.' },
-    { label: 'Best folding / travel', title: 'Black Diamond Distance Carbon FLZ', suits: 'For small packs and travel: Z-fold pack size with 15 cm of adjustment most folders lack.' },
-    { label: 'Best heavy-load / durability', title: 'REI Co-op Traverse', suits: 'For heavy packs and rough ground: thick aluminium, metal lever locks, extended cork grip.' },
-    { label: 'Best women / smaller hands', title: 'Leki Cressida FX Carbon', suits: 'For smaller hands: explicitly compact grip, folding packability, strong locks — capped at 120 cm.' },
-    { label: 'Best value carbon', title: 'Cascade Mountain Tech Carbon Fiber Quick Lock', suits: 'For casual day hiking on a budget: cork, carbon and a full accessory kit, with lock caveats.' },
+    { label: 'Best overall', title: 'Black Diamond Pursuit', suits: 'For most hikers: cork comfort, metal FlickLock+ security, aluminium durability, snow baskets included.' , href: '#best-overall-black-diamond-pursuit' },
+    { label: 'Best budget', title: 'Black Diamond Trail Back', suits: 'For durability per tier: a heavy, basic, trusted workhorse that reviewers keep crowning on value.' , href: '#best-budget-black-diamond-trail-back' },
+    { label: 'Best ultralight', title: 'Durston Iceline (Gen 2)', suits: 'For light kits and shelter pitches: adjustable carbon with the strongest durability evidence at this weight.' , href: '#best-ultralight-durston-iceline-gen-2' },
+    { label: 'Best folding / travel', title: 'Black Diamond Distance Carbon FLZ', suits: 'For small packs and travel: Z-fold pack size with 15 cm of adjustment most folders lack.' , href: '#best-folding--travel-black-diamond-distance-carbon-flz' },
+    { label: 'Best heavy-load / durability', title: 'REI Co-op Traverse', suits: 'For heavy packs and rough ground: thick aluminium, metal lever locks, extended cork grip.' , href: '#best-heavy-load--durability-rei-co-op-traverse' },
+    { label: 'Best women / smaller hands', title: 'Leki Cressida FX Carbon', suits: 'For smaller hands: explicitly compact grip, folding packability, strong locks — capped at 120 cm.' , href: '#best-women--smaller-hands-leki-cressida-fx-carbon' },
+    { label: 'Best value carbon', title: 'Cascade Mountain Tech Carbon Fiber Quick Lock', suits: 'For casual day hiking on a budget: cork, carbon and a full accessory kit, with lock caveats.' , href: '#best-value-carbon-cascade-mountain-tech-carbon-fiber-quick-lock' },
   ]}
 />
+
+<ArticleFigure image={IMAGES.backpackPoles} caption="Poles earn their keep on descents and heavy-load days. Illustrative photo — not a specific product recommended here." />
 
 ## How we choose
 
@@ -451,6 +456,8 @@ steep descents with a heavy pack, river crossings, remote Pakistan treks.
 and a large step up in lock trust, or the Fizan Compact 3 for budget
 ultralight aluminium with a bend-not-snap failure mode.
 
+<ArticleFigure image={IMAGES.descent} caption="Plant, step, repeat: technique matters as much as the pole. Illustrative photo — not a specific product recommended here." />
+
 ## Buying advice
 
 ### Carbon versus aluminium
@@ -541,9 +548,15 @@ ignoring minimum length as a shorter hiker; leaving snow baskets at home for
 spring snow; never checking lock tension; and gripping hard with straps
 unused, which wastes the main benefit and blisters hands.
 
+<ArticleFigure image={IMAGES.baltoro} caption="On glacier approaches, poles add balance on shifting ground. Illustrative photo." />
+
 ## Related guides
 
-- [Best Hiking Backpacks](/guides/best-hiking-backpacks/) — packs that carry well with poles in hand
-- [Best Hiking Boots](/guides/best-hiking-boots/) — grip and support on rough descents
-- [Hunza Valley Hiking Guide](/guides/hunza-valley-hiking/) — steep gorge paths where poles earn their keep
-- [Gear Reviews](/gear-reviews/) — more research-based gear guides
+<RelatedGuides
+  items={[
+    { title: 'Best Hiking Backpacks', href: '/guides/best-hiking-backpacks/', note: 'packs that carry well with poles in hand', image: IMAGES.backpacksTrail },
+    { title: 'Best Hiking Boots', href: '/guides/best-hiking-boots/', note: 'grip and support on rough descents', image: IMAGES.boots },
+    { title: 'Hunza Valley Hiking Guide', href: '/guides/hunza-valley-hiking/', note: 'steep gorge paths where poles earn their keep', image: IMAGES.hunza },
+    { title: 'Gear Reviews', href: '/gear-reviews/', note: 'more research-based gear guides', image: IMAGES.gearReviews },
+  ]}
+/>

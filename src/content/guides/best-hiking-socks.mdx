@@ -72,6 +72,9 @@ sources:
 import QuickPicks from '../../components/QuickPicks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ProsCons from '../../components/ProsCons.astro';
+import ArticleFigure from '../../components/ArticleFigure.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import { IMAGES } from '../../lib/images';
 
 Good hiking socks do quiet, essential work: they manage sweat, reduce
 friction, cushion your stride and keep feet comfortable inside footwear that
@@ -90,14 +93,16 @@ checked on 2026-12-20.
 
 <QuickPicks
   picks={[
-    { label: 'Best overall', title: 'Darn Tough Hiker Micro Crew Midweight', suits: 'For most hikers, most of the year: durable merino blend, stay-put fit and a lifetime guarantee.' },
-    { label: 'Best budget', title: 'REI Co-op Mountain Merino Lightweight Crew', suits: 'For beginners building a kit: real merino performance at a lower relative tier, if the looser fit suits your feet.' },
-    { label: 'Best long-distance', title: 'Farm to Feet Damascus Crew', suits: 'For thru-hikes and long backpacking days: targeted cushion, fast drying and US materials and construction.' },
-    { label: 'Best lightweight / summer', title: 'Darn Tough Light Hiker Micro Crew', suits: 'For hot trails and trail runners: breathable, quick-drying and durable, with light underfoot cushion.' },
-    { label: 'Best cold-weather', title: 'Smartwool Mountaineer Classic Edition Crew', suits: 'For winter boots and frigid camps: maximum cushion and warmth, if your boots have the volume.' },
-    { label: 'Best blister-prone', title: 'Injinji Trail Midweight Crew', suits: 'For toes that blister against each other: five-toe separation that reviewers credit with fewer hotspots.' },
+    { label: 'Best overall', title: 'Darn Tough Hiker Micro Crew Midweight', suits: 'For most hikers, most of the year: durable merino blend, stay-put fit and a lifetime guarantee.' , href: '#best-overall-darn-tough-hiker-micro-crew-midweight' },
+    { label: 'Best budget', title: 'REI Co-op Mountain Merino Lightweight Crew', suits: 'For beginners building a kit: real merino performance at a lower relative tier, if the looser fit suits your feet.' , href: '#best-budget-rei-co-op-mountain-merino-wool-lightweight-crew' },
+    { label: 'Best long-distance', title: 'Farm to Feet Damascus Crew', suits: 'For thru-hikes and long backpacking days: targeted cushion, fast drying and US materials and construction.' , href: '#best-long-distance-farm-to-feet-damascus-crew-light-targeted-cushion' },
+    { label: 'Best lightweight / summer', title: 'Darn Tough Light Hiker Micro Crew', suits: 'For hot trails and trail runners: breathable, quick-drying and durable, with light underfoot cushion.' , href: '#best-lightweight--summer-darn-tough-light-hiker-micro-crew-lightweight' },
+    { label: 'Best cold-weather', title: 'Smartwool Mountaineer Classic Edition Crew', suits: 'For winter boots and frigid camps: maximum cushion and warmth, if your boots have the volume.' , href: '#best-cold-weather-smartwool-mountaineer-classic-edition-crew' },
+    { label: 'Best blister-prone', title: 'Injinji Trail Midweight Crew', suits: 'For toes that blister against each other: five-toe separation that reviewers credit with fewer hotspots.' , href: '#best-blister-prone-injinji-trail-midweight-crew' },
   ]}
 />
+
+<ArticleFigure image={IMAGES.pinkSocks} caption="Cushion and height change how a boot fits. Illustrative photo — not a specific product recommended here." />
 
 ## How we choose
 
@@ -421,6 +426,8 @@ cushion and friction-reducing design in a conventional sock — noting its
 evidence base is mostly running tests and owner reports are split on
 shrinkage and tightness.
 
+<ArticleFigure image={IMAGES.bootsTrail} caption="Sock choice matters most inside a stiff, loaded boot. Illustrative photo — not a specific product recommended here." />
+
 ## Buying advice
 
 ### Fibre: merino, synthetic, or blend
@@ -495,9 +502,15 @@ cover does not.
 - Carrying no spare pair on multi-day or winter treks, where a wet sock is a
   safety issue, not just discomfort.
 
+<ArticleFigure image={IMAGES.wilderness} caption="Dry spare socks are small insurance on long days. Illustrative photo — not a specific product recommended here." />
+
 ## Related guides
 
-- [Best Hiking Boots](/guides/best-hiking-boots/) — fit boots wearing the socks you will hike in
-- [Best Hiking Backpacks](/guides/best-hiking-backpacks/) — carrying spare pairs and everything else
-- [Hunza Valley Hiking Guide](/guides/hunza-valley-hiking/) — day hikes where sock choice matters
-- [Gear Reviews](/gear-reviews/) — more research-based gear guides
+<RelatedGuides
+  items={[
+    { title: 'Best Hiking Boots', href: '/guides/best-hiking-boots/', note: 'fit boots wearing the socks you will hike in', image: IMAGES.boots },
+    { title: 'Best Hiking Backpacks', href: '/guides/best-hiking-backpacks/', note: 'carrying spare pairs and everything else', image: IMAGES.backpacksTrail },
+    { title: 'Hunza Valley Hiking Guide', href: '/guides/hunza-valley-hiking/', note: 'day hikes where sock choice matters', image: IMAGES.hunza },
+    { title: 'Gear Reviews', href: '/gear-reviews/', note: 'more research-based gear guides', image: IMAGES.gearReviews },
+  ]}
+/>

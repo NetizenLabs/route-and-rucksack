@@ -65,7 +65,8 @@ if (data.faq.length > 0) {
   jsonLd={jsonLd}
   noindex={data.draft}
 >
-  <article class="narrow">
+  <article class="article-shell">
+    <header class="article-head">
     <Breadcrumbs
       items={[
         { label: 'Home', href: '/' },
@@ -90,18 +91,23 @@ if (data.faq.length > 0) {
     <AffiliateDisclosure />
 
     {data.heroImage && (
-      <img src={data.heroImage} alt={data.heroImageAlt ?? ''} style="border-radius:var(--radius);margin:1.4rem 0" />
+      <figure class="article-hero">
+        <img src={data.heroImage} alt={data.heroImageAlt ?? ''} fetchpriority="high" />
+      </figure>
     )}
+    </header>
+    <div class="article-layout">
 
     {toc.length > 0 && (
-      <nav class="toc" aria-label="Table of contents">
+      <aside class="toc" aria-label="Table of contents">
         <strong>On this page</strong>
         <ul>
           {toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
         </ul>
-      </nav>
+      </aside>
     )}
 
+    <div class="article-main">
     <div class="article-body">
       <Content />
     </div>
@@ -130,5 +136,7 @@ if (data.faq.length > 0) {
     <AuthorBox author={data.author} researchBased={data.researchBased} handsOn={data.handsOn} />
 
     <p><a href={category.href}>← More {category.label.toLowerCase()}</a></p>
+    </div>
+    </div>
   </article>
 </BaseLayout>

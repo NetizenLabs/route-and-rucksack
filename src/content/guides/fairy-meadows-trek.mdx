@@ -61,6 +61,10 @@ sources:
     note: "Baseline history/geography; some claims old, cross-checked; accessed 2026-12-20"
 ---
 
+import ArticleFigure from '../../components/ArticleFigure.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import { IMAGES } from '../../lib/images';
+
 Fairy Meadows is a green alpine meadow and pine forest at about 3,300 m,
 facing the immense north face of Nanga Parbat (8,126 m, the world's
 ninth-highest mountain). Locally called Joot, it is summer pasture for
@@ -94,6 +98,8 @@ rates are set locally and change by season.
   electricity, no ATM, assume no mobile signal.
 
 ## How to get there
+
+<ArticleFigure image={IMAGES.fairyBaseCamp} caption="Nanga Parbat above Fairy Meadows." />
 
 ### Step 1: Islamabad to Raikot Bridge
 
@@ -188,6 +194,8 @@ approaching from the north.
 
 ## Beyal Camp, the viewpoint and base camp
 
+<ArticleFigure image={IMAGES.beyalCamp} caption="Beyal Camp, on the way toward the Rakhiot base camp viewpoint." />
+
 From Fairy Meadows, a gentler forest path follows a stream to **Beyal
 Camp** (about 3,500 m) in roughly 1–2 hours; distance claims range from
 about 3 to 5 km, so trust the time more than the kilometres. Beyal is a
@@ -275,6 +283,8 @@ recent accounts report inconsistently. Carry your passport and copies,
 and let your driver or operator handle checkpoint formalities.
 
 ## Best time to visit
+
+<ArticleFigure image={IMAGES.fairyMeadows} caption="Nanga Parbat and the Rakhiot Glacier from Fairy Meadows." />
 
 Plan on **June to September**. Huts typically open late May or June and
 close in October as snow arrives; November to April the meadow is
@@ -372,10 +382,14 @@ visitors, and a few words of greeting go a long way.
 
 ## Related guides
 
-- [Hunza Valley Hiking Guide](/guides/hunza-valley-hiking/) — combine both in one Karakoram trip
-- [Best Hiking Boots](/guides/best-hiking-boots/) — footwear for the climb and the moraine
-- [Best Hiking Backpacks](/guides/best-hiking-backpacks/) — porter-supported or self-supported packing
-- [Pakistan Treks](/pakistan-treks/) — more destination guides
+<RelatedGuides
+  items={[
+    { title: 'Hunza Valley Hiking Guide', href: '/guides/hunza-valley-hiking/', note: 'combine both in one Karakoram trip', image: IMAGES.hunza },
+    { title: 'Best Hiking Boots', href: '/guides/best-hiking-boots/', note: 'footwear for the climb and the moraine', image: IMAGES.boots },
+    { title: 'Best Hiking Backpacks', href: '/guides/best-hiking-backpacks/', note: 'porter-supported or self-supported packing', image: IMAGES.backpacksTrail },
+    { title: 'Pakistan Treks', href: '/pakistan-treks/', note: 'more destination guides', image: IMAGES.pakistanTreks },
+  ]}
+/>
 
 *Last checked: Dec 2026. Roads, rules, seasonal opening and local
 practice change — re-verify permits, track status and government travel

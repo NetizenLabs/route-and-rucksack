@@ -83,6 +83,9 @@ sources:
 import QuickPicks from '../../components/QuickPicks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ProsCons from '../../components/ProsCons.astro';
+import ArticleFigure from '../../components/ArticleFigure.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import { IMAGES } from '../../lib/images';
 
 Boots are where hiking gear marketing goes to exaggerate: "waterproof" that
 wets out, "ankle support" that no study has tied to fewer sprains, leather
@@ -103,15 +106,17 @@ Specs are current figures checked on 2026-12-20.
 
 <QuickPicks
   picks={[
-    { label: 'Best overall', title: 'Salomon X Ultra 5 Mid GTX', suits: 'For most hikers: light, stable, grippy and durable for a mid boot, in men’s and women’s versions.' },
-    { label: 'Best budget / value', title: 'Merrell Moab 3 Mid Waterproof', suits: 'For comfort per tier: roomy, padded, wide options, no break-in — a maintained-trail boot.' },
-    { label: 'Best lightweight / fast', title: 'Danner Trail 2650 Mid GTX', suits: 'For fast, light days: trail-runner feel in a 4-inch mid, the lightest true boot here.' },
-    { label: 'Best heavy loads', title: 'Lowa Renegade EVO GTX Mid', suits: 'For backpacking loads: nubuck support, tall cuff, three widths — heavy and warm.' },
-    { label: 'Best wide feet', title: 'Keen Targhee IV Mid Waterproof', suits: 'For wide forefeet and toe splay: roomiest regular fit here, plus true Wide versions.' },
-    { label: 'Best waterproof / wet', title: 'La Sportiva Nucleo High II GTX', suits: 'For wet trails and crossings: high flood height, Surround ventilation, protective rand.' },
-    { label: 'Best durability / leather', title: 'Scarpa Terra GTX', suits: 'For full-grain leather and minimal break-in: soft, durable upper, light-trekking duty.' },
+    { label: 'Best overall', title: 'Salomon X Ultra 5 Mid GTX', suits: 'For most hikers: light, stable, grippy and durable for a mid boot, in men’s and women’s versions.' , href: '#best-overall-salomon-x-ultra-5-mid-gtx' },
+    { label: 'Best budget / value', title: 'Merrell Moab 3 Mid Waterproof', suits: 'For comfort per tier: roomy, padded, wide options, no break-in — a maintained-trail boot.' , href: '#best-budget--value-merrell-moab-3-mid-waterproof' },
+    { label: 'Best lightweight / fast', title: 'Danner Trail 2650 Mid GTX', suits: 'For fast, light days: trail-runner feel in a 4-inch mid, the lightest true boot here.' , href: '#best-lightweight--fast-danner-trail-2650-mid-gtx' },
+    { label: 'Best heavy loads', title: 'Lowa Renegade EVO GTX Mid', suits: 'For backpacking loads: nubuck support, tall cuff, three widths — heavy and warm.' , href: '#best-heavy-loads-lowa-renegade-evo-gtx-mid' },
+    { label: 'Best wide feet', title: 'Keen Targhee IV Mid Waterproof', suits: 'For wide forefeet and toe splay: roomiest regular fit here, plus true Wide versions.' , href: '#best-wide-feet-keen-targhee-iv-mid-waterproof' },
+    { label: 'Best waterproof / wet', title: 'La Sportiva Nucleo High II GTX', suits: 'For wet trails and crossings: high flood height, Surround ventilation, protective rand.' , href: '#best-waterproof--wet-conditions-la-sportiva-nucleo-high-ii-gtx' },
+    { label: 'Best durability / leather', title: 'Scarpa Terra GTX', suits: 'For full-grain leather and minimal break-in: soft, durable upper, light-trekking duty.' , href: '#best-durability--leather-scarpa-terra-gtx' },
   ]}
 />
+
+<ArticleFigure image={IMAGES.bootsTrail} caption="Boots earn their weight on rough, loaded days. Illustrative photo — not a specific product recommended here." />
 
 ## How we choose
 
@@ -421,6 +426,8 @@ anyone who wants US reviewer mileage behind a purchase.
 wide, and explicitly resolable — if US availability can be confirmed;
 no current US Scarpa page was found at research time.
 
+<ArticleFigure image={IMAGES.descent} caption="Descents are where fit, grip and toe room show up first. Illustrative photo — not a specific product recommended here." />
+
 ## Buying advice
 
 ### Boots versus trail runners, honestly
@@ -538,9 +545,15 @@ crossing; choosing stiff leather for hot, maintained trails; trusting a
 pair weight without its size basis; believing leather automatically means
 resolable; and debuting new boots on the biggest hike of the year.
 
+<ArticleFigure image={IMAGES.pinkSocks} caption="Try boots on with the socks you will actually hike in. Illustrative photo — not a specific product recommended here." />
+
 ## Related guides
 
-- [Best Hiking Socks](/guides/best-hiking-socks/) — cushion and fit inside the boot
-- [Best Trekking Poles](/guides/best-trekking-poles/) — knee-saving help on descents
-- [Fairy Meadows Trek](/guides/fairy-meadows-trek/) — broken-in boots for the Tato climb and moraine
-- [Gear Reviews](/gear-reviews/) — more research-based gear guides
+<RelatedGuides
+  items={[
+    { title: 'Best Hiking Socks', href: '/guides/best-hiking-socks/', note: 'cushion and fit inside the boot', image: IMAGES.socks },
+    { title: 'Best Trekking Poles', href: '/guides/best-trekking-poles/', note: 'knee-saving help on descents', image: IMAGES.poles },
+    { title: 'Fairy Meadows Trek', href: '/guides/fairy-meadows-trek/', note: 'broken-in boots for the Tato climb and moraine', image: IMAGES.fairyMeadowsCamps },
+    { title: 'Gear Reviews', href: '/gear-reviews/', note: 'more research-based gear guides', image: IMAGES.gearReviews },
+  ]}
+/>

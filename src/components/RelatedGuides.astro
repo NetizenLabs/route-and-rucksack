@@ -1,0 +1,15 @@
+---
+import type { CardImage } from '../lib/images';
+interface Item { title: string; href: string; note: string; image: CardImage; }
+interface Props { items: Item[]; }
+const { items } = Astro.props;
+const sized = (src: string, w: number) => src.replace(/width=\d+/, `width=${w}`);
+---
+<div class="related-grid">
+  {items.map((item) => (
+    <a class="related-card" href={item.href}>
+      <img src={sized(item.image.src, 520)} alt="" loading="lazy" decoding="async" />
+      <span class="related-card-body"><strong>{item.title}</strong><span>{item.note}</span></span>
+    </a>
+  ))}
+</div>

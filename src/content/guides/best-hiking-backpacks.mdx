@@ -77,6 +77,9 @@ sources:
 import QuickPicks from '../../components/QuickPicks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ProsCons from '../../components/ProsCons.astro';
+import ArticleFigure from '../../components/ArticleFigure.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import { IMAGES } from '../../lib/images';
 
 A backpack is the one piece of gear you feel with every step. The right one
 disappears: load on your hips, air on your back, everything reachable. The
@@ -104,15 +107,17 @@ allow, or flagged as unconfirmed.
 
 <QuickPicks
   picks={[
-    { label: 'Best overall backpacking', title: 'Osprey Atmos AG 65 / Aura AG 65', suits: 'For most 3–7-day backpackers at 30–40 lb: best ventilation, organization and adjustable fit, rain cover included.' },
-    { label: 'Best lightweight comfort', title: 'Gregory Paragon 60 / Maven 58', suits: 'For weight-conscious traditional backpackers: about a pound lighter than the Atmos with excellent comfort.' },
-    { label: 'Best budget', title: 'REI Co-op Trailmade 60', suits: 'For beginners building a kit: padded hipbelt, adjustable torso and inclusive sizing at a lower relative tier.' },
-    { label: 'Best ultralight', title: 'Durston Kakwa 55', suits: 'For dialed-in light kits: serious load transfer and durability at about 31 oz, if fixed torso sizing fits you.' },
-    { label: 'Best heavy-load / comfort', title: 'Gregory Baltoro 65 / Deva 60', suits: 'For loads regularly over 40 lb: pivoting hipbelt and harness that make heavy carries forgiving.' },
-    { label: 'Best daypack', title: 'Osprey Talon 22 / Tempest 22', suits: 'For most day hikes: adjustable fit, organization and stable close carry — with reviewer disagreement noted.' },
-    { label: 'Best ventilated daypack', title: 'Osprey Stratos 24 / Sirrus 24', suits: 'For hot climates and heavier day loads: suspended mesh, real frame support and an included rain cover.' },
+    { label: 'Best overall backpacking', title: 'Osprey Atmos AG 65 / Aura AG 65', suits: 'For most 3–7-day backpackers at 30–40 lb: best ventilation, organization and adjustable fit, rain cover included.' , href: '#best-overall-backpacking-osprey-atmos-ag-65--aura-ag-65' },
+    { label: 'Best lightweight comfort', title: 'Gregory Paragon 60 / Maven 58', suits: 'For weight-conscious traditional backpackers: about a pound lighter than the Atmos with excellent comfort.' , href: '#best-lightweight-comfort-gregory-paragon-60--maven-58' },
+    { label: 'Best budget', title: 'REI Co-op Trailmade 60', suits: 'For beginners building a kit: padded hipbelt, adjustable torso and inclusive sizing at a lower relative tier.' , href: '#best-budget-rei-co-op-trailmade-60' },
+    { label: 'Best ultralight', title: 'Durston Kakwa 55', suits: 'For dialed-in light kits: serious load transfer and durability at about 31 oz, if fixed torso sizing fits you.' , href: '#best-ultralight-durston-kakwa-55' },
+    { label: 'Best heavy-load / comfort', title: 'Gregory Baltoro 65 / Deva 60', suits: 'For loads regularly over 40 lb: pivoting hipbelt and harness that make heavy carries forgiving.' , href: '#best-heavy-load--comfort-gregory-baltoro-65--deva-60' },
+    { label: 'Best daypack', title: 'Osprey Talon 22 / Tempest 22', suits: 'For most day hikes: adjustable fit, organization and stable close carry — with reviewer disagreement noted.' , href: '#best-daypack-osprey-talon-22--tempest-22' },
+    { label: 'Best ventilated daypack', title: 'Osprey Stratos 24 / Sirrus 24', suits: 'For hot climates and heavier day loads: suspended mesh, real frame support and an included rain cover.' , href: '#best-ventilated-daypack-osprey-stratos-24--sirrus-24' },
   ]}
 />
+
+<ArticleFigure image={IMAGES.gearReviews} caption="A good pack carries close and lets your hips do the work. Illustrative photo — not a specific product recommended here." />
 
 ## How we choose
 
@@ -459,6 +464,8 @@ the strongest heavy-load support in a ventilated daypack (rain-cover
 inclusion varies by region (unconfirmed)), or Deuter Futura 25 SL / 27 for a
 lighter Aircomfort option with a lower 4–8 kg recommended load.
 
+<ArticleFigure image={IMAGES.tentBackpack} caption="Volume decisions start with the shelter and sleep system you actually carry. Illustrative photo — not a specific product recommended here." />
+
 ## Buying advice
 
 ### Capacity: trip length is only half the question
@@ -586,9 +593,15 @@ before publication; this gear guide deliberately does not invent them.
   you buy or hike.
 - Testing fit empty in a shop and discovering hipbelt problems at 35 lb.
 
+<ArticleFigure image={IMAGES.backpacksPile} caption="Fit beats features: torso length and hipbelt shape come first. Illustrative photo — not a specific product recommended here." />
+
 ## Related guides
 
-- [Best Trekking Poles](/guides/best-trekking-poles/) — load-sharing for heavy packs and long descents
-- [Best Rain Jackets for Hiking](/guides/best-rain-jackets-hiking/) — packable shells for multi-day trips
-- [Fairy Meadows Trek](/guides/fairy-meadows-trek/) — a Pakistan trek to pack for
-- [Buying Guides](/buying-guides/) — how to choose by use case
+<RelatedGuides
+  items={[
+    { title: 'Best Trekking Poles', href: '/guides/best-trekking-poles/', note: 'load-sharing for heavy packs and long descents', image: IMAGES.poles },
+    { title: 'Best Rain Jackets for Hiking', href: '/guides/best-rain-jackets-hiking/', note: 'packable shells for multi-day trips', image: IMAGES.jackets },
+    { title: 'Fairy Meadows Trek', href: '/guides/fairy-meadows-trek/', note: 'a Pakistan trek to pack for', image: IMAGES.fairyMeadowsCamps },
+    { title: 'Buying Guides', href: '/buying-guides/', note: 'how to choose by use case', image: IMAGES.backpacksPile },
+  ]}
+/>

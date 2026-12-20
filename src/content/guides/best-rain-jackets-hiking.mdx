@@ -74,6 +74,9 @@ sources:
 import QuickPicks from '../../components/QuickPicks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import ProsCons from '../../components/ProsCons.astro';
+import ArticleFigure from '../../components/ArticleFigure.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import { IMAGES } from '../../lib/images';
 
 Rain jackets are sold on numbers that do not compare: a 28,000 mm jacket is
 not drier than a 20,000 mm one in any way you can feel, breathability
@@ -96,14 +99,16 @@ generation before buying, because names are being reused.
 
 <QuickPicks
   picks={[
-    { label: 'Best overall / value 3-layer', title: 'Patagonia Torrentshell 3L', suits: 'For most hikers: the consensus overall pick — durable 3-layer shell, pit zips, proper hood, in men’s and women’s versions.' },
-    { label: 'Best premium performance', title: 'Arc’teryx Beta SL', suits: 'For sustained storms and four-season use: 3-layer GORE-TEX ePE, helmet hood, hipbelt-usable pockets — light for a mountain shell.' },
-    { label: 'Best budget', title: 'REI Co-op Rainier', suits: 'For value with real hiking features: pit zips, visored hood, pocket stowage and inclusive sizing.' },
-    { label: 'Best ultralight / backpacking', title: 'Montbell Versalite', suits: 'For gram-counters who still want pit zips: sub-170 g 3-layer shell — now pocket-free.' },
-    { label: 'Best breathability / active', title: 'Zpacks Vertice', suits: 'For high-output hiking in rain: long pit zips, hipbelt pockets and coverage at ultralight weight.' },
-    { label: 'Best heavy rain / durability', title: 'Rab Kangri GTX', suits: 'For frequent wet, rough use: 70D 3-layer GORE-TEX ePE built to take pack abrasion.' },
+    { label: 'Best overall / value 3-layer', title: 'Patagonia Torrentshell 3L', suits: 'For most hikers: the consensus overall pick — durable 3-layer shell, pit zips, proper hood, in men’s and women’s versions.' , href: '#best-overall-and-best-value-3-layer-patagonia-torrentshell-3l' },
+    { label: 'Best premium performance', title: 'Arc’teryx Beta SL', suits: 'For sustained storms and four-season use: 3-layer GORE-TEX ePE, helmet hood, hipbelt-usable pockets — light for a mountain shell.' , href: '#best-premium-performance-arcteryx-beta-sl' },
+    { label: 'Best budget', title: 'REI Co-op Rainier', suits: 'For value with real hiking features: pit zips, visored hood, pocket stowage and inclusive sizing.' , href: '#best-budget-rei-co-op-rainier' },
+    { label: 'Best ultralight / backpacking', title: 'Montbell Versalite', suits: 'For gram-counters who still want pit zips: sub-170 g 3-layer shell — now pocket-free.' , href: '#best-ultralight--backpacking-montbell-versalite' },
+    { label: 'Best breathability / active', title: 'Zpacks Vertice', suits: 'For high-output hiking in rain: long pit zips, hipbelt pockets and coverage at ultralight weight.' , href: '#best-breathability--active-use-zpacks-vertice' },
+    { label: 'Best heavy rain / durability', title: 'Rab Kangri GTX', suits: 'For frequent wet, rough use: 70D 3-layer GORE-TEX ePE built to take pack abrasion.' , href: '#best-heavy-rain--durability-rab-kangri-gtx' },
   ]}
 />
+
+<ArticleFigure image={IMAGES.rainHiking} caption="A shell has to handle hours of rain, not one shower. Illustrative photo — not a specific product recommended here." />
 
 ## How we choose
 
@@ -406,6 +411,8 @@ zips and strong shower-test results at GearJunkie, but around 571 g for a
 men's large, with US and UK ratings that disagree (25,000 mm versus
 20,000 mm) (unconfirmed: US specs).
 
+<ArticleFigure image={IMAGES.rainSvalbard} caption="Venting and fit decide whether you stay dry from the inside too. Illustrative photo — not a specific product recommended here." />
+
 ## Buying advice
 
 ### 2, 2.5 and 3 layers, plainly
@@ -516,9 +523,15 @@ shell with no pit zips for steep, warm climbing; sizing for a T-shirt
 then forcing it over a puffy; and carrying a 7D ultralight shell for
 bushwhacking because it was the lightest on the list.
 
+<ArticleFigure image={IMAGES.hikingTips} caption="Wet-out looks like leaking; care and reproofing matter. Illustrative photo — not a specific product recommended here." />
+
 ## Related guides
 
-- [Best Hiking Gloves](/guides/best-hiking-gloves/) — waterproof and windproof hand protection
-- [Best Hiking Backpacks](/guides/best-hiking-backpacks/) — rain covers, liners and pack fit
-- [Hunza Valley Hiking Guide](/guides/hunza-valley-hiking/) — dry-valley hiking with storm backup
-- [Gear Reviews](/gear-reviews/) — more research-based gear guides
+<RelatedGuides
+  items={[
+    { title: 'Best Hiking Gloves', href: '/guides/best-hiking-gloves/', note: 'waterproof and windproof hand protection', image: IMAGES.gloves },
+    { title: 'Best Hiking Backpacks', href: '/guides/best-hiking-backpacks/', note: 'rain covers, liners and pack fit', image: IMAGES.backpacksTrail },
+    { title: 'Hunza Valley Hiking Guide', href: '/guides/hunza-valley-hiking/', note: 'dry-valley hiking with storm backup', image: IMAGES.hunza },
+    { title: 'Gear Reviews', href: '/gear-reviews/', note: 'more research-based gear guides', image: IMAGES.gearReviews },
+  ]}
+/>
