@@ -63,7 +63,7 @@ const planned = [
         {destinations.map((dest) => (
           <article class="guide-card">
             <div class="guide-card-top" style="height:240px">
-              <img src={dest.image.src} alt={dest.image.alt} loading="lazy" />
+              <img referrerpolicy="no-referrer" src={dest.image.src} alt={dest.image.alt} loading="lazy" />
               <span class="chip">{dest.name}</span>
               <span class="chip chip-status">Guide in preparation</span>
             </div>

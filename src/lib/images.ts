@@ -1,8 +1,50 @@
 // Card photography: real photos from Wikimedia Commons, licence-checked
-// 2026-12-20. Served via Commons Special:FilePath thumbnails (stable URLs).
+// 2026-12-20. Served as DIRECT thumb.wikimedia.org URLs (resolved via the
+// Commons API imageinfo thumburl) — Special:FilePath redirects failed to
+// load in some browsers/regions, so do not reintroduce them.
+// Wikimedia only serves standard thumbnail widths (500/960/1280px etc.);
+// arbitrary widths return 400. Use thumbAt() with a standard width only.
 // Credits are listed on /about/#photo-credits — keep this list in sync.
-const commons = (file: string, width = 900) =>
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${width}`;
+const THUMBS: Record<string, string> = {
+  "Backpackers following a dirt trail (Unsplash).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Backpackers_following_a_dirt_trail_%28Unsplash%29.jpg/960px-Backpackers_following_a_dirt_trail_%28Unsplash%29.jpg",
+  "Trek From Lake Saif-Ul-Malook to Ansoo Lake, Naraan, Pakistan.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Trek_From_Lake_Saif-Ul-Malook_to_Ansoo_Lake%2C_Naraan%2C_Pakistan.jpg/960px-Trek_From_Lake_Saif-Ul-Malook_to_Ansoo_Lake%2C_Naraan%2C_Pakistan.jpg",
+  "Hike To The Sky (Unsplash).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Hike_To_The_Sky_%28Unsplash%29.jpg/960px-Hike_To_The_Sky_%28Unsplash%29.jpg",
+  "Snow-covered mittens (4229023687).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Snow-covered_mittens_%284229023687%29.jpg/960px-Snow-covered_mittens_%284229023687%29.jpg",
+  "Winter Hikers (Unsplash).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Winter_Hikers_%28Unsplash%29.jpg/960px-Winter_Hikers_%28Unsplash%29.jpg",
+  "Skarpety funkcyjne polskiej marki HiMountain.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Skarpety_funkcyjne_polskiej_marki_HiMountain.jpg/960px-Skarpety_funkcyjne_polskiej_marki_HiMountain.jpg",
+  "Walenpfad (DSC 5907).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Walenpfad_%28DSC_5907%29.jpg/960px-Walenpfad_%28DSC_5907%29.jpg",
+  "Alps Wanderrucks\u00e4cke.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Alps_Wanderrucks%C3%A4cke.jpg/960px-Alps_Wanderrucks%C3%A4cke.jpg",
+  "Annapurna Conservation Area Trekking.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Annapurna_Conservation_Area_Trekking.jpg/960px-Annapurna_Conservation_Area_Trekking.jpg",
+  "Hiker descending from the Aiguillette du Br\u00e9vent.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Hiker_descending_from_the_Aiguillette_du_Br%C3%A9vent.jpg/960px-Hiker_descending_from_the_Aiguillette_du_Br%C3%A9vent.jpg",
+  "Wanderlust.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Wanderlust.jpg/960px-Wanderlust.jpg",
+  "Mountain hiker in a helmet and glacier glasses.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Mountain_hiker_in_a_helmet_and_glacier_glasses.jpg/960px-Mountain_hiker_in_a_helmet_and_glacier_glasses.jpg",
+  "View of Nanga Parbat and Rakhiot Glacier from Fairy Meadows.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/View_of_Nanga_Parbat_and_Rakhiot_Glacier_from_Fairy_Meadows.jpg/960px-View_of_Nanga_Parbat_and_Rakhiot_Glacier_from_Fairy_Meadows.jpg",
+  "Fairy Meadows Camps.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Fairy_Meadows_Camps.jpg/960px-Fairy_Meadows_Camps.jpg",
+  "K2 2006b.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/K2_2006b.jpg/960px-K2_2006b.jpg",
+  "Baltoro Pakistan.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Baltoro_Pakistan.jpg/960px-Baltoro_Pakistan.jpg",
+  "Hunza Valley, view from Eagle's Nest.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Hunza_Valley%2C_view_from_Eagle%27s_Nest.jpg/960px-Hunza_Valley%2C_view_from_Eagle%27s_Nest.jpg",
+  "Rakaposhi view.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Rakaposhi_view.jpg/960px-Rakaposhi_view.jpg",
+  "Alone in the unspoilt wilderness (Unsplash).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Alone_in_the_unspoilt_wilderness_%28Unsplash%29.jpg/960px-Alone_in_the_unspoilt_wilderness_%28Unsplash%29.jpg",
+  "Filignano hikes (Unsplash).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Filignano_hikes_%28Unsplash%29.jpg/960px-Filignano_hikes_%28Unsplash%29.jpg",
+  "These boots are made for walking - Flickr - brewbooks (1).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/These_boots_are_made_for_walking_-_Flickr_-_brewbooks_%281%29.jpg/960px-These_boots_are_made_for_walking_-_Flickr_-_brewbooks_%281%29.jpg",
+  "Pink Socks Brown Boots (27506069530).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Pink_Socks_Brown_Boots_%2827506069530%29.jpg/960px-Pink_Socks_Brown_Boots_%2827506069530%29.jpg",
+  "Tent, sleeping bag, and backpack.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Tent%2C_sleeping_bag%2C_and_backpack.jpg/960px-Tent%2C_sleeping_bag%2C_and_backpack.jpg",
+  "A backpack with trekking poles and shoes.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/A_backpack_with_trekking_poles_and_shoes.jpg/960px-A_backpack_with_trekking_poles_and_shoes.jpg",
+  "Hiking in the rain (27629749921).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Hiking_in_the_rain_%2827629749921%29.jpg/960px-Hiking_in_the_rain_%2827629749921%29.jpg",
+  "Hiking in the rain on Svalbard.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hiking_in_the_rain_on_Svalbard.jpg/960px-Hiking_in_the_rain_on_Svalbard.jpg",
+  "December snow! (5411503193).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/December_snow%21_%285411503193%29.jpg/960px-December_snow%21_%285411503193%29.jpg",
+  "Leather gloves and ear warmers.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Leather_gloves_and_ear_warmers.jpg/960px-Leather_gloves_and_ear_warmers.jpg",
+  "Nanga Parbat (Fairy Meadows).jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Nanga_Parbat_%28Fairy_Meadows%29.jpg/960px-Nanga_Parbat_%28Fairy_Meadows%29.jpg",
+  "Beyal Camp, Nanga Parbat.JPG": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Beyal_Camp%2C_Nanga_Parbat.JPG/960px-Beyal_Camp%2C_Nanga_Parbat.JPG",
+  "Passu Cones and the Hunza River.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Passu_Cones_and_the_Hunza_River.jpg/960px-Passu_Cones_and_the_Hunza_River.jpg",
+  "Hussaini Suspension Bridge-Gojal Upper Hunza.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Hussaini_Suspension_Bridge-Gojal_Upper_Hunza.jpg/960px-Hussaini_Suspension_Bridge-Gojal_Upper_Hunza.jpg",
+  "Baltit Fort, Karimabad, Hunza, Gilgit Baltistan.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Baltit_Fort%2C_Karimabad%2C_Hunza%2C_Gilgit_Baltistan.jpg/960px-Baltit_Fort%2C_Karimabad%2C_Hunza%2C_Gilgit_Baltistan.jpg",
+  "Attabad Lake, Hunza Pakistan.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Attabad_Lake%2C_Hunza_Pakistan.jpg/960px-Attabad_Lake%2C_Hunza_Pakistan.jpg",
+  "Hopar Glacier, Nagar Valley.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Hopar_Glacier%2C_Nagar_Valley.jpg/960px-Hopar_Glacier%2C_Nagar_Valley.jpg",
+};
+
+export const thumbAt = (src: string, width: 500 | 960 | 1280) =>
+  src.replace(/\/\d+px-/, `/${width}px-`);
 
 export interface CardImage {
   src: string;
@@ -13,7 +55,7 @@ export interface CardImage {
 }
 
 const img = (file: string, alt: string, credit: string, licence: string): CardImage => ({
-  src: commons(file),
+  src: THUMBS[file],
   alt,
   credit,
   licence,

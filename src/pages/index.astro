@@ -47,7 +47,7 @@ const faqs = [
 ---
 <BaseLayout title={SITE.name} description={SITE.description}>
   <section class="hero">
-    <img src={heroImage} alt="Hiker with a backpack and trekking poles walking a rocky alpine trail toward snow-covered peaks" fetchpriority="high" />
+    <img referrerpolicy="no-referrer" src={heroImage} alt="Hiker with a backpack and trekking poles walking a rocky alpine trail toward snow-covered peaks" fetchpriority="high" />
     <div class="wrap">
       <div class="hero-content">
         <p class="eyebrow">Explore · Plan · Hike</p>
@@ -99,7 +99,7 @@ const faqs = [
       </div>
       <div class="grid grid-3">
         <a class="media-card" href="/gear-reviews/">
-          <img src={IMAGES.gearReviews.src} alt={IMAGES.gearReviews.alt} loading="lazy" />
+          <img referrerpolicy="no-referrer" src={IMAGES.gearReviews.src} alt={IMAGES.gearReviews.alt} loading="lazy" />
           <div class="media-card-body">
             <span class="chip chip-gold">Gear</span>
             <h3>Gear Reviews</h3>
@@ -108,7 +108,7 @@ const faqs = [
           </div>
         </a>
         <a class="media-card" href="/pakistan-treks/">
-          <img src={IMAGES.pakistanTreks.src} alt={IMAGES.pakistanTreks.alt} loading="lazy" />
+          <img referrerpolicy="no-referrer" src={IMAGES.pakistanTreks.src} alt={IMAGES.pakistanTreks.alt} loading="lazy" />
           <div class="media-card-body">
             <span class="chip chip-gold">Destinations</span>
             <h3>Pakistan Treks</h3>
@@ -117,7 +117,7 @@ const faqs = [
           </div>
         </a>
         <a class="media-card" href="/hiking-tips/">
-          <img src={IMAGES.hikingTips.src} alt={IMAGES.hikingTips.alt} loading="lazy" />
+          <img referrerpolicy="no-referrer" src={IMAGES.hikingTips.src} alt={IMAGES.hikingTips.alt} loading="lazy" />
           <div class="media-card-body">
             <span class="chip chip-gold">Skills</span>
             <h3>Hiking Tips</h3>
@@ -141,7 +141,7 @@ const faqs = [
         {featured.map((guide) => (
           <article class="guide-card">
             <div class="guide-card-top">
-              <img src={guide.image.src} alt={guide.image.alt} loading="lazy" />
+              <img referrerpolicy="no-referrer" src={guide.image.src} alt={guide.image.alt} loading="lazy" />
               <span class="chip">{guide.chip}</span>
               <span class="chip chip-status">{guide.status}</span>
             </div>
@@ -170,7 +170,7 @@ const faqs = [
       <div class="grid grid-4">
         {destinations.map((dest) => (
           <article class="dest-card">
-            <img src={dest.image.src} alt={dest.image.alt} loading="lazy" />
+            <img referrerpolicy="no-referrer" src={dest.image.src} alt={dest.image.alt} loading="lazy" />
             <div class="dest-body">
               <span class="chip chip-status">{dest.status}</span>
               <h3>{dest.name}</h3>
@@ -189,7 +189,7 @@ const faqs = [
   <section class="section" aria-labelledby="manifesto">
     <div class="wrap split">
       <figure class="split-media">
-        <img src={IMAGES.baltoro.src} alt={IMAGES.baltoro.alt} loading="lazy" />
+        <img referrerpolicy="no-referrer" src={IMAGES.baltoro.src} alt={IMAGES.baltoro.alt} loading="lazy" />
         <figcaption>The Baltoro Glacier, on the approach to K2 Base Camp.</figcaption>
       </figure>
       <div>
