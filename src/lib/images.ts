@@ -46,6 +46,26 @@ const THUMBS: Record<string, string> = {
 export const thumbAt = (src: string, width: 500 | 960 | 1280) =>
   src.replace(/\/\d+px-/, `/${width}px-`);
 
+// Image delivery (2026-12-20): native Wikimedia WebP (appending .webp to a
+// thumb URL) only saves ~8%, so images are proxied through images.weserv.nl
+// as WebP q78 at exact display widths (~40% smaller at same width, plus
+// right-sizing). If weserv is ever blocked/unavailable, every <img> carries
+// data-fallback + IMG_ONERROR to swap back to the direct Wikimedia WebP.
+// To disable weserv entirely, make optimized() return nativeWebp() instead.
+export const nativeWebp = (src: string, width: 500 | 960 | 1280) =>
+  `${thumbAt(src, width)}.webp`;
+
+export const optimized = (src: string, width: number) => {
+  const source = thumbAt(src, width > 960 ? 1280 : 960).replace(/^https:\/\//, '');
+  return `https://images.weserv.nl/?url=${encodeURIComponent(source)}&w=${width}&output=webp&q=78`;
+};
+
+export const srcsetFor = (src: string, widths: number[]) =>
+  widths.map((w) => `${optimized(src, w)} ${w}w`).join(', ');
+
+export const IMG_ONERROR =
+  "this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.fallback";
+
 export interface CardImage {
   src: string;
   alt: string;

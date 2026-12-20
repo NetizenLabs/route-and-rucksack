@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../lib/site';
 import { heroImage } from '../assets/hero-image';
-import { IMAGES } from '../lib/images';
+import { IMAGES, optimized, srcsetFor, nativeWebp, IMG_ONERROR } from '../lib/images';
 
 const featured = [
   {
@@ -47,7 +47,7 @@ const faqs = [
 ---
 <BaseLayout title={SITE.name} description={SITE.description}>
   <section class="hero">
-    <img referrerpolicy="no-referrer" src={heroImage} alt="Hiker with a backpack and trekking poles walking a rocky alpine trail toward snow-covered peaks" fetchpriority="high" />
+    <img referrerpolicy="no-referrer" width="1600" height="900" decoding="async" src={heroImage} alt="Hiker with a backpack and trekking poles walking a rocky alpine trail toward snow-covered peaks" fetchpriority="high" />
     <div class="wrap">
       <div class="hero-content">
         <p class="eyebrow">Explore · Plan · Hike</p>
@@ -99,7 +99,7 @@ const faqs = [
       </div>
       <div class="grid grid-3">
         <a class="media-card" href="/gear-reviews/">
-          <img referrerpolicy="no-referrer" src={IMAGES.gearReviews.src} alt={IMAGES.gearReviews.alt} loading="lazy" />
+          <img referrerpolicy="no-referrer" src={optimized(IMAGES.gearReviews.src, 640)} srcset={srcsetFor(IMAGES.gearReviews.src, [640, 960])} sizes="(max-width: 900px) 100vw, 400px" data-fallback={nativeWebp(IMAGES.gearReviews.src, 960)} onerror={IMG_ONERROR} width="800" height="760" alt={IMAGES.gearReviews.alt} loading="lazy" decoding="async" />
           <div class="media-card-body">
             <span class="chip chip-gold">Gear</span>
             <h3>Gear Reviews</h3>
@@ -108,7 +108,7 @@ const faqs = [
           </div>
         </a>
         <a class="media-card" href="/pakistan-treks/">
-          <img referrerpolicy="no-referrer" src={IMAGES.pakistanTreks.src} alt={IMAGES.pakistanTreks.alt} loading="lazy" />
+          <img referrerpolicy="no-referrer" src={optimized(IMAGES.pakistanTreks.src, 640)} srcset={srcsetFor(IMAGES.pakistanTreks.src, [640, 960])} sizes="(max-width: 900px) 100vw, 400px" data-fallback={nativeWebp(IMAGES.pakistanTreks.src, 960)} onerror={IMG_ONERROR} width="800" height="760" alt={IMAGES.pakistanTreks.alt} loading="lazy" decoding="async" />
           <div class="media-card-body">
             <span class="chip chip-gold">Destinations</span>
             <h3>Pakistan Treks</h3>
@@ -117,7 +117,7 @@ const faqs = [
           </div>
         </a>
         <a class="media-card" href="/hiking-tips/">
-          <img referrerpolicy="no-referrer" src={IMAGES.hikingTips.src} alt={IMAGES.hikingTips.alt} loading="lazy" />
+          <img referrerpolicy="no-referrer" src={optimized(IMAGES.hikingTips.src, 640)} srcset={srcsetFor(IMAGES.hikingTips.src, [640, 960])} sizes="(max-width: 900px) 100vw, 400px" data-fallback={nativeWebp(IMAGES.hikingTips.src, 960)} onerror={IMG_ONERROR} width="800" height="760" alt={IMAGES.hikingTips.alt} loading="lazy" decoding="async" />
           <div class="media-card-body">
             <span class="chip chip-gold">Skills</span>
             <h3>Hiking Tips</h3>
@@ -141,7 +141,7 @@ const faqs = [
         {featured.map((guide) => (
           <article class="guide-card">
             <div class="guide-card-top">
-              <img referrerpolicy="no-referrer" src={guide.image.src} alt={guide.image.alt} loading="lazy" />
+              <img referrerpolicy="no-referrer" src={optimized(guide.image.src, 480)} srcset={srcsetFor(guide.image.src, [480, 640])} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 300px" data-fallback={nativeWebp(guide.image.src, 500)} onerror={IMG_ONERROR} width="800" height="450" alt={guide.image.alt} loading="lazy" decoding="async" />
               <span class="chip">{guide.chip}</span>
               <span class="chip chip-status">{guide.status}</span>
             </div>
@@ -170,7 +170,7 @@ const faqs = [
       <div class="grid grid-4">
         {destinations.map((dest) => (
           <article class="dest-card">
-            <img referrerpolicy="no-referrer" src={dest.image.src} alt={dest.image.alt} loading="lazy" />
+            <img referrerpolicy="no-referrer" src={optimized(dest.image.src, 480)} srcset={srcsetFor(dest.image.src, [480, 640])} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 300px" data-fallback={nativeWebp(dest.image.src, 500)} onerror={IMG_ONERROR} width="600" height="840" alt={dest.image.alt} loading="lazy" decoding="async" />
             <div class="dest-body">
               <span class="chip chip-status">{dest.status}</span>
               <h3>{dest.name}</h3>
@@ -189,7 +189,7 @@ const faqs = [
   <section class="section" aria-labelledby="manifesto">
     <div class="wrap split">
       <figure class="split-media">
-        <img referrerpolicy="no-referrer" src={IMAGES.baltoro.src} alt={IMAGES.baltoro.alt} loading="lazy" />
+        <img referrerpolicy="no-referrer" src={optimized(IMAGES.baltoro.src, 640)} srcset={srcsetFor(IMAGES.baltoro.src, [640, 960])} sizes="(max-width: 860px) 100vw, 600px" data-fallback={nativeWebp(IMAGES.baltoro.src, 960)} onerror={IMG_ONERROR} width="1200" height="840" alt={IMAGES.baltoro.alt} loading="lazy" decoding="async" />
         <figcaption>The Baltoro Glacier, on the approach to K2 Base Camp.</figcaption>
       </figure>
       <div>

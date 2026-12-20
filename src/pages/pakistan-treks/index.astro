@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { formatDate } from '../../lib/site';
-import { IMAGES } from '../../lib/images';
+import { IMAGES, optimized, srcsetFor, nativeWebp, IMG_ONERROR } from '../../lib/images';
 
 const guides = (await getCollection('guides', ({ data }) => data.category === 'pakistan-treks' && !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -63,7 +63,7 @@ const planned = [
         {destinations.map((dest) => (
           <article class="guide-card">
             <div class="guide-card-top" style="height:240px">
-              <img referrerpolicy="no-referrer" src={dest.image.src} alt={dest.image.alt} loading="lazy" />
+              <img referrerpolicy="no-referrer" src={optimized(dest.image.src, 480)} srcset={srcsetFor(dest.image.src, [480, 640])} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" data-fallback={nativeWebp(dest.image.src, 500)} onerror={IMG_ONERROR} width="800" height="450" alt={dest.image.alt} loading="lazy" decoding="async" />
               <span class="chip">{dest.name}</span>
               <span class="chip chip-status">Guide in preparation</span>
             </div>

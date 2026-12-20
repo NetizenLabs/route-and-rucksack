@@ -6,6 +6,7 @@ import AuthorBox from '../../components/AuthorBox.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Faq from '../../components/Faq.astro';
 import { CATEGORIES, SITE, formatDate } from '../../lib/site';
+import { optimized, srcsetFor, nativeWebp, IMG_ONERROR } from '../../lib/images';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides', ({ data }) =>
@@ -92,7 +93,7 @@ if (data.faq.length > 0) {
 
     {data.heroImage && (
       <figure class="article-hero">
-        <img referrerpolicy="no-referrer" src={data.heroImage} alt={data.heroImageAlt ?? ''} fetchpriority="high" />
+        <img referrerpolicy="no-referrer" src={optimized(data.heroImage, 960)} srcset={srcsetFor(data.heroImage, [640, 960, 1280])} sizes="(max-width: 760px) 100vw, 1100px" data-fallback={nativeWebp(data.heroImage, 1280)} onerror={IMG_ONERROR} width="1600" height="800" alt={data.heroImageAlt ?? ''} fetchpriority="high" decoding="async" />
       </figure>
     )}
     </header>

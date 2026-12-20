@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { IMAGES, PHOTO_CREDITS } from '../lib/images';
+import { IMAGES, PHOTO_CREDITS, optimized, srcsetFor, nativeWebp, IMG_ONERROR } from '../lib/images';
 ---
 <BaseLayout title="About" description="About Route & Rucksack: practical gear research for a global audience, paired with locally informed Pakistan trekking guides.">
   <PageHero
@@ -15,7 +15,7 @@ import { IMAGES, PHOTO_CREDITS } from '../lib/images';
   <section class="section">
     <div class="wrap split">
       <figure class="split-media">
-        <img referrerpolicy="no-referrer" src={IMAGES.wilderness.src} alt={IMAGES.wilderness.alt} loading="lazy" />
+        <img referrerpolicy="no-referrer" src={optimized(IMAGES.wilderness.src, 640)} srcset={srcsetFor(IMAGES.wilderness.src, [640, 960])} sizes="(max-width: 860px) 100vw, 600px" data-fallback={nativeWebp(IMAGES.wilderness.src, 960)} onerror={IMG_ONERROR} width="1200" height="840" alt={IMAGES.wilderness.alt} loading="lazy" decoding="async" />
         <figcaption>Smarter gear choices. Better trails, wherever you go.</figcaption>
       </figure>
       <div class="prose">
