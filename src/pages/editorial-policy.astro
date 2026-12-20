@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 ---
-<BaseLayout title="Editorial Policy" description="How Route & Rucksack researches, labels and updates guides.">
+<BaseLayout title="Editorial Policy" description="How Route & Rucksack researches, labels and updates guides: evidence hierarchy, handling disagreements, corrections, update cadence and research disclosure." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Editorial Policy' }]}>
   <PageHero eyebrow="Editorial Policy" title="How we research, label and update guides" lede="Practical, transparent guidance that helps hikers choose equipment and plan safer, better-informed journeys." crumb="Editorial Policy" />
   <section class="section-tight"><div class="narrow prose">
     <h2>Research and testing labels</h2>
@@ -18,6 +18,23 @@ import PageHero from '../components/PageHero.astro';
     </ul>
     <h2>Sources and updates</h2>
     <p>Guides cite manufacturer information and credible sources, show a last-checked date, and are refreshed when products, prices, availability, route conditions or permit rules change. Corrections from readers are reviewed and, where right, applied with the update noted.</p>
+    <h2>Evidence hierarchy</h2>
+    <p>Not all sources carry equal weight. In descending order, we rely on:</p>
+    <ol>
+      <li><strong>Primary and official sources</strong> — manufacturer specifications and manuals for gear; government, park and tourism-authority information for permits, access and fees.</li>
+      <li><strong>Credible independent testing and reporting</strong> — established outdoor publications and reviewers who describe their methods, with findings attributed to them rather than presented as our own.</li>
+      <li><strong>Operator and local reporting</strong> — trekking operators, guides and recent traveller accounts for fast-changing logistics, treated as reports to cross-check, not settled fact.</li>
+      <li><strong>Retailer listings</strong> — used only for availability signals, never as the sole source for a specification or a recommendation.</li>
+    </ol>
+    <p>Where a claim matters to safety or money — a permit rule, an altitude, a load limit — we look for at least two independent sources before stating it, and we date it.</p>
+    <h2>When sources disagree</h2>
+    <p>Specifications, weights, fees and rules often conflict between sources. When they do, the guide says so: it gives the range or the competing figures, names where each came from, and explains which we relied on and why. We do not silently average conflicting numbers or pick the most convenient one. If a disagreement cannot be resolved, the guide flags it as unverified rather than printing a confident figure.</p>
+    <h2>Corrections</h2>
+    <p>Errors happen, and products and trails change. When we find or are shown a material error, we correct the guide, note what changed in its update log, and refresh its last-checked date. Minor fixes such as typos are made without a log entry. We do not quietly rewrite a recommendation: if a pick changes, the update log says so and why. Our contact details are being finalised — until the <a href="/contact/">contact page</a> lists a monitored email, corrections are gathered through our own re-checks, and that limitation is stated plainly rather than hidden behind a form nobody reads.</p>
+    <h2>Update cadence</h2>
+    <p>Gear guides are re-checked when a recommended model is replaced or discontinued, when specifications change, and on a rolling review cycle so no guide goes stale unnoticed. Pakistan trekking guides are re-checked ahead of each main season and whenever permit, visa, transport or access information changes. Every guide shows its published date, its last-checked date and an update log, so you can judge for yourself how current it is.</p>
+    <h2>Research tools and AI disclosure</h2>
+    <p>We use digital research tools, including AI assistance, to gather, organise and cross-check sources and to draft and edit text. That assistance does not change the standard above: claims still need sources, disagreements are still shown, and no tool's output is published as fact without checking it against the evidence hierarchy. AI assistance is never used to fabricate testing, ratings, prices, quotes or first-hand experience, and guides remain labelled research-based unless genuine hands-on use is described.</p>
     <h2>Commercial relationships</h2>
     <p>Some links may be affiliate links. They are disclosed near the recommendations and do not determine conclusions. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
   </div></section>

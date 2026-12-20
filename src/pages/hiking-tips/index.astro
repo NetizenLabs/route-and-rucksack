@@ -27,7 +27,7 @@ const planned = [
   { title: 'How to Prevent Blisters', text: 'Sock systems, fit, lacing and the hot-spot rule that saves more hikes than any other single habit.' },
 ];
 ---
-<BaseLayout title="Hiking Tips" description="Practical hiking tips — layering systems, the ten essentials, altitude awareness, trail etiquette and beginner mistakes to avoid.">
+<BaseLayout title="Hiking Tips" description="Practical hiking tips — layering systems, the ten essentials, altitude awareness, trail etiquette and beginner mistakes to avoid." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Hiking Tips' }]}>
   <PageHero
     eyebrow="Hiking Tips"
     title="Skills that make every hike better"
@@ -53,6 +53,17 @@ const planned = [
       </div>
     </section>
   )}
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <p class="eyebrow" style="color:var(--gold)">Free tool</p>
+        <h2>Pack Weight Calculator</h2>
+        <p>List everything you carry, mark what is worn or consumable, and see your base weight, total pack weight and skin-out weight before you commit to a load your knees will regret.</p>
+        <p><a class="btn btn-gold" href="/tools/pack-weight-calculator/">Weigh your pack</a></p>
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap split">

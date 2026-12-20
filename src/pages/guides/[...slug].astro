@@ -22,6 +22,25 @@ const { Content, headings } = await render(guide);
 const toc = headings.filter((h) => h.depth === 2);
 const category = CATEGORIES[data.category];
 const url = new URL(`/guides/${guide.id}/`, SITE.url).href;
+const orgId = `${SITE.url}/#organization`;
+
+const wordCount = (guide.body ?? '')
+  .replace(/<[^>]+>/g, ' ')
+  .split(/\s+/)
+  .filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.round(wordCount / 200));
+const changelog = [...data.changelog].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+const modifiedDate = [data.updatedDate, ...data.changelog.map((entry) => entry.date)]
+  .filter((d): d is Date => Boolean(d))
+  .sort((a, b) => b.valueOf() - a.valueOf())[0];
+
+const shareText = encodeURIComponent(data.title);
+const shareUrl = encodeURIComponent(url);
+const shareLinks = [
+  { label: 'Share on X', href: `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}` },
+  { label: 'Share on WhatsApp', href: `https://wa.me/?text=${shareText}%20${shareUrl}` },
+  { label: 'Share by email', href: `mailto:?subject=${shareText}&body=${shareUrl}` },
+];
 
 const jsonLd: Record<string, unknown>[] = [
   {
@@ -29,11 +48,16 @@ const jsonLd: Record<string, unknown>[] = [
     '@type': 'Article',
     headline: data.title,
     description: data.description,
-    author: { '@type': 'Person', name: data.author },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    // Team byline until a named author is credited: the Organization is the author.
+    author: { '@id': orgId },
+    publisher: { '@id': orgId },
     datePublished: data.pubDate.toISOString(),
-    ...(data.updatedDate ? { dateModified: data.updatedDate.toISOString() } : {}),
+    ...(modifiedDate ? { dateModified: modifiedDate.toISOString() } : {}),
     mainEntityOfPage: url,
+    articleSection: category.label,
+    wordCount,
+    inLanguage: 'en',
+    ...(data.tags.length ? { keywords: data.tags.join(', ') } : {}),
     ...(data.heroImage ? { image: new URL(data.heroImage, SITE.url).href } : {}),
   },
   {
@@ -62,9 +86,22 @@ if (data.faq.length > 0) {
   title={data.title}
   description={data.description}
   image={data.heroImage}
+  imageAlt={data.heroImageAlt}
   type="article"
   jsonLd={jsonLd}
   noindex={data.draft}
+  publishedTime={data.pubDate}
+  modifiedTime={modifiedDate}
+  section={category.label}
+  tags={data.tags}
+  currentNav={category.href}
+  preloadImage={data.heroImage
+    ? {
+        href: optimized(data.heroImage, 960),
+        srcset: srcsetFor(data.heroImage, [640, 960, 1280]),
+        sizes: '(max-width: 760px) 100vw, 1100px',
+      }
+    : undefined}
 >
   <article class="article-shell">
     <header class="article-head">
@@ -82,11 +119,22 @@ if (data.faq.length > 0) {
     <p class="lede">{data.description}</p>
 
     <div class="byline">
-      <span>By <strong>{data.author}</strong></span>
+      <span>By <strong><a href="/author/route-and-rucksack/">{data.author}</a></strong></span>
       <span>{data.handsOn ? 'Hands-on guide' : 'Research-based guide'}</span>
+      <span>{readingMinutes} min read</span>
       <span>Published {formatDate(data.pubDate)}</span>
-      {data.updatedDate && <span>Updated {formatDate(data.updatedDate)}</span>}
+      {modifiedDate && modifiedDate.valueOf() !== data.pubDate.valueOf() && (
+        <span>Updated {formatDate(modifiedDate)}</span>
+      )}
       {data.lastChecked && <span>Last checked {formatDate(data.lastChecked)}</span>}
+    </div>
+
+    <div class="share-row" aria-label="Share this guide">
+      <span>Share:</span>
+      <button type="button" class="share-btn" data-copy-link={url}>Copy link</button>
+      {shareLinks.map((link) => (
+        <a class="share-btn" href={link.href} rel="noopener" target={link.href.startsWith('mailto:') ? undefined : '_blank'}>{link.label.replace('Share ', '')}</a>
+      ))}
     </div>
 
     <AffiliateDisclosure />
@@ -100,7 +148,7 @@ if (data.faq.length > 0) {
     <div class="article-layout">
 
     {toc.length > 0 && (
-      <aside class="toc" aria-label="Table of contents">
+      <aside class="toc" aria-label="Table of contents" data-pagefind-ignore>
         <strong>On this page</strong>
         <ul>
           {toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
@@ -134,10 +182,36 @@ if (data.faq.length > 0) {
       </section>
     )}
 
+    {changelog.length > 0 && (
+      <section aria-labelledby="what-changed">
+        <h2 id="what-changed">What changed</h2>
+        <ul>
+          {changelog.map((entry) => (
+            <li><strong>{formatDate(entry.date)}</strong> — {entry.note}</li>
+          ))}
+        </ul>
+        <p class="note">How and why we update guides is explained in our <a href="/editorial-policy/">editorial policy</a>.</p>
+      </section>
+    )}
+
     <AuthorBox author={data.author} researchBased={data.researchBased} handsOn={data.handsOn} />
 
     <p><a href={category.href}>← More {category.label.toLowerCase()}</a></p>
     </div>
     </div>
   </article>
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-copy-link]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const original = button.textContent;
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyLink ?? '');
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Copy failed';
+        }
+        setTimeout(() => { button.textContent = original; }, 2000);
+      });
+    });
+  </script>
 </BaseLayout>

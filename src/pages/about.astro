@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { IMAGES, PHOTO_CREDITS, optimized, srcsetFor, nativeWebp, IMG_ONERROR } from '../lib/images';
 ---
-<BaseLayout title="About" description="About Route & Rucksack: practical gear research for a global audience, paired with locally informed Pakistan trekking guides.">
+<BaseLayout title="About" description="About Route & Rucksack: practical gear research for a global audience, paired with locally informed Pakistan trekking guides." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}>
   <PageHero
     eyebrow="About"
     title="Gear guidance for the world. Trekking insight from Pakistan."
@@ -56,7 +56,7 @@ import { IMAGES, PHOTO_CREDITS, optimized, srcsetFor, nativeWebp, IMG_ONERROR } 
       <div class="narrow prose" style="margin-top:3rem">
         <h2>Who this is for</h2>
         <p>If you are choosing your first serious gloves, wondering whether merino socks are worth it, or dreaming about the Karakoram and wanting planning information you can trust — this site is being built for you. If you want hype, countdown deals and five-star everything, there are louder places on the internet.</p>
-        <p><em>[Ryan to confirm before launch: author name/bio, background and photo, and any business details to show here.]</em></p>
+        <p>Guides are published under the <a href="/author/route-and-rucksack/">Route &amp; Rucksack editorial team</a> byline. We would rather show an honest team byline than invent individual author profiles, and named authors will be credited as they join.</p>
         <h2 id="photo-credits">Photo credits</h2>
         <p>Card photography on this site comes from Wikimedia Commons photographers, used under the licences shown. Destination photos show the actual places named; gear photos are illustrative and do not depict specific recommended products.</p>
         <ul>

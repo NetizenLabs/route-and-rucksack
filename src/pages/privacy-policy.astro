@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 ---
-<BaseLayout title="Privacy Policy" description="Privacy policy for Route & Rucksack: Google Analytics cookies, affiliate links, and your choices.">
+<BaseLayout title="Privacy Policy" description="Privacy policy for Route & Rucksack: Google Analytics cookies, affiliate links, and your choices." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]}>
   <PageHero eyebrow="Privacy" title="Privacy Policy" lede="How Route & Rucksack handles data, including Google Analytics cookies." crumb="Privacy" />
   <section class="section-tight"><div class="narrow prose">
     <p><em>Last updated 20 December 2026.</em></p>
@@ -12,6 +12,6 @@ import PageHero from '../components/PageHero.astro';
     <p>Google Analytics sets first-party cookies (such as <code>_ga</code>) to distinguish visitors and sessions. Google processes this data under its own <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>. Affiliate partners may also set cookies when you click an outbound affiliate link; their use of data is governed by their own privacy policies.</p>
     <h2>Your choices</h2>
     <p>You can block or delete cookies in your browser settings, install Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out browser add-on</a>, and ask us to delete correspondence you have sent us.</p>
-    <p><em>[Still to confirm: any newsletter/email provider, contact method, data controller name and contact, retention periods, and cookie-consent approach.]</em></p>
+    <p>We do not currently run a newsletter or contact form, so no email provider processes reader data on our behalf. If that changes, this policy will be updated before any new service goes live, including who processes the data and how long it is kept. Questions about this policy can be sent once our contact details are published on the <a href="/contact/">contact page</a>.</p>
   </div></section>
 </BaseLayout>

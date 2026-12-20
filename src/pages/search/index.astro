@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+---
+<BaseLayout
+  title="Search"
+  description="Search Route & Rucksack guides — hiking gear research and Pakistan trekking guides, indexed locally in your browser with no tracking."
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Search' }]}
+>
+  <PageHero
+    eyebrow="Search"
+    title="Search the guides"
+    lede="Search runs entirely in your browser against a static index — no queries leave your device."
+    crumb="Search"
+  />
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="search-box" data-pagefind-ignore>
+        <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+        <div id="search"></div>
+        <noscript><p>Search needs JavaScript. You can browse the <a href="/gear-reviews/">gear reviews</a> and <a href="/pakistan-treks/">Pakistan treks</a> sections instead.</p></noscript>
+        <script is:inline src="/pagefind/pagefind-ui.js"></script>
+        <script is:inline>
+          window.addEventListener('DOMContentLoaded', function () {
+            if (typeof PagefindUI !== 'undefined') {
+              new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+            } else {
+              document.getElementById('search').innerHTML =
+                '<p>Search index is built at deploy time and is not available in this preview.</p>';
+            }
+          });
+        </script>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

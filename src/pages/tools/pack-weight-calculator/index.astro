@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { SITE } from '../../../lib/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Pack Weight Calculator',
+  url: `${SITE.url}/tools/pack-weight-calculator/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+---
+<BaseLayout
+  title="Pack Weight Calculator"
+  description="Free pack weight calculator for hikers and trekkers: list your gear, mark worn and consumable items, and see base weight, total pack weight and skin-out weight."
+  jsonLd={jsonLd}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Hiking Tips', href: '/hiking-tips/' }, { label: 'Pack Weight Calculator' }]}
+>
+  <PageHero
+    eyebrow="Tools"
+    title="Pack Weight Calculator"
+    lede="List everything you carry, mark what you wear and what gets consumed, and see where the weight really is — before your knees find out on the descent."
+    crumb="Pack Weight Calculator"
+    chips={['Base weight', 'Consumables', 'Worn weight', 'Saved in your browser']}
+  />
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="callout">
+        <p><strong>Example weights:</strong> the list below is preloaded with generic example items for a multi-day trek in Pakistan's northern mountains. The weights are round-number examples to show how the calculator works — replace every one with your own scale weights for numbers you can trust. Nothing here is a product recommendation.</p>
+      </div>
+
+      <div class="calc-totals" aria-live="polite">
+        <div class="calc-total"><strong id="total-base">–</strong><span>Base weight (pack, no consumables)</span></div>
+        <div class="calc-total"><strong id="total-consumable">–</strong><span>Consumables (food, water, fuel)</span></div>
+        <div class="calc-total"><strong id="total-pack">–</strong><span>Total pack weight (base + consumables)</span></div>
+        <div class="calc-total"><strong id="total-worn">–</strong><span>Worn / carried in hand</span></div>
+        <div class="calc-total"><strong id="total-skinout">–</strong><span>Skin-out weight (everything)</span></div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="calc-table" id="calc-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Category</th>
+              <th scope="col">Qty</th>
+              <th scope="col">Weight each (g)</th>
+              <th scope="col">Worn</th>
+              <th scope="col">Consumable</th>
+              <th scope="col">Line total</th>
+              <th scope="col"><span class="sr-only">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="calc-body"></tbody>
+        </table>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn btn-pine" id="calc-add">Add item</button>
+        <button type="button" class="btn btn-outline" id="calc-reset">Reset to examples</button>
+        <button type="button" class="btn btn-outline" id="calc-clear">Clear list</button>
+        <button type="button" class="btn btn-outline" id="calc-print">Print list</button>
+      </div>
+      <p class="note">Your list is saved automatically in this browser (localStorage) — nothing is sent anywhere. Base weight excludes worn items and consumables, following the usual backpacking convention.</p>
+
+      <div class="narrow prose" style="margin-top:2.6rem">
+        <h2>How to use it</h2>
+        <p>Weigh each item on a kitchen scale and enter the grams. Mark boots, clothing you hike in and poles in your hands as <strong>worn</strong>; mark food, water and fuel as <strong>consumable</strong>. Everything else counts toward base weight — the number ultralight hikers obsess over, and the one that stays constant through a trek.</p>
+        <p>Planning a Pakistan trek? Our <a href="/guides/fairy-meadows-trek/">Fairy Meadows guide</a> and <a href="/guides/hunza-valley-hiking/">Hunza Valley guide</a> explain what you actually need to carry, and the <a href="/guides/best-hiking-backpacks/">backpack guide</a> covers choosing a pack that carries the load comfortably.</p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var STORAGE_KEY = 'rr-pack-weight-v1';
+      var CATEGORIES = ['Pack', 'Sleep', 'Clothing', 'Kitchen', 'Water', 'Electronics', 'Safety & repair', 'Personal', 'Other'];
+      // Generic example items/weights only — replace with your own scale weights.
+      var EXAMPLES = [
+        { name: 'Example: trekking backpack', category: 'Pack', qty: 1, grams: 1400, worn: false, consumable: false },
+        { name: 'Example: dry bags / pack liner', category: 'Pack', qty: 1, grams: 120, worn: false, consumable: false },
+        { name: 'Example: sleeping bag', category: 'Sleep', qty: 1, grams: 1100, worn: false, consumable: false },
+        { name: 'Example: sleeping mat', category: 'Sleep', qty: 1, grams: 450, worn: false, consumable: false },
+        { name: 'Example: insulated jacket', category: 'Clothing', qty: 1, grams: 400, worn: false, consumable: false },
+        { name: 'Example: waterproof jacket', category: 'Clothing', qty: 1, grams: 350, worn: false, consumable: false },
+        { name: 'Example: spare base layer set', category: 'Clothing', qty: 1, grams: 300, worn: false, consumable: false },
+        { name: 'Example: spare hiking socks', category: 'Clothing', qty: 2, grams: 60, worn: false, consumable: false },
+        { name: 'Example: warm hat and gloves', category: 'Clothing', qty: 1, grams: 150, worn: false, consumable: false },
+        { name: 'Example: hiking boots (worn)', category: 'Clothing', qty: 1, grams: 1100, worn: true, consumable: false },
+        { name: 'Example: trekking poles (in hand)', category: 'Other', qty: 1, grams: 500, worn: true, consumable: false },
+        { name: 'Example: stove and pot', category: 'Kitchen', qty: 1, grams: 400, worn: false, consumable: false },
+        { name: 'Example: fuel canister', category: 'Kitchen', qty: 1, grams: 230, worn: false, consumable: true },
+        { name: 'Example: food per day', category: 'Kitchen', qty: 3, grams: 700, worn: false, consumable: true },
+        { name: 'Example: water (1 litre)', category: 'Water', qty: 2, grams: 1000, worn: false, consumable: true },
+        { name: 'Example: water filter', category: 'Water', qty: 1, grams: 90, worn: false, consumable: false },
+        { name: 'Example: headtorch', category: 'Electronics', qty: 1, grams: 80, worn: false, consumable: false },
+        { name: 'Example: power bank', category: 'Electronics', qty: 1, grams: 350, worn: false, consumable: false },
+        { name: 'Example: first aid and blister kit', category: 'Safety & repair', qty: 1, grams: 250, worn: false, consumable: false },
+        { name: 'Example: toiletries and sunscreen', category: 'Personal', qty: 1, grams: 300, worn: false, consumable: false },
+        { name: 'Example: documents and cash pouch', category: 'Personal', qty: 1, grams: 100, worn: false, consumable: false }
+      ];
+
+      var items;
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        items = Array.isArray(saved) && saved.length ? saved : structuredClone(EXAMPLES);
+      } catch (e) {
+        items = structuredClone(EXAMPLES);
+      }
+
+      var body = document.getElementById('calc-body');
+      function fmt(grams) {
+        if (grams >= 1000) return (grams / 1000).toFixed(2).replace(/\.?0+$/, '') + ' kg';
+        return Math.round(grams) + ' g';
+      }
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+      }
+      function totals() {
+        var base = 0, consumable = 0, worn = 0;
+        items.forEach(function (item) {
+          var line = (Number(item.qty) || 0) * (Number(item.grams) || 0);
+          if (item.worn) worn += line;
+          else if (item.consumable) consumable += line;
+          else base += line;
+        });
+        document.getElementById('total-base').textContent = fmt(base);
+        document.getElementById('total-consumable').textContent = fmt(consumable);
+        document.getElementById('total-pack').textContent = fmt(base + consumable);
+        document.getElementById('total-worn').textContent = fmt(worn);
+        document.getElementById('total-skinout').textContent = fmt(base + consumable + worn);
+      }
+      function render() {
+        body.innerHTML = '';
+        items.forEach(function (item, index) {
+          var row = document.createElement('tr');
+          var line = (Number(item.qty) || 0) * (Number(item.grams) || 0);
+          row.innerHTML =
+            '<td><input type="text" aria-label="Item name"></td>' +
+            '<td><select aria-label="Category">' +
+              CATEGORIES.map(function (c) { return '<option' + (c === item.category ? ' selected' : '') + '>' + c + '</option>'; }).join('') +
+            '</select></td>' +
+            '<td><input type="number" min="0" step="1" aria-label="Quantity"></td>' +
+            '<td><input type="number" min="0" step="1" aria-label="Weight each in grams"></td>' +
+            '<td><input type="checkbox" aria-label="Worn"></td>' +
+            '<td><input type="checkbox" aria-label="Consumable"></td>' +
+            '<td class="calc-line">' + fmt(line) + '</td>' +
+            '<td><button type="button" class="calc-remove" aria-label="Remove item">Remove</button></td>';
+          var inputs = row.querySelectorAll('input, select');
+          inputs[0].value = item.name;
+          inputs[2].value = item.qty;
+          inputs[3].value = item.grams;
+          inputs[4].checked = !!item.worn;
+          inputs[5].checked = !!item.consumable;
+          inputs[0].addEventListener('input', function () { item.name = inputs[0].value; save(); });
+          inputs[1].addEventListener('change', function () { item.category = inputs[1].value; save(); });
+          inputs[2].addEventListener('input', function () { item.qty = Number(inputs[2].value) || 0; updateLine(); });
+          inputs[3].addEventListener('input', function () { item.grams = Number(inputs[3].value) || 0; updateLine(); });
+          inputs[4].addEventListener('change', function () { item.worn = inputs[4].checked; save(); totals(); });
+          inputs[5].addEventListener('change', function () { item.consumable = inputs[5].checked; save(); totals(); });
+          function updateLine() {
+            row.querySelector('.calc-line').textContent = fmt((Number(item.qty) || 0) * (Number(item.grams) || 0));
+            save(); totals();
+          }
+          row.querySelector('.calc-remove').addEventListener('click', function () {
+            items.splice(index, 1); save(); render();
+          });
+          body.appendChild(row);
+        });
+        totals();
+      }
+      document.getElementById('calc-add').addEventListener('click', function () {
+        items.push({ name: '', category: 'Other', qty: 1, grams: 0, worn: false, consumable: false });
+        save(); render();
+        var rows = body.querySelectorAll('tr');
+        if (rows.length) rows[rows.length - 1].querySelector('input[type="text"]').focus();
+      });
+      document.getElementById('calc-reset').addEventListener('click', function () {
+        items = structuredClone(EXAMPLES); save(); render();
+      });
+      document.getElementById('calc-clear').addEventListener('click', function () {
+        items = []; save(); render();
+      });
+      document.getElementById('calc-print').addEventListener('click', function () { window.print(); });
+      render();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,17 @@
+{
+  "name": "Route & Rucksack",
+  "short_name": "Route & Rucksack",
+  "description": "Independent hiking guides, practical gear research and trekking insights \u2014 from everyday hikes to adventures in Pakistan's northern mountains.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF7EE",
+  "theme_color": "#17342B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

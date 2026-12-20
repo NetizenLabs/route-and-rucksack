@@ -2220,4 +2220,4 @@ export const heroImage =
   '/culS6/vKLRSJbZ4HXiDLlSbLzWxiJPZT9x1D7VAyPZU5ghuwp07xGlMCgVFdqE1QWyqfEw8i2afkhAwBVaVC8M3rUapdtEvPh4l' +
   'nFdQqAhtvcv17gpG9gFyYGXhF9BsZn8pttJvZFA7gRuNAFMhx6jTVBs7lIqCBmeMm41aCzllwm8R7S21yPQJ+YxDAQqua+ZnXZFv' +
   '9QxIQpnROVhSEwixyL4gdgrAbO4IJBoMnxxArKFhWvBW6hoDyikp7OorOWXa89zCgjh6u+g1KwojOSv9QoJa127UPabbuvmH0bbA' +
-  'y5xH4RXEutY8DmU8bHJxHcsbajGbGh1AAQydbMOkDjiVzLOoGQoUm5//2Q==' ;
+  'y5xH4RXEutY8DmU8bHJxHcsbajGbGh1AAQydbMOkDjiVzLOoGQoUm5//2Q==';

@@ -20,6 +20,9 @@ const guides = defineCollection({
     heroImage: z.string().optional(),
     heroImageAlt: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    changelog: z
+      .array(z.object({ date: z.coerce.date(), note: z.string() }))
+      .default([]),
     faq: z
       .array(z.object({ question: z.string(), answer: z.string() }))
       .default([]),

@@ -8,7 +8,7 @@ const { author, researchBased, handsOn } = Astro.props;
 ---
 <aside class="author-box" aria-label="About the author">
   <div>
-    <h3 style="margin-top:0">Written by {author}</h3>
+    <h3 style="margin-top:0">Written by <a href="/author/route-and-rucksack/">{author}</a></h3>
     <p>
       {handsOn
         ? 'This guide includes hands-on use, described in the method section above.'

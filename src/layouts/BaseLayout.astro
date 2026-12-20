@@ -2,33 +2,105 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../lib/site';
+import { IMAGES, thumbAt } from '../lib/images';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import publicSansLatin from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/public-sans';
 import '../styles/global.css';
 
+interface Crumb { label: string; href?: string }
 interface Props {
   title: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  section?: string;
+  tags?: string[];
+  breadcrumbs?: Crumb[];
+  /** href of the category hub to mark aria-current on article pages */
+  currentNav?: string;
+  /** preload the article hero (same URL the <img> uses) */
+  preloadImage?: { href: string; srcset?: string; sizes?: string };
 }
 const {
   title,
   description = SITE.description,
   image,
+  imageAlt,
   type = 'website',
   jsonLd,
   noindex = false,
+  publishedTime,
+  modifiedTime,
+  section,
+  tags = [],
+  breadcrumbs,
+  currentNav,
+  preloadImage,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const ogImage = image ? new URL(image, SITE.url).href : undefined;
-const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
+// Default social image: licence-clear Commons hero from the registry (1280px).
+const ogImage = new URL(image ?? thumbAt(IMAGES.fairyMeadows.src, 1280), SITE.url).href;
+const ogImageAlt = imageAlt ?? (image ? undefined : IMAGES.fairyMeadows.alt);
+const ogImageWidth = /\/1280px-/.test(ogImage) ? 1280 : undefined;
+const suffixed = `${title} | ${SITE.name}`;
+const fullTitle =
+  title === SITE.name
+    ? `${SITE.name} — ${SITE.tagline}`
+    : suffixed.length > 65
+      ? title
+      : suffixed;
 // GA4 measurement ID is public (visible in page source); env var overrides.
 const ga4Id = import.meta.env.PROD
   ? import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || 'G-MQ9T8NBL1S'
   : undefined;
+
+const orgId = `${SITE.url}/#organization`;
+const siteGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: SITE.name,
+      url: `${SITE.url}/`,
+      logo: `${SITE.url}/favicon.svg`,
+      description: SITE.description,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      name: SITE.name,
+      url: `${SITE.url}/`,
+      description: SITE.description,
+      inLanguage: 'en',
+      publisher: { '@id': orgId },
+    },
+  ],
+};
+const breadcrumbLd =
+  breadcrumbs && breadcrumbs.length > 1
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: crumb.label,
+          ...(crumb.href ? { item: new URL(crumb.href, SITE.url).href } : {}),
+        })),
+      }
+    : undefined;
+const extraLd = [
+  ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+  ...(breadcrumbLd ? [breadcrumbLd] : []),
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -38,7 +110,15 @@ const ga4Id = import.meta.env.PROD
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#17342B" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" href={publicSansLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={frauncesLatin} crossorigin />
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage.href} imagesrcset={preloadImage.srcset} imagesizes={preloadImage.sizes} fetchpriority="high" />
+    )}
     <link rel="preconnect" href="https://images.weserv.nl" />
     <link rel="dns-prefetch" href="https://thumb.wikimedia.org" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} guides`} href="/rss.xml" />
@@ -48,27 +128,69 @@ const ga4Id = import.meta.env.PROD
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={ogImage} />
+    {ogImageWidth && <meta property="og:image:width" content={String(ogImageWidth)} />}
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    {type === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime.toISOString()} />
+    )}
+    {type === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+    )}
+    {type === 'article' && section && <meta property="article:section" content={section} />}
+    {type === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    {ogImage && <meta name="twitter:image" content={ogImage} />}
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <meta name="twitter:image" content={ogImage} />
+    {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
+    <script type="application/ld+json" set:html={JSON.stringify(siteGraph)} />
+    {extraLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
     {ga4Id && (
       <>
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
         <script define:vars={{ ga4Id }}>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
           gtag('js', new Date());
           gtag('config', ga4Id, { anonymize_ip: true });
+          document.addEventListener('click', function (event) {
+            var link = event.target.closest && event.target.closest('a[href]');
+            if (!link) return;
+            try {
+              var url = new URL(link.href);
+              if (url.hostname && url.hostname !== window.location.hostname) {
+                gtag('event', 'outbound_click', {
+                  link_url: url.href,
+                  link_domain: url.hostname,
+                  link_text: (link.textContent || '').trim().slice(0, 100),
+                });
+              }
+            } catch (e) { /* non-URL href */ }
+          });
         </script>
       </>
     )}
+    <script>
+      // Expand FAQ <details> for print, restore afterwards.
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll<HTMLDetailsElement>('details.faq:not([open])').forEach((d) => {
+          d.dataset.printOpened = '1';
+          d.open = true;
+        });
+      });
+      window.addEventListener('afterprint', () => {
+        document.querySelectorAll<HTMLDetailsElement>('details.faq[data-print-opened]').forEach((d) => {
+          d.open = false;
+          delete d.dataset.printOpened;
+        });
+      });
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header currentNav={currentNav} />
     <main id="main">
       <slot />
     </main>

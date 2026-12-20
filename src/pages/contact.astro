@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 ---
-<BaseLayout title="Contact" description="Contact Route & Rucksack — corrections, product suggestions and Pakistan trek updates welcome.">
+<BaseLayout title="Contact" description="Contact Route & Rucksack — corrections, product suggestions and Pakistan trek updates welcome." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}>
   <PageHero
     eyebrow="Contact"
     title="Questions, corrections, route updates"
@@ -34,8 +34,7 @@ import PageHero from '../components/PageHero.astro';
       <div class="narrow prose" style="margin-top:3.2rem">
         <h2>How to reach us</h2>
         <div class="callout">
-          <p><strong>Contact details are being finalised for launch.</strong> A monitored contact email will be published here before the site officially launches — we would rather show an honest placeholder than an inbox nobody reads.</p>
-          <p><em>[Ryan to confirm before launch: contact email address and whether a contact form will be used. Do not publish a form until submissions actually reach a monitored inbox.]</em></p>
+          <p><strong>Contact details are coming soon.</strong> A monitored contact email will be published here — we would rather show an honest note than an inbox nobody reads. Until then, please hold corrections and suggestions; this page will be updated as soon as the inbox is live.</p>
         </div>
         <p>Meanwhile, you can follow new guides as they are verified via <a href="/rss.xml">RSS</a>, and read how we research and label content in our <a href="/editorial-policy/">editorial policy</a>.</p>
         <h2>What we cannot do</h2>
