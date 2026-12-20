@@ -1,4 +1,5 @@
 ---
+import { AUTHOR } from '../lib/site';
 interface Props {
   author: string;
   researchBased: boolean;
@@ -7,15 +8,16 @@ interface Props {
 const { author, researchBased, handsOn } = Astro.props;
 ---
 <aside class="author-box" aria-label="About the author">
+  <img src={AUTHOR.photo} alt={AUTHOR.name} width="84" height="84" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none" />
   <div>
-    <h3 style="margin-top:0">Written by <a href="/author/route-and-rucksack/">{author}</a></h3>
+    <h3 style="margin-top:0">Written by <a href="/author/abu-sufyan/">{author}</a></h3>
     <p>
       {handsOn
         ? 'This guide includes hands-on use, described in the method section above.'
         : researchBased
           ? 'This is a research-based guide. It compares manufacturer specifications and credible independent sources, and it does not claim hands-on testing that did not happen.'
           : 'See the method section above for how this guide was produced.'}
-      {' '}Read our <a href="/editorial-policy/">editorial policy</a> for how we research, label and update guides.
+      {' '}{AUTHOR.bio} Read our <a href="/editorial-policy/">editorial policy</a> for how we research, label and update guides.
     </p>
   </div>
 </aside>

@@ -6,6 +6,19 @@ export const SITE = {
   url: 'https://routeandrucksack.site',
 };
 
+export const AUTHOR = {
+  name: 'Abu Sufyan',
+  slug: 'abu-sufyan',
+  url: 'https://routeandrucksack.site/author/abu-sufyan/',
+  role: 'Founder & Editor, Route & Rucksack',
+  jobTitle: 'Indie Maker & Tool Builder',
+  location: 'Lahore, Punjab, Pakistan',
+  photo: 'https://abusufyan.xyz/abu-sufyan-profile.jpg',
+  website: 'https://abusufyan.xyz',
+  github: 'https://github.com/abusufyan-netizen',
+  bio: 'Abu Sufyan is a solo indie maker and tool builder based in Lahore, Pakistan, and the founder and editor of Route & Rucksack. He has built 11 live web projects — including WebToolkit Pro, Severance Calculator and TradeConvert — specialising in fast, privacy-first tools, technical SEO and sourced, verifiable data. On Route & Rucksack he applies that same standard to hiking: research-based gear guides that compare manufacturer specifications and credible independent sources, and Pakistan trekking guides planned with local knowledge and dated, checked logistics. Guides are labelled research-based where no hands-on testing has taken place — no invented ratings, prices or testing claims.',
+};
+
 export const NAV = [
   { label: 'Home', href: '/' },
   { label: 'Gear Reviews', href: '/gear-reviews/' },

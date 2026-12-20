@@ -31,6 +31,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      filter: (page) => !page.includes('/author/route-and-rucksack/'),
       serialize(item) {
         const path = new URL(item.url).pathname;
         const lastmod = lastmods.get(path);

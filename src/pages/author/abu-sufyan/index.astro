@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { AUTHOR, CATEGORIES, SITE, formatDate } from '../../../lib/site';
+
+const guides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${SITE.url}/author/${AUTHOR.slug}/#person`,
+    name: AUTHOR.name,
+    url: AUTHOR.url,
+    image: AUTHOR.photo,
+    jobTitle: AUTHOR.jobTitle,
+    description: AUTHOR.bio,
+    address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressRegion: 'Punjab', addressCountry: 'PK' },
+    worksFor: { '@id': `${SITE.url}/#organization` },
+    sameAs: [AUTHOR.website, AUTHOR.github],
+    knowsAbout: ['Web Development', 'Technical SEO', 'Hiking gear research', 'Pakistan trekking'],
+  },
+};
+---
+<BaseLayout
+  title="Abu Sufyan — Founder & Editor"
+  description="Abu Sufyan is the founder and editor of Route & Rucksack: a Lahore-based indie maker and tool builder publishing research-based hiking gear guides and Pakistan trekking guides."
+  image={AUTHOR.photo}
+  imageAlt={AUTHOR.name}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }, { label: 'Abu Sufyan' }]}
+>
+  <PageHero
+    eyebrow="Author"
+    title="Abu Sufyan"
+    lede="Founder and editor of Route & Rucksack. Research-based gear guides and Pakistan trekking guides — sourced, dated, and honest about what has not been hands-on tested."
+    crumb="Abu Sufyan"
+    chips={['Lahore, Pakistan', 'Research-based', 'No invented testing']}
+  />
+  <section class="section-tight">
+    <div class="narrow prose">
+      <p><img src={AUTHOR.photo} alt={AUTHOR.name} width="160" height="160" loading="eager" decoding="async" referrerpolicy="no-referrer" style="width:160px;height:160px;border-radius:50%;object-fit:cover" /></p>
+      <h2>About Abu Sufyan</h2>
+      <p>{AUTHOR.bio}</p>
+      <p>Before Route &amp; Rucksack, Abu Sufyan built 11 live projects used internationally, including <a href="https://wtkpro.site" rel="noopener">WebToolkit Pro</a> (150+ free developer tools), <a href="https://severancecalculator.xyz" rel="noopener">Severance Calculator</a> (official labour-law formulas for 30+ countries) and <a href="https://tradeconvert.pro" rel="noopener">TradeConvert</a> (NIST-verified conversion data). He is Lead Engineer at Netizen Labs and specialises in Next.js, technical SEO and fast, privacy-first web tools.</p>
+      <h2>How he works on Route &amp; Rucksack</h2>
+      <p>Gear guides compare manufacturer specifications and credible independent sources, attribute reviewer findings to the reviewers who made them, and state plainly where no hands-on testing has taken place. Pakistan guides are planned with local knowledge and published only once logistics — routes, permits, transport, seasons — have been checked and dated. Every guide carries a published date, a last-checked date and an update log, under the standards in our <a href="/editorial-policy/">editorial policy</a>.</p>
+      <p>Elsewhere: <a href={AUTHOR.website} rel="noopener">abusufyan.xyz</a> · <a href={AUTHOR.github} rel="noopener">GitHub (@abusufyan-netizen)</a>. Corrections and suggestions are welcomed via the <a href="/contact/">contact page</a>.</p>
+      <h2>Guides by Abu Sufyan</h2>
+      <ul>
+        {guides.map((guide) => (
+          <li>
+            <a href={`/guides/${guide.id}/`}>{guide.data.title}</a>
+            {' '}— {CATEGORIES[guide.data.category].label}, published {formatDate(guide.data.pubDate)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -29,8 +29,8 @@ from the tree; it was not erased from history.
 - [Hunza Valley Hiking](https://routeandrucksack.site/guides/hunza-valley-hiking/)
 
 20 pages total. `sitemap-index.xml` lists 19 URLs, `robots.txt` allows all
-crawlers and declares the sitemap, RSS carries the 8 guides. Articles use
-the team byline “Route & Rucksack” pending an author name/bio. No affiliate
+crawlers and declares the sitemap, RSS carries the 8 guides. Articles are bylined to founder/editor Abu Sufyan
+(/author/abu-sufyan/, bio from abusufyan.xyz). No affiliate
 links or printed prices are live yet.
 
 ## Local development
@@ -155,7 +155,8 @@ Full analysis is local-only at `docs/research/competitor-analysis.md`.
 - [x] 8 launch articles published; sitemap, robots.txt and RSS verified.
 - [x] Article layout + image delivery QA (responsive grid, in-body photos,
       WebP compression, fallbacks).
-- [ ] Author name/bio/photo and contact email (or confirm team byline).
+- [x] Author: Abu Sufyan (bio/photo from abusufyan.xyz, author page live).
+- [ ] Contact email (none publicly listed on abusufyan.xyz).
 - [ ] Hero image licensing/provenance + committed image file.
 - [ ] Trademark check for “Route & Rucksack” (WIPO / IPO Pakistan).
 - [ ] Google Search Console: verify property, submit

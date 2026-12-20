@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import { AUTHOR } from '../lib/site';
 import { IMAGES, PHOTO_CREDITS, optimized, srcsetFor, nativeWebp, IMG_ONERROR } from '../lib/images';
 ---
 <BaseLayout title="About" description="About Route & Rucksack: practical gear research for a global audience, paired with locally informed Pakistan trekking guides." breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}>
@@ -56,7 +57,10 @@ import { IMAGES, PHOTO_CREDITS, optimized, srcsetFor, nativeWebp, IMG_ONERROR } 
       <div class="narrow prose" style="margin-top:3rem">
         <h2>Who this is for</h2>
         <p>If you are choosing your first serious gloves, wondering whether merino socks are worth it, or dreaming about the Karakoram and wanting planning information you can trust — this site is being built for you. If you want hype, countdown deals and five-star everything, there are louder places on the internet.</p>
-        <p>Guides are published under the <a href="/author/route-and-rucksack/">Route &amp; Rucksack editorial team</a> byline. We would rather show an honest team byline than invent individual author profiles, and named authors will be credited as they join.</p>
+        <h2>Meet the founder</h2>
+        <p><img src={AUTHOR.photo} alt={AUTHOR.name} width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:96px;height:96px;border-radius:50%;object-fit:cover" /></p>
+        <p><strong><a href="/author/abu-sufyan/">Abu Sufyan</a></strong> is the founder and editor of Route &amp; Rucksack. {AUTHOR.bio}</p>
+        <p>More about his work: <a href={AUTHOR.website} rel="noopener">abusufyan.xyz</a> · <a href={AUTHOR.github} rel="noopener">GitHub</a>.</p>
         <h2 id="photo-credits">Photo credits</h2>
         <p>Card photography on this site comes from Wikimedia Commons photographers, used under the licences shown. Destination photos show the actual places named; gear photos are illustrative and do not depict specific recommended products.</p>
         <ul>

@@ -1,49 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PageHero from '../../../components/PageHero.astro';
-import { CATEGORIES, SITE, formatDate } from '../../../lib/site';
-
-const guides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  mainEntity: { '@id': `${SITE.url}/#organization` },
-};
+// Legacy team-byline author URL: guides are now bylined to Abu Sufyan.
 ---
-<BaseLayout
-  title="Route & Rucksack Editorial Team"
-  description="About the Route & Rucksack editorial team: how our research-based gear guides and Pakistan trekking guides are produced, labelled and kept up to date."
-  jsonLd={jsonLd}
-  breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }, { label: 'Editorial Team' }]}
->
-  <PageHero
-    eyebrow="Author"
-    title="The Route & Rucksack editorial team"
-    lede="Our guides are currently published under a team byline. We would rather be honest about that than invent individual author profiles with credentials nobody holds."
-    crumb="Editorial Team"
-    chips={['Research-based', 'Sources cited', 'No invented testing']}
-  />
-
-  <section class="section-tight">
-    <div class="narrow prose">
-      <h2>How the team works</h2>
-      <p>Route &amp; Rucksack combines international hiking gear research with locally informed trekking guidance for Pakistan's northern mountains. Gear guides compare manufacturer specifications and credible independent sources, attribute reviewer findings to the reviewers who made them, and state plainly where no hands-on testing has taken place. Pakistan guides are planned with local knowledge and published only once logistics — routes, permits, transport, seasons — have been checked and dated.</p>
-      <p>Every guide carries a published date, a last-checked date and an update log. The standards behind that — our evidence hierarchy, how we handle sources that disagree, corrections and update cadence — are set out in the <a href="/editorial-policy/">editorial policy</a>.</p>
-      <h2>Named authors</h2>
-      <p>As individual writers and contributors join, they will be credited by name on the guides they write, with their own author pages. Until then, the team byline is the accurate one, and accountability sits with the publication as a whole.</p>
-      <h2>Guides by the team</h2>
-      <ul>
-        {guides.map((guide) => (
-          <li>
-            <a href={`/guides/${guide.id}/`}>{guide.data.title}</a>
-            {' '}— {CATEGORIES[guide.data.category].label}, published {formatDate(guide.data.pubDate)}
-          </li>
-        ))}
-      </ul>
-      <p>More about the site is on the <a href="/about/">about page</a>; corrections and suggestions are welcomed via the <a href="/contact/">contact page</a> once contact details are published there.</p>
-    </div>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to Abu Sufyan — Route &amp; Rucksack</title>
+    <link rel="canonical" href="https://routeandrucksack.site/author/abu-sufyan/" />
+    <meta http-equiv="refresh" content="0; url=/author/abu-sufyan/" />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body><p>Guides are now bylined to <a href="/author/abu-sufyan/">Abu Sufyan</a>.</p></body>
+</html>

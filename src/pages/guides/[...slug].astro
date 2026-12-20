@@ -5,7 +5,7 @@ import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Faq from '../../components/Faq.astro';
-import { CATEGORIES, SITE, formatDate } from '../../lib/site';
+import { AUTHOR, CATEGORIES, SITE, formatDate } from '../../lib/site';
 import { optimized, srcsetFor, nativeWebp, IMG_ONERROR } from '../../lib/images';
 
 export async function getStaticPaths() {
@@ -48,8 +48,15 @@ const jsonLd: Record<string, unknown>[] = [
     '@type': 'Article',
     headline: data.title,
     description: data.description,
-    // Team byline until a named author is credited: the Organization is the author.
-    author: { '@id': orgId },
+    author: {
+      '@type': 'Person',
+      '@id': `${SITE.url}/author/${AUTHOR.slug}/#person`,
+      name: AUTHOR.name,
+      url: AUTHOR.url,
+      image: AUTHOR.photo,
+      jobTitle: AUTHOR.jobTitle,
+      sameAs: [AUTHOR.website, AUTHOR.github],
+    },
     publisher: { '@id': orgId },
     datePublished: data.pubDate.toISOString(),
     ...(modifiedDate ? { dateModified: modifiedDate.toISOString() } : {}),
@@ -119,7 +126,7 @@ if (data.faq.length > 0) {
     <p class="lede">{data.description}</p>
 
     <div class="byline">
-      <span>By <strong><a href="/author/route-and-rucksack/">{data.author}</a></strong></span>
+      <span>By <strong><a href="/author/abu-sufyan/">{data.author}</a></strong></span>
       <span>{data.handsOn ? 'Hands-on guide' : 'Research-based guide'}</span>
       <span>{readingMinutes} min read</span>
       <span>Published {formatDate(data.pubDate)}</span>
