@@ -1,19 +1,37 @@
 # Route & Rucksack
 
-Astro + MDX content site for **routeandrucksack.site** — international hiking
-gear guides (~65% of editorial output) paired with Pakistan trekking guides
-(~35%). Tagline: “Smarter gear choices. Better trails, wherever you go.”
+Astro + MDX content site for **https://routeandrucksack.site** — international
+hiking gear guides (~65% of editorial output) paired with Pakistan trekking
+guides (~35%). Tagline: “Smarter gear choices. Better trails, wherever you go.”
 
-Status: **pre-launch preview.** The custom domain is not connected, DNS is
-unchanged, and no analytics IDs are configured. The domain was purchased at
-Hostinger; hosting is planned on Vercel (Vercel cannot run a standard
-WordPress install, which is why this is a static Astro site). Do not connect
-the custom domain until Ryan approves launch steps.
+**Status: LAUNCHED (2026-12-20).** Live on Vercel with HTTPS; the apex domain
+is primary and `www` 308-redirects to it. Domain registered at Hostinger
+(DNS: apex A record + `www` CNAME to Vercel; leave MX/TXT records alone).
+Pushes to `main` in this repository auto-deploy on Vercel. Vercel cannot run
+a standard WordPress install, which is why this is a static Astro site.
 
-**This repository is public** — that is required to deploy on Vercel
-without a premium plan. Therefore: no secrets in the repo (ever), and
-research notes (`docs/research/`) and unpublished drafts stay local-only
-(see `.gitignore`). Articles are pushed only when publish-ready.
+**This repository is public** — that is required to deploy on Vercel without
+a premium plan. Therefore: no secrets in the repo (ever), and research notes
+(`docs/research/`) and unpublished drafts stay local-only (see `.gitignore`).
+Articles are pushed only when publish-ready. Note the initial commit in
+history contains early gloves research/draft material that was later removed
+from the tree; it was not erased from history.
+
+## Published guides (8)
+
+- [Best Hiking Gloves](https://routeandrucksack.site/guides/best-hiking-gloves/)
+- [Best Hiking Socks](https://routeandrucksack.site/guides/best-hiking-socks/)
+- [Best Hiking Backpacks](https://routeandrucksack.site/guides/best-hiking-backpacks/)
+- [Best Trekking Poles](https://routeandrucksack.site/guides/best-trekking-poles/)
+- [Best Hiking Boots](https://routeandrucksack.site/guides/best-hiking-boots/)
+- [Best Rain Jackets for Hiking](https://routeandrucksack.site/guides/best-rain-jackets-hiking/)
+- [Fairy Meadows Trek](https://routeandrucksack.site/guides/fairy-meadows-trek/)
+- [Hunza Valley Hiking](https://routeandrucksack.site/guides/hunza-valley-hiking/)
+
+20 pages total. `sitemap-index.xml` lists 19 URLs, `robots.txt` allows all
+crawlers and declares the sitemap, RSS carries the 8 guides. Articles use
+the team byline “Route & Rucksack” pending an author name/bio. No affiliate
+links or printed prices are live yet.
 
 ## Local development
 
@@ -25,101 +43,130 @@ npm run preview  # preview the production build
 npm run check    # Astro/TypeScript diagnostics
 ```
 
-Site URL is set to `https://routeandrucksack.site` in `astro.config.mjs`,
-with `trailingSlash: 'always'` so canonicals, sitemap and internal links agree.
+Site URL is `https://routeandrucksack.site` in `astro.config.mjs`, with
+`trailingSlash: 'always'` so canonicals, sitemap and internal links agree.
 
-## Project structure
+## Design & article layout
 
-- `src/pages/` — homepage, category hubs (`/gear-reviews/`, `/buying-guides/`,
-  `/pakistan-treks/`, `/hiking-tips/`), trust pages, 404, RSS.
-- `src/content/guides/` — MDX guides (content collection, schema in
-  `src/content.config.ts`).
-- `src/pages/guides/[...slug].astro` — article template: breadcrumb, byline
-  (research-based/hands-on, published/updated/last-checked), affiliate
-  disclosure before recommendations, table of contents, FAQ, sources,
-  author box, Article + BreadcrumbList (+ FAQPage) JSON-LD.
-- `src/components/` — Header, Footer, AffiliateDisclosure, ComparisonTable
-  (mobile contained-scroll, sticky first column), ProsCons, QuickPicks, Faq,
-  AuthorBox, Breadcrumbs, CategoryHub.
-- `src/assets/hero-image.ts` — homepage hero, temporarily embedded as an
-  optimized data URI for the initial preview because the first repository
-  upload was text-only. The original `public/images/hero-alpine-trail.jpg`
-  is kept locally but is not in the repository yet; replace the data URI
-  with a committed image file (GitHub web upload or a normal `git push`)
-  before launch. **Image licensing/provenance still needs Ryan's
-  confirmation before launch**; do not ship the mockup screenshots as site
-  imagery.
+- Brand: forest green / deep pine / trail green, warm sand, summit gold.
+  Fraunces (display) + Public Sans (body), self-hosted via Fontsource —
+  no Google Fonts. Sticky translucent header, contour-line SVG texture on
+  pine bands and footer, layered shadows, hover lift, reduced-motion
+  support.
+- Article shell 1240px; hero breaks out to 1100px. Desktop ≥1100px gets a
+  sticky table-of-contents sidebar; below that the TOC becomes wrap-around
+  pill links. Text column capped ~800px, breakout elements (Quick Picks,
+  comparison table, figures, related guides) use the full column.
+- Quick Picks: compact responsive grid, 3 columns desktop / 2 tablet /
+  1 mobile, small nowrap pill chips, each card anchors to its pick section.
+- Components: Header, Footer, AffiliateDisclosure, ComparisonTable (zebra
+  rows, contained scroll, sticky first column), ProsCons (two-column
+  desktop, stacked mobile, ✓/✕ markers), QuickPicks, ArticleFigure, Faq,
+  AuthorBox, Breadcrumbs, CategoryHub, RelatedGuides (image-thumb cards).
+- Article template: breadcrumb, byline (research-based/hands-on,
+  published/updated/last-checked), affiliate disclosure before
+  recommendations, TOC, FAQ, sources, author box, Article + BreadcrumbList
+  (+ FAQPage) JSON-LD.
+
+## Images
+
+- 35 licence-verified Wikimedia Commons photos in the central registry
+  `src/lib/images.ts`; photographer/licence/source credits are listed at
+  `/about/#photo-credits`. Gear photos are illustrative and captioned as
+  such — they do not show the specific recommended product. Pakistan
+  photos are authentic, correctly labelled destination photography.
+- Use **direct `thumb.wikimedia.org` URLs only**. Never
+  `commons.wikimedia.org/wiki/Special:FilePath/...` — its redirect chain
+  broke image loading in a real browser (alt text only). Wikimedia serves
+  only standard thumbnail widths (500/960/1280px); arbitrary widths 400.
+- Delivery goes through the `optimized()` helper: weserv WebP (quality 78)
+  with an `onerror` fallback to the direct Wikimedia URL, so images cannot
+  break if the optimizer is blocked. Right-sized `srcset` segmentation:
+  cards 480/640w, pillar/split media 640/960w, article figures and hero
+  640/960/1280w, with accurate `sizes`, `loading="lazy"` +
+  `decoding="async"` except heroes (eager + `fetchpriority="high"`),
+  width/height to prevent layout shift, `referrerpolicy="no-referrer"`,
+  and a preconnect to the image host. Measured at launch: homepage image
+  weight 2.84 MB → 0.68 MB, boots article 0.99 MB → 0.49 MB.
+- Homepage hero is still an optimized data URI in `src/assets/hero-image.ts`
+  (~166 KB decoded) because snapshot pushes are text-only; the original
+  `public/images/hero-alpine-trail.jpg` is kept locally. Replace with a
+  committed image file when a binary push route is available.
+  **Hero licensing/provenance is still unconfirmed.**
 
 ## Adding an article
 
-1. Draft locally first: name work-in-progress files `*.draft.mdx` (gitignored,
-   so they cannot be pushed to this public repo) and keep research notes in
-   `docs/research/` (also gitignored, local-only). The Best Hiking Gloves
-   draft (`src/content/guides/best-hiking-gloves.mdx`, `draft: true`) is
-   likewise local-only and gitignored by exact path. Drafts are excluded
-   from production routes, listings, RSS and the sitemap. To publish: finish
-   verification, remove the draft's `.gitignore` line (or rename
-   `*.draft.mdx` to `*.mdx`), set `draft: false`, then push.
+1. Draft locally first: name work-in-progress files `*.draft.mdx`
+   (gitignored, so they cannot be pushed to this public repo) and keep
+   research notes in `docs/research/` (also gitignored, local-only).
+   Drafts are excluded from production routes, listings, RSS and sitemap.
+   To publish: finish verification, rename `*.draft.mdx` to `*.mdx`, set
+   `draft: false`, add homepage/hub links, then push.
 2. Fill frontmatter: `title`, `description`, `category`, `subcategory`,
    `pubDate`, `updatedDate`, `lastChecked`, `author`, `researchBased` /
    `handsOn`, `draft`, `heroImage`/`heroImageAlt`, `tags`, `faq`, `sources`.
-3. Write the guide with sourced evidence. Use the `QuickPicks`,
-   `ComparisonTable` and `ProsCons` components where they help the reader.
-4. Only set `draft: false` when every bracketed placeholder is replaced with
-   verified information and sources are cited.
+3. Write with sourced evidence; use `QuickPicks`, `ComparisonTable`,
+   `ProsCons` and `ArticleFigure` where they help the reader. Add 3+
+   in-body licence-clear photos (registry + credits) and related-guide
+   cross-links.
+4. Only set `draft: false` when every placeholder is replaced with verified
+   information and sources are cited.
 
 ## Editorial honesty rules (non-negotiable)
 
-- No fabricated ratings, scores, prices, product specs, quotes, sales counts
-  or hands-on testing claims.
+- No fabricated ratings, scores, prices, product specs, quotes, sales
+  counts or hands-on testing claims.
 - Label every guide hands-on only if genuinely used/walked; otherwise
   research-based, with method and limits stated.
-- No “best” label without stated criteria and evidence.
+- No “best” label without stated criteria and evidence. Reviewer
+  disagreements are retained, not smoothed over.
 - No trekking logistics (distances, elevation, permits, costs, transport,
-  safety) presented as verified unless actually checked, sourced and dated.
+  safety) presented as verified unless checked, sourced and dated.
 - Affiliate disclosure before/near recommendations; affiliate links get
   `rel="sponsored"`; program-specific wording only if enrolled and exact.
-- Validate topics against real search intent before writing; 4 substantial
-  articles/month beats volume. Publish 8–10 original articles before applying
-  to affiliate programs.
+- Validate topics against real search intent; substantial articles beat
+  volume.
 
-## Deployment checklist (later — none of this is done yet)
+## Competitor findings (summary, 2026-12-20)
 
-- [ ] Confirm image licensing/provenance for the hero and any future photos.
-- [ ] Trademark check for “Route & Rucksack” (WIPO / IPO Pakistan) before
-      investing further in the brand.
-- [x] Create GitHub repo (public, required for Vercel Hobby deploy) and push.
-- [ ] Connect the repo to a Vercel project (needs netizenlabs team
-      authorization or a manual dashboard import).
-- [ ] Check Vercel plan terms for commercial/affiliate use before relying on
-      a free tier.
-- [ ] In Vercel, add `routeandrucksack.site` and `www.routeandrucksack.site`;
-      set the non-www domain as primary with www redirecting to it.
-- [ ] In Hostinger DNS, add exactly the records Vercel instructs (typically an
-      A record for the apex and a CNAME for www); wait for propagation and
-      confirm HTTPS on both versions.
-- [ ] Replace bracketed placeholders: author name/bio/photo (About, bylines),
-      contact email/form (Contact), privacy details matching tools actually
-      used, terms review.
-- [ ] Google Search Console: verify the domain property via DNS TXT, submit
-      `https://routeandrucksack.site/sitemap-index.xml` after launch.
+Full analysis is local-only at `docs/research/competitor-analysis.md`.
+
+- **Switchback Travel** is the template model: quick-picks list, award
+  headings, spec blocks, “tested & dismissed”, no numeric ratings — proof
+  the honesty model works commercially.
+- **SectionHiker** is the winnable keyword model: single-author long-tail,
+  price-capped variants. Head terms are hubs; win with long-tail and
+  versus pages (e.g. boots for wide feet, Atmos vs Paragon, Pakistan
+  packing list, permits explained).
+- Consensus: 8–13 picks per guide, budget+premium ladder, dated update
+  logs, named authors, many images per article.
+- Monetization: **REI/brand-direct via Impact and AvantLink before Amazon**
+  (international payout suits Pakistan; Amazon outdoors rate is low and
+  needs qualifying sales fast). Trust pages (author bio/contact) first.
+- Pakistan competitors are operator-guide hybrids with observable factual
+  errors; nobody offers route maps/elevation profiles — open
+  differentiation.
+
+## Launch checklist
+
+- [x] GitHub repo created (public, required for Vercel deploy) and pushed.
+- [x] Vercel project connected; pushes to `main` auto-deploy.
+- [x] Domain connected: apex primary, `www` 308 → apex, HTTPS live.
+- [x] 8 launch articles published; sitemap, robots.txt and RSS verified.
+- [x] Article layout + image delivery QA (responsive grid, in-body photos,
+      WebP compression, fallbacks).
+- [ ] Author name/bio/photo and contact email (or confirm team byline).
+- [ ] Hero image licensing/provenance + committed image file.
+- [ ] Trademark check for “Route & Rucksack” (WIPO / IPO Pakistan).
+- [ ] Google Search Console: verify property, submit
+      `https://routeandrucksack.site/sitemap-index.xml`.
 - [ ] GA4: create property, set `PUBLIC_GA4_MEASUREMENT_ID` in Vercel env
       vars (see `.env.example`; no ID is invented in code).
-- [ ] Domain renewal watch: note the Hostinger expiry date and renewal price
-      (`.site` renewals can jump sharply in year two); set a reminder well
-      before expiry. Secure `routeandrucksack.com` later if affordable and
-      redirect it.
+- [ ] Check Vercel plan terms for commercial/affiliate use.
+- [ ] Affiliate applications: AvantLink + Impact (REI/Osprey/Patagonia)
+      first, Amazon later.
+- [ ] Privacy/terms confirmation against tools actually used.
+- [ ] Domain renewal watch: `.site` renewal price can jump in year two —
+      note Hostinger expiry and set a reminder. Secure
+      `routeandrucksack.com` later if affordable and redirect it.
 - [ ] Registrar/hosting account security: 2FA on Hostinger, GitHub, Vercel.
-- [ ] Pre-launch QA: mobile hero crop (hiker visible), article comparison
-      table scroll, menu, forms actually deliver, broken links, canonicals,
-      sitemap contains only published pages, 404 page.
-
-## Inputs still needed from Ryan
-
-- Author name, bio and photo; contact email (and whether a form is wanted).
-- Confirmation of hero image licensing/provenance, plus any original Pakistan
-  trek photography available for the trek section.
-- Domain expiry date and renewal price from Hostinger; Vercel plan (commercial
-  use check); GitHub account/repo name preference.
-- Trademark check outcome; affiliate programs to apply to once 8–10 articles
-  are live; newsletter provider if/when a signup is added.
