@@ -12,4 +12,3 @@ dist/
 # drafts must never be committed. Push articles only when publish-ready.
 docs/research/
 **/*.draft.mdx
-src/content/guides/best-hiking-gloves.mdx

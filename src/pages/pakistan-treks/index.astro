@@ -9,24 +9,22 @@ const guides = (await getCollection('guides', ({ data }) => data.category === 'p
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const destinations = [
-  { name: 'Fairy Meadows', image: IMAGES.fairyMeadows, character: 'Meadow and pine forest beneath Nanga Parbat', text: 'One of Pakistan’s most beloved first treks: a green alpine meadow with a front-row view of a giant. Our guide in preparation covers who the trek suits, how the approach feels, and how to prepare — with transport, access and seasonal details verified and dated at publication.', verify: ['Access route and transport options', 'Seasonal opening and conditions', 'Accommodation and local services'] },
+  { name: 'Fairy Meadows', image: IMAGES.fairyMeadows, character: 'Meadow and pine forest beneath Nanga Parbat', text: 'One of Pakistan’s most beloved first treks: a green alpine meadow with a front-row view of a giant. Our published guide covers who the trek suits, the approach, transport, permits and seasons — checked and dated Dec 2026.', verify: ['Access route and transport options', 'Seasonal opening and conditions', 'Accommodation and local services'] },
   { name: 'K2 Base Camp', image: IMAGES.k2, character: 'The Baltoro Glacier approach to the Karakoram giant', text: 'A serious, committing expedition-style trek, not a casual hike. Our planned coverage focuses on honest preparation: fitness, acclimatisation, cold-weather systems and what the route demands day after day. Permit, operator and cost details will only appear once checked against current sources.', verify: ['Permit and operator requirements', 'Season window and weather patterns', 'Costs and logistics, dated'] },
-  { name: 'Hunza Valley', image: IMAGES.hunza, character: 'Terraced villages and glacier viewpoints', text: 'A valley that rewards both gentle walkers and ambitious trekkers, with Rakaposhi and Ultar overhead. Planned guides cover day hikes, viewpoints and how Hunza works as a base — with local services and access checked before anything is stated as fact.', verify: ['Trailheads and local access', 'Seasonality by altitude', 'Guides and services, verified'] },
+  { name: 'Hunza Valley', image: IMAGES.hunza, character: 'Terraced villages and glacier viewpoints', text: 'A valley that rewards both gentle walkers and ambitious trekkers, with Rakaposhi and Ultar overhead. Our published guide covers day hikes, viewpoints and how Hunza works as a base, with stats and logistics checked and dated.', verify: ['Trailheads and local access', 'Seasonality by altitude', 'Guides and services, verified'] },
   { name: 'Rakaposhi Base Camp', image: IMAGES.rakaposhi, character: 'Pastures and glacier beneath a wall of ice', text: 'The walk from Minapin toward the Rakaposhi glacier is a Karakoram classic in miniature: villages, summer pastures and an enormous mountain filling the sky. Our route guide is in preparation, with stages, water and camping details to be verified before publication.', verify: ['Route stages and campsites', 'Water and resupply points', 'Season and trail conditions'] },
 ];
 
 const planned = [
   { title: 'Best Hikes in Pakistan', text: 'An orientation to the country’s great walking regions — Karakoram, Himalaya and Hindu Kush — matched to experience level and trip length.' },
-  { title: 'Fairy Meadows Trek Guide', text: 'The complete planning guide: approach, character, preparation and verified logistics with a last-checked date.' },
   { title: 'Best Time to Visit Fairy Meadows', text: 'Seasonality explained honestly — what each part of the season offers and what it risks, checked against current patterns.' },
   { title: 'K2 Base Camp Trek Packing List', text: 'A cold, high, multi-week packing system: clothing, sleep, footwear and the small items that matter at altitude.' },
   { title: 'Rakaposhi Base Camp Trek Guide', text: 'Route stages, preparation and verified local logistics for the Minapin approach.' },
-  { title: 'Best Hikes in Hunza', text: 'Day hikes and viewpoints around the valley, graded by effort and checked for current access.' },
   { title: 'Deosai Hiking Guide', text: 'High plateau walking in a protected landscape — seasonality, wildlife sensitivity and preparation.' },
   { title: 'Margalla Hills Hiking Trails', text: 'Islamabad’s backyard trails: accessible day hikes with honest grading and current access notes.' },
 ];
 ---
-<BaseLayout title="Pakistan Treks" description="Pakistan trekking guides in preparation — Fairy Meadows, K2 Base Camp, Hunza and Rakaposhi, with logistics verified and dated before publication.">
+<BaseLayout title="Pakistan Treks" description="Pakistan trekking guides — Fairy Meadows and Hunza published, K2 Base Camp and Rakaposhi in preparation, logistics checked and dated.">
   <PageHero
     eyebrow="Pakistan Treks"
     title="Pakistan’s great trails, planned properly"

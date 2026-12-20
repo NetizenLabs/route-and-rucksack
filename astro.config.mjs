@@ -8,9 +8,6 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     mdx(),
-    sitemap({
-      // Draft guides are already excluded from production routes; this is a second guard.
-      filter: (page) => !page.includes('/best-hiking-gloves/'),
-    }),
+    sitemap(),
   ],
 });

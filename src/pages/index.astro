@@ -6,42 +6,42 @@ import { IMAGES } from '../lib/images';
 
 const featured = [
   {
-    chip: 'Gear Reviews', status: 'In research', title: 'Best Hiking Gloves',
+    chip: 'Gear Reviews', status: 'Published', title: 'Best Hiking Gloves',
     text: 'Warm, dry, dexterous — the right glove depends on whether you are moving fast in wind, standing in deep cold, or need your fingers for poles, zips and a phone.',
     covers: ['Insulated, liner and mitten options by use case', 'Waterproofing, warmth and dexterity trade-offs', 'Fit, sizing and care — sourced, not guessed'],
-    href: '/gear-reviews/', cta: 'See the gear hub', image: IMAGES.gloves,
+    href: '/guides/best-hiking-gloves/', cta: 'Read the guide', image: IMAGES.gloves,
   },
   {
-    chip: 'Buying Guides', status: 'Planned', title: 'Best Hiking Backpacks for Every Adventure',
+    chip: 'Buying Guides', status: 'Published', title: 'Best Hiking Backpacks for Every Adventure',
     text: 'Capacity is the easy part. Fit, load transfer and how a pack carries when it is actually full decide whether mile ten feels fine or miserable.',
     covers: ['Daypack vs overnight vs multi-day capacity', 'Torso fit, hip-belt and shoulder-strap checks', 'What to try loaded before you commit'],
-    href: '/buying-guides/', cta: 'See buying guides', image: IMAGES.backpacksTrail,
+    href: '/guides/best-hiking-backpacks/', cta: 'Read the guide', image: IMAGES.backpacksTrail,
   },
   {
-    chip: 'Pakistan Treks', status: 'Planned', title: 'Fairy Meadows Trek: Complete Guide',
-    text: 'A meadow beneath one of the world’s great mountains — planned carefully, with every route, transport and permit detail checked and dated before publication.',
-    covers: ['Route character and who the trek suits', 'Seasonality and preparation overview', 'Logistics verified and dated at publication'],
-    href: '/pakistan-treks/', cta: 'See Pakistan treks', image: IMAGES.fairyMeadowsCamps,
+    chip: 'Pakistan Treks', status: 'Published', title: 'Fairy Meadows Trek: Complete Guide',
+    text: 'A meadow beneath one of the world’s great mountains — with route, transport, permit and safety details checked and dated.',
+    covers: ['Route character and who the trek suits', 'Seasonality and preparation overview', 'Logistics checked and dated Dec 2026'],
+    href: '/guides/fairy-meadows-trek/', cta: 'Read the guide', image: IMAGES.fairyMeadowsCamps,
   },
   {
-    chip: 'Gear Reviews', status: 'Planned', title: 'Best Trekking Poles for Hikers',
+    chip: 'Gear Reviews', status: 'Published', title: 'Best Trekking Poles for Hikers',
     text: 'Poles save knees on descents and add stability on rough ground — if the length, lock and grip suit you. Carbon vs aluminium, explained honestly.',
     covers: ['Length sizing and technique basics', 'Lock systems, grips and baskets', 'When poles help — and when they hinder'],
-    href: '/gear-reviews/', cta: 'See the gear hub', image: IMAGES.poles,
+    href: '/guides/best-trekking-poles/', cta: 'Read the guide', image: IMAGES.poles,
   },
 ];
 
 const destinations = [
-  { name: 'Fairy Meadows', image: IMAGES.fairyMeadows, text: 'Alpine meadows and forest trails in the shadow of Nanga Parbat — among Pakistan’s most loved first treks, and our first full destination guide in preparation.' },
-  { name: 'K2 Base Camp', image: IMAGES.k2, text: 'The Baltoro approach to the world’s second-highest mountain: a serious, committing trek where preparation, acclimatisation and honest fitness assessment matter most.' },
-  { name: 'Hunza Valley', image: IMAGES.hunza, text: 'Terraced villages, glacier viewpoints and day hikes beneath Rakaposhi and Ultar — a base for gentler walks and bigger ambitions alike.' },
-  { name: 'Rakaposhi Base Camp', image: IMAGES.rakaposhi, text: 'A classic Karakoram walk from Minapin through summer pastures toward the Rakaposhi glacier — planned as a full route guide with verified logistics.' },
+  { name: 'Fairy Meadows', status: 'Guide published', href: '/guides/fairy-meadows-trek/', image: IMAGES.fairyMeadows, text: 'Alpine meadows and forest trails in the shadow of Nanga Parbat — among Pakistan’s most loved first treks, with a full planning guide now published.' },
+  { name: 'K2 Base Camp', status: 'Guide in preparation', image: IMAGES.k2, text: 'The Baltoro approach to the world’s second-highest mountain: a serious, committing trek where preparation, acclimatisation and honest fitness assessment matter most.' },
+  { name: 'Hunza Valley', status: 'Guide published', href: '/guides/hunza-valley-hiking/', image: IMAGES.hunza, text: 'Terraced villages, glacier viewpoints and day hikes beneath Rakaposhi and Ultar — a base for gentler walks and bigger ambitions alike.' },
+  { name: 'Rakaposhi Base Camp', status: 'Guide in preparation', image: IMAGES.rakaposhi, text: 'A classic Karakoram walk from Minapin through summer pastures toward the Rakaposhi glacier — planned as a full route guide with verified logistics.' },
 ];
 
 const faqs = [
   { q: 'Are your gear guides based on hands-on testing?', a: 'Only when we say so. Every guide is labelled hands-on or research-based. Research-based guides compare manufacturer specifications and credible independent sources, cite them, and never claim testing that did not happen.' },
   { q: 'Why are there no prices or star ratings?', a: 'Prices change constantly and ratings without a stated method mislead. We explain the criteria, the evidence and the trade-offs instead, so you can judge value at the retailer on the day you buy.' },
-  { q: 'When will the first guides be published?', a: 'When they are verified. Each guide goes through source checking, fact review and a last-checked date before it appears. Planned guides are labelled as planned until then — nothing here is padded out to look finished.' },
+  { q: 'How are guides published?', a: 'Only after source checking, fact review and a last-checked date. Planned guides are labelled as planned until then — nothing here is padded out to look finished.' },
   { q: 'Can I trust the Pakistan trekking information?', a: 'That is exactly what we are building toward: route, permit, transport and safety details sourced and dated at publication, with clear notes on what can change. Until a guide is published, treat our destination pages as planning orientation, not logistics.' },
 ];
 ---
@@ -132,10 +132,10 @@ const faqs = [
   <section class="section section-sand" aria-labelledby="featured">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">In preparation</p>
-        <h2 id="featured">Featured planned guides</h2>
+        <p class="eyebrow">Latest guides</p>
+        <h2 id="featured">Featured guides</h2>
         <div class="rule"></div>
-        <p>These guides are in research and are not published yet. Each one appears only once its products, sources and route details are verified — here is what every one will cover.</p>
+        <p>Research-based gear guides and Pakistan trekking guides, published only once products, sources and route details are checked and dated.</p>
       </div>
       <div class="grid grid-4">
         {featured.map((guide) => (
@@ -165,14 +165,14 @@ const faqs = [
         <p class="eyebrow">Pakistan Treks</p>
         <h2 id="pakistan">Discover Pakistan’s breathtaking trails</h2>
         <div class="rule"></div>
-        <p>From the meadows beneath Nanga Parbat to the Baltoro Glacier, Pakistan holds some of the greatest mountain walking on Earth. Our destination guides are being built the careful way: character and preparation first, logistics verified and dated at publication.</p>
+        <p>From the meadows beneath Nanga Parbat to the Baltoro Glacier, Pakistan holds some of the greatest mountain walking on Earth. Our destination guides are built the careful way: logistics checked, dated and sourced, with what can change stated plainly.</p>
       </div>
       <div class="grid grid-4">
         {destinations.map((dest) => (
           <article class="dest-card">
             <img src={dest.image.src} alt={dest.image.alt} loading="lazy" />
             <div class="dest-body">
-              <span class="chip chip-status">Guide in preparation</span>
+              <span class="chip chip-status">{dest.status}</span>
               <h3>{dest.name}</h3>
               <p>{dest.text}</p>
             </div>
@@ -182,7 +182,7 @@ const faqs = [
       <p style="margin-top:2.2rem">
         <a class="btn btn-gold" href="/pakistan-treks/">Explore Pakistan Treks →</a>
       </p>
-      <p class="planned-note">Trail conditions, permits and local services change. Every trek guide will carry a last-verified date and sources — until then, use these pages for orientation, not logistics.</p>
+      <p class="planned-note">Trail conditions, permits and local services change. Every trek guide carries a last-checked date and sources — re-verify close to departure.</p>
     </div>
   </section>
 
