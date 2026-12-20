@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout title="Contact" description="Contact Route & Rucksack.">
+  <div class="narrow">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+    <h1>Contact</h1>
+    <p class="lede">Questions, corrections, or a route update we should know about?</p>
+    <p>Corrections are especially welcome: if a product specification, trail condition, permit rule or local service has changed, tell us what changed and where you saw it, and we will re-check the guide.</p>
+    <p><em>[Ryan to confirm before launch: contact email address and whether a contact form will be used. Do not publish a form until submissions actually reach a monitored inbox.]</em></p>
+  </div>
+</BaseLayout>

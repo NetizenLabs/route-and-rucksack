@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout title="Terms" description="Terms of use for Route & Rucksack (draft — to be confirmed before launch).">
+  <div class="narrow">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms' }]} />
+    <h1>Terms</h1>
+    <p><em>Draft for launch review. Confirm these terms for the business and jurisdictions that apply before publication.</em></p>
+    <h2>Using this site</h2>
+    <p>Route &amp; Rucksack publishes general information about hiking gear and trekking. Content is provided for planning and education; it is not a substitute for checking current conditions, manufacturer instructions, or advice from qualified local operators and authorities.</p>
+    <h2>Outdoor safety</h2>
+    <p>Hiking and trekking carry inherent risk. Weather, trail conditions, access and local services change. Verify current information before you travel, carry appropriate equipment, and make decisions based on your own experience and conditions on the day.</p>
+    <h2>Accuracy and updates</h2>
+    <p>We work to keep guides accurate and dated, but product specifications, prices, availability and route logistics can change after a guide is checked. Retailer and operator terms govern any purchase or booking you make.</p>
+    <h2>Intellectual property</h2>
+    <p>Unless stated otherwise, text and original photography on this site belong to Route &amp; Rucksack. Product names and trademarks belong to their owners; mentioning a product does not imply endorsement by its maker.</p>
+  </div>
+</BaseLayout>

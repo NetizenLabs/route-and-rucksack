@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+import { heroImage } from '../assets/hero-image';
+---
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <section class="hero">
+    <img
+      src={heroImage}
+      alt="Hiker with a backpack and trekking poles walking a rocky alpine trail toward snow-covered peaks"
+      fetchpriority="high"
+    />
+    <div class="wrap">
+      <div class="hero-content">
+        <p class="eyebrow" style="color:var(--gold)">Explore · Plan · Hike</p>
+        <h1>Smarter gear choices. Better trails, wherever you go.</h1>
+        <p class="lede">
+          Independent hiking guides, practical gear research and trekking insights to help
+          you prepare for the trail — from everyday hikes to adventures in Pakistan’s
+          northern mountains.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="/gear-reviews/">Explore Gear Guides →</a>
+          <a class="btn btn-ghost" href="/pakistan-treks/">Discover Pakistan Treks</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="How we work">
+    <div class="wrap">
+      <ul>
+        <li>Independent gear research</li>
+        <li>Practical trekking guides</li>
+        <li>Pakistan route insights</li>
+        <li>Clear disclosures</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="pillars">
+    <h2 id="pillars" class="section-title">Start with what you need</h2>
+    <div class="grid grid-3">
+      <article>
+        <div class="pillar-bar">Gear Reviews</div>
+        <div class="pillar-body">
+          <p>Gloves, socks, backpacks and trekking poles compared on fit, materials, weather protection and trade-offs — no invented ratings or testing claims.</p>
+          <a href="/gear-reviews/">Browse gear reviews →</a>
+        </div>
+      </article>
+      <article>
+        <div class="pillar-bar">Pakistan Treks</div>
+        <div class="pillar-body">
+          <p>Fairy Meadows, K2 Base Camp, Hunza Valley and Rakaposhi planning guides, with logistics sourced and dated before publication.</p>
+          <a href="/pakistan-treks/">Explore Pakistan treks →</a>
+        </div>
+      </article>
+      <article>
+        <div class="pillar-bar">Hiking Tips</div>
+        <div class="pillar-body">
+          <p>Preparation, clothing, safety and skills for beginner-to-intermediate hikers — useful before you buy anything.</p>
+          <a href="/hiking-tips/">Read hiking tips →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="featured">
+    <h2 id="featured" class="section-title">Featured planned guides</h2>
+    <p class="planned-note">These guides are in research and are not published yet. They will only appear as articles once products, sources and route details are verified.</p>
+    <div class="grid grid-4">
+      <article class="card"><span class="chip">Gear Reviews</span><h3>Best Hiking Gloves</h3><p>Stay warm, dry and comfortable — by use case, fit and weather.</p><a href="/gear-reviews/">See the gear hub →</a></article>
+      <article class="card"><span class="chip">Buying Guides</span><h3>Best Hiking Backpacks for Every Adventure</h3><p>Day hikes to multi-day treks: capacity, fit and carry comfort.</p><a href="/buying-guides/">See buying guides →</a></article>
+      <article class="card"><span class="chip">Pakistan Treks</span><h3>Fairy Meadows Trek: Complete Guide</h3><p>Routes, seasonality and preparation, checked before publication.</p><a href="/pakistan-treks/">See Pakistan treks →</a></article>
+      <article class="card"><span class="chip">Gear Reviews</span><h3>Best Trekking Poles for Hikers</h3><p>Stability and reduced strain on tough trails, without the hype.</p><a href="/gear-reviews/">See the gear hub →</a></article>
+    </div>
+  </section>
+
+  <section class="pakistan-band" aria-labelledby="pakistan">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--gold)">Pakistan Treks</p>
+      <h2 id="pakistan">Discover Pakistan’s breathtaking trails</h2>
+      <p class="lede" style="color:#F3EBDD;max-width:720px">
+        From the lush valleys of Hunza to the majestic K2 Base Camp, explore trekking
+        routes in Pakistan with preparation, packing and safety context.
+      </p>
+      <div class="grid grid-4" style="margin:2rem 0">
+        <article class="trek-tile"><h3>Fairy Meadows</h3><p>Planned guide</p></article>
+        <article class="trek-tile"><h3>K2 Base Camp</h3><p>Planned guide</p></article>
+        <article class="trek-tile"><h3>Hunza Valley</h3><p>Planned guide</p></article>
+        <article class="trek-tile"><h3>Rakaposhi Base Camp</h3><p>Planned guide</p></article>
+      </div>
+      <a class="btn btn-gold" href="/pakistan-treks/">Explore Pakistan Treks →</a>
+      <p class="planned-note" style="margin-top:1rem">Trail conditions, permits and local services change. Every trek guide will carry a last-verified date and sources.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="how">
+    <h2 id="how" class="section-title">How we choose gear</h2>
+    <div class="grid grid-3">
+      <article class="card"><h3 style="margin-top:0">Evidence first</h3><p>Manufacturer specifications, credible independent testing and clear decision criteria — cited in every guide.</p></article>
+      <article class="card"><h3 style="margin-top:0">Honest labels</h3><p>Hands-on only when we have actually used the product. Otherwise the guide is labelled research-based.</p></article>
+      <article class="card"><h3 style="margin-top:0">Trade-offs, not hype</h3><p>Who each option suits, who should skip it, and what to consider instead.</p></article>
+    </div>
+    <p style="margin-top:1.4rem"><a class="btn btn-outline" href="/editorial-policy/">Read our editorial policy</a></p>
+  </section>
+</BaseLayout>

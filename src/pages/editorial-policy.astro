@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout title="Editorial Policy" description="How Route & Rucksack researches, labels and updates guides.">
+  <div class="narrow">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Editorial Policy' }]} />
+    <h1>Editorial Policy</h1>
+    <p class="lede">Practical, transparent guidance that helps hikers choose equipment and plan safer, better-informed journeys.</p>
+    <h2>Research and testing labels</h2>
+    <ul>
+      <li><strong>Hands-on</strong> means the writer genuinely used the product or walked the route, and the guide describes the conditions and limits of that experience.</li>
+      <li><strong>Research-based</strong> means the guide compares manufacturer specifications and credible independent sources without claiming personal testing.</li>
+    </ul>
+    <h2>What we will not do</h2>
+    <ul>
+      <li>No fabricated ratings, scores, prices, quotes, sales counts or testing claims.</li>
+      <li>No “best” label without stated criteria and evidence.</li>
+      <li>No trekking logistics — distances, permits, costs, transport or safety details — presented as verified unless they have actually been checked and dated.</li>
+    </ul>
+    <h2>Sources and updates</h2>
+    <p>Guides cite manufacturer information and credible sources, show a last-checked date, and are refreshed when products, prices, availability, route conditions or permit rules change. Corrections from readers are reviewed and, where right, applied with the update noted.</p>
+    <h2>Commercial relationships</h2>
+    <p>Some links may be affiliate links. They are disclosed near the recommendations and do not determine conclusions. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+interface Pick { label: string; title: string; suits: string; }
+interface Props { picks: Pick[]; }
+const { picks } = Astro.props;
+---
+<div class="grid grid-4">
+  {picks.map((pick) => (
+    <article class="card">
+      <span class="chip">{pick.label}</span>
+      <h3>{pick.title}</h3>
+      <p>{pick.suits}</p>
+    </article>
+  ))}
+</div>

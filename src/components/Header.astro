@@ -1,0 +1,27 @@
+---
+import { NAV, SITE } from '../lib/site';
+const path = Astro.url.pathname;
+---
+<div class="topbar"><div class="wrap">{SITE.tagline}</div></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/" aria-label="Route & Rucksack home">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#17342B"/><path d="M8 46 L26 18 L36 34 L42 24 L56 46 Z" fill="none" stroke="#D6A94F" stroke-width="4" stroke-linejoin="round"/><path d="M22 25 L26 18 L31 26 L27 23 L24 27 Z" fill="#F3EBDD"/></svg>
+      <span class="logo-text">Route &amp; Rucksack<small>Hiking · Gear · Adventure</small></span>
+    </a>
+    <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+<script>
+  const button = document.getElementById('menu-button');
+  const nav = document.getElementById('main-nav');
+  button?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open') ?? false;
+    button.setAttribute('aria-expanded', String(open));
+  });
+</script>

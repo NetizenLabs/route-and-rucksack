@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout title="Affiliate Disclosure" description="How affiliate links work on Route & Rucksack.">
+  <div class="narrow">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Affiliate Disclosure' }]} />
+    <h1>Affiliate Disclosure</h1>
+    <p class="lede">Some links on this website are affiliate links.</p>
+    <p>If you buy through one of these links, we may earn a commission at no extra cost to you. Affiliate relationships do not determine our conclusions. We identify when a review is hands-on and when it is based on research. Always check the retailer’s current product details and terms before purchasing.</p>
+    <h2>How we mark affiliate links</h2>
+    <p>Affiliate links are disclosed before or near the recommendations they support, and are marked for search engines with <code>rel="sponsored"</code>. We only add affiliate links where they help a reader compare or buy a product the guide genuinely recommends considering.</p>
+    <h2>Program-specific wording</h2>
+    <p>Where an affiliate program requires specific disclosure wording, that wording will appear on the relevant pages in addition to this page. <em>[Ryan to add before launch, only if enrolled and only in the exact form the program requires — for example an Amazon Associates statement.]</em></p>
+  </div>
+</BaseLayout>

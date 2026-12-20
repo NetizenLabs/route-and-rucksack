@@ -1,0 +1,134 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import { CATEGORIES, SITE, formatDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', ({ data }) =>
+    // Drafts (including placeholder template examples) never build in production.
+    import.meta.env.PROD ? !data.draft : true,
+  );
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { data } = guide;
+const { Content, headings } = await render(guide);
+const toc = headings.filter((h) => h.depth === 2);
+const category = CATEGORIES[data.category];
+const url = new URL(`/guides/${guide.id}/`, SITE.url).href;
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.title,
+    description: data.description,
+    author: { '@type': 'Person', name: data.author },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    datePublished: data.pubDate.toISOString(),
+    ...(data.updatedDate ? { dateModified: data.updatedDate.toISOString() } : {}),
+    mainEntityOfPage: url,
+    ...(data.heroImage ? { image: new URL(data.heroImage, SITE.url).href } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: category.label, item: new URL(category.href, SITE.url).href },
+      { '@type': 'ListItem', position: 3, name: data.title, item: url },
+    ],
+  },
+];
+if (data.faq.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: data.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  });
+}
+---
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.heroImage}
+  type="article"
+  jsonLd={jsonLd}
+  noindex={data.draft}
+>
+  <article class="narrow">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: category.label, href: category.href },
+        ...(data.subcategory ? [{ label: data.subcategory }] : []),
+        { label: data.title },
+      ]}
+    />
+    <span class="chip">{category.label}</span>
+    {data.draft && <span class="chip" style="background:var(--gold);color:var(--pine);margin-left:.5rem">Draft — not published</span>}
+    <h1>{data.title}</h1>
+    <p class="lede">{data.description}</p>
+
+    <div class="byline">
+      <span>By <strong>{data.author}</strong></span>
+      <span>{data.handsOn ? 'Hands-on guide' : 'Research-based guide'}</span>
+      <span>Published {formatDate(data.pubDate)}</span>
+      {data.updatedDate && <span>Updated {formatDate(data.updatedDate)}</span>}
+      {data.lastChecked && <span>Last checked {formatDate(data.lastChecked)}</span>}
+    </div>
+
+    <AffiliateDisclosure />
+
+    {data.heroImage && (
+      <img src={data.heroImage} alt={data.heroImageAlt ?? ''} style="border-radius:var(--radius);margin:1.4rem 0" />
+    )}
+
+    {toc.length > 0 && (
+      <nav class="toc" aria-label="Table of contents">
+        <strong>On this page</strong>
+        <ul>
+          {toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+        </ul>
+      </nav>
+    )}
+
+    <div class="article-body">
+      <Content />
+    </div>
+
+    {data.faq.length > 0 && (
+      <section aria-labelledby="faq">
+        <h2 id="faq">Frequently asked questions</h2>
+        <Faq items={data.faq} />
+      </section>
+    )}
+
+    {data.sources.length > 0 && (
+      <section aria-labelledby="sources">
+        <h2 id="sources">Sources &amp; verification</h2>
+        <ul>
+          {data.sources.map((source) => (
+            <li>
+              {source.url ? <a href={source.url} rel="noopener">{source.label}</a> : source.label}
+              {source.note && <> — {source.note}</>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <AuthorBox author={data.author} researchBased={data.researchBased} handsOn={data.handsOn} />
+
+    <p><a href={category.href}>← More {category.label.toLowerCase()}</a></p>
+  </article>
+</BaseLayout>

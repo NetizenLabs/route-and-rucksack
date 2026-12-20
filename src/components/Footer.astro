@@ -1,0 +1,39 @@
+---
+import { SITE } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="logo-text" style="color:#fff">Route &amp; Rucksack</p>
+        <p>{SITE.tagline}</p>
+        <p>Practical gear research for a global audience, paired with locally informed trekking guides for Pakistan.</p>
+      </div>
+      <nav aria-label="Explore">
+        <h3 style="color:#fff">Explore</h3>
+        <ul>
+          <li><a href="/gear-reviews/">Gear Reviews</a></li>
+          <li><a href="/buying-guides/">Buying Guides</a></li>
+          <li><a href="/pakistan-treks/">Pakistan Treks</a></li>
+          <li><a href="/hiking-tips/">Hiking Tips</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About and policies">
+        <h3 style="color:#fff">About &amp; policies</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/editorial-policy/">Editorial Policy</a></li>
+          <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} Route &amp; Rucksack. All rights reserved.</span>
+      <span><a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a></span>
+    </div>
+  </div>
+</footer>

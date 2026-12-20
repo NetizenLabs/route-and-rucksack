@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<BaseLayout title="About" description="About Route & Rucksack: practical gear research and Pakistan trekking guides.">
+  <div class="narrow">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+    <h1>About</h1>
+    <p class="lede">Route &amp; Rucksack helps hikers make better-informed equipment choices and plan outdoor journeys with confidence.</p>
+    <p>We publish practical buying guides, transparent product research and destination information, including trekking resources for Pakistan. We aim to explain what we know, show where information comes from and be clear about what we have not personally tested or recently verified.</p>
+    <h2>What we cover</h2>
+    <p>Most of our work is international hiking gear guidance — gloves, socks, backpacks and trekking poles — written for beginner-to-intermediate hikers. The rest is Pakistan trekking guidance for international visitors and local hikers alike, from Fairy Meadows and Hunza to K2 Base Camp.</p>
+    <h2>How we work</h2>
+    <p>Guides are labelled hands-on only when the writer has genuinely used the product or walked the route. Research-based guides say so, cite their sources, and carry a last-checked date. Read our <a href="/editorial-policy/">editorial policy</a> and <a href="/affiliate-disclosure/">affiliate disclosure</a> for the details.</p>
+    <p><em>[Ryan to confirm before launch: author name/bio, background and photo, and any business details to show here.]</em></p>
+  </div>
+</BaseLayout>
