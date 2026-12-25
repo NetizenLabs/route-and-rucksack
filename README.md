@@ -17,7 +17,7 @@ Articles are pushed only when publish-ready. Note the initial commit in
 history contains early gloves research/draft material that was later removed
 from the tree; it was not erased from history.
 
-## Published guides (12)
+## Published guides (13)
 
 - [Best Hiking Gloves](https://routeandrucksack.site/guides/best-hiking-gloves/)
 - [Best Hiking Socks](https://routeandrucksack.site/guides/best-hiking-socks/)
@@ -31,9 +31,10 @@ from the tree; it was not erased from history.
 - [Best Hiking Boots for Wide Feet](https://routeandrucksack.site/guides/best-hiking-boots-wide-feet/)
 - [Osprey Atmos AG 65 vs Gregory Paragon 60](https://routeandrucksack.site/guides/osprey-atmos-vs-gregory-paragon/)
 - [Pakistan Trekking Permits Explained](https://routeandrucksack.site/guides/pakistan-trekking-permits/)
+- [Merrell Moab 3 vs Keen Targhee IV](https://routeandrucksack.site/guides/merrell-moab-vs-keen-targhee/)
 
-27 pages total. `robots.txt` allows all
-crawlers and declares the sitemap, RSS carries the 12 guides. Articles are bylined to founder/editor Abu Sufyan
+28 pages total. `robots.txt` allows all
+crawlers and declares the sitemap, RSS carries the 13 guides. Articles are bylined to founder/editor Abu Sufyan
 (/author/abu-sufyan/, bio from abusufyan.xyz). No affiliate
 links or printed prices are live yet.
 
